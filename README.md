@@ -1,2 +1,2 @@
-# political-finance
-羽田ゆきまさ報道局が運営する政治資金収支報告書検索データベース。東京都・神奈川県の報告書を政党名・政治団体名・ページ数などで検索・比較し、選挙管理委員会が公開する公式PDFを閲覧できます。政治資金の透明性向上と市民による調査の効率化を目的としています。
+# 公開手順
+QNAPで export.py を実行し data/reports.csv と data/meta.json を生成。GitHubの新規公開リポジトリに index.html と data/ の2ファイルだけを配置し Settings → Pages → Deploy from a branch → main / root を選択。export.py は公開不要。初期CSVはヘッダーのみ。公式URLの許可ドメイン外がある場合は出力を中止する。ページ数未集計は空欄。取得済みレコードのみ対象。CSVは原文を保存するため表計算ソフトでは文字列として読み込むこと。
