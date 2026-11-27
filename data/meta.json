@@ -1,0 +1,12 @@
+{
+  "updated_at": "2026-11-27T13:05:22.143992+09:00",
+  "total": 5581,
+  "regions": {
+    "東京都": 4122,
+    "神奈川県": 1459
+  },
+  "missing_page_count": 476,
+  "excluded_urls": 0,
+  "four_page_reports": 1874,
+  "max_pages": 503
+}
