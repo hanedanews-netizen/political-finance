@@ -5,7 +5,8 @@
 ## 動作
 
 - 起動直後、その後は1時間ごとにDBから公開データを生成します。
-- 対象は **2025年分（令和7年分）・東京都／神奈川県・取得済み**です。
+- 対象は **2025年分（令和7年分）・47都道府県／総務省のうち、DBで取得済みになっている報告書**です。東京都・神奈川県・総務省に加え、今後ほかの都道府県で取得済みデータが増えた場合も、次の更新で自動的に公開対象へ加わります。
+- 届出先は `authorities.json` の48件と各公式ドメインで検証します。未登録の届出先・公式以外のPDFリンクは送信を停止します。ページ数をまだ集計していない報告書は空欄で公開します。
 - 更新するファイルは `data/reports.csv` と `data/meta.json` の2つです。一度のコミットで反映し、既存の画面や他のファイルを保持します。
 - CSVが同じなら更新コミットを作りません。旧形式のメタデータだけは一度整備します。
 - 年分、対象地域、公式HTTPSリンク、ページ数、件数、SHA-256を検査します。既に公開しているPDF URLが消える場合は自動更新を停止します。
@@ -13,9 +14,43 @@
 - GitHubへの反映後、公開サイトのCSVとメタデータの整合性を確認します。
 - 処理にGPTやOpenAI APIは使いません。
 
-PDF本体、SQLite DB、OCR全文、金額、0円候補、認証情報は公開対象に含めません。対象地域の追加は別の変更として行います。
+PDF本体、SQLite DB、OCR全文、金額、0円候補、認証情報は公開対象に含めません。この処理は、既に取得した報告書の公開対象を自動的に増やします。都道府県別の収集設定を変更しないため、未指示の都道府県のPDF収集を勝手に開始することはありません。
 
-## 1. GitHubで専用トークンを用意
+公開CSVとメタデータの届出先一覧・件数は、その時点で実際に含まれるデータから生成します。既存の東京都・神奈川県のみの公開データを引き継ぎ、総務省などのデータを追加します。公開済みのPDFが新しいCSVから欠落する場合は、自動更新を止めて確認対象にします。
+
+## 一度だけ公開用ZIPを作成する（トークン不要）
+
+総務省や追加された都道府県を含む、最新の取得済み2025年分を取り出すモードです。公開用CSVとメタデータの2ファイルだけをZIPにします。PDF本体・OCR・DB・認証情報は含みません。
+
+Windowsの **PowerShell** に貼り付けます。NASのシェルにPowerShellのコードを貼り付けないでください。
+
+```powershell
+& {
+    $financePublishFile = 'D:\makan\Downloads\install_public_publish.sh'
+    Invoke-WebRequest -UseBasicParsing `
+        -Uri 'https://raw.githubusercontent.com/hanedanews-netizen/political-finance/main/nas_publish/install_public_publish.sh' `
+        -OutFile $financePublishFile -ErrorAction Stop
+    scp "$financePublishFile" 'makana@192.168.1.24:install_public_publish.sh'
+    if ($LASTEXITCODE -ne 0) { throw 'NASへの転送に失敗しました。' }
+    ssh makana@192.168.1.24 'sh ~/install_public_publish.sh --export-only'
+    if ($LASTEXITCODE -ne 0) { throw '公開用ZIPの生成が完了していません。' }
+}
+```
+
+すでにNASへこのインストーラーを転送済みであれば、QNAPのシェルで次を実行できます。
+
+```sh
+sh ~/install_public_publish.sh --export-only
+```
+
+生成されるファイル:
+
+- `/share/NASDevelopment/_reports/finance_public_all_2025.zip`
+- `/share/NASDevelopment/_reports/finance_public_all_2025_status.json`
+
+ZIPの作成後、そのZIPに含まれる `data/reports.csv` と `data/meta.json` を一組で公開リポジトリへ反映します。**このモードはファイル生成までで、自動公開ジョブの導入・起動は行いません。** 既存のReportsフォルダがDriveへ同期されている場合は、その同期経路も利用できます。
+
+## 自動公開 1. GitHubで専用トークンを用意
 
 GitHubの **Settings → Developer settings → Personal access tokens → Fine-grained tokens** で作成します。
 
@@ -35,7 +70,7 @@ GitHubの **Settings → Developer settings → Personal access tokens → Fine-
 
 ChatGPTのGitHubプラグインの認証は、NASへ自動的には引き継がれません。
 
-## 2. インストーラーを実行
+## 自動公開 2. インストーラーを実行
 
 配布ファイルは、このフォルダの [install_public_publish.sh](install_public_publish.sh) です。
 
@@ -60,7 +95,7 @@ Container StationのDockerを自動検出し、既存の `ota-downloader:v01` �
 
 SQLiteの稼働中WALを読み取れるよう、アーカイブをマウントします。DB接続には `mode=ro` と `query_only=ON` を使用します。
 
-## 3. 公開結果を確認
+## 自動公開 3. 公開結果を確認
 
 QNAPのシェル用です。
 

@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "version": "finance-public-authorities-v2-20261127",
+  "records": [
+    {
+      "name": "北海道",
+      "code": "01",
+      "domains": [
+        "pref.hokkaido.lg.jp"
+      ]
+    },
+    {
+      "name": "青森県",
+      "code": "02",
+      "domains": [
+        "pref.aomori.lg.jp"
+      ]
+    },
+    {
+      "name": "岩手県",
+      "code": "03",
+      "domains": [
+        "pref.iwate.jp"
+      ]
+    },
+    {
+      "name": "宮城県",
+      "code": "04",
+      "domains": [
+        "pref.miyagi.jp"
+      ]
+    },
+    {
+      "name": "秋田県",
+      "code": "05",
+      "domains": [
+        "pref.akita.lg.jp"
+      ]
+    },
+    {
+      "name": "山形県",
+      "code": "06",
+      "domains": [
+        "pref.yamagata.jp"
+      ]
+    },
+    {
+      "name": "福島県",
+      "code": "07",
+      "domains": [
+        "pref.fukushima.lg.jp"
+      ]
+    },
+    {
+      "name": "茨城県",
+      "code": "08",
+      "domains": [
+        "pref.ibaraki.jp"
+      ]
+    },
+    {
+      "name": "栃木県",
+      "code": "09",
+      "domains": [
+        "pref.tochigi.lg.jp"
+      ]
+    },
+    {
+      "name": "群馬県",
+      "code": "10",
+      "domains": [
+        "pref.gunma.jp"
+      ]
+    },
+    {
+      "name": "埼玉県",
+      "code": "11",
+      "domains": [
+        "pref.saitama.lg.jp"
+      ]
+    },
+    {
+      "name": "千葉県",
+      "code": "12",
+      "domains": [
+        "pref.chiba.lg.jp"
+      ]
+    },
+    {
+      "name": "東京都",
+      "code": "13",
+      "domains": [
+        "metro.tokyo.lg.jp"
+      ]
+    },
+    {
+      "name": "神奈川県",
+      "code": "14",
+      "domains": [
+        "pref.kanagawa.jp"
+      ]
+    },
+    {
+      "name": "新潟県",
+      "code": "15",
+      "domains": [
+        "pref.niigata.lg.jp"
+      ]
+    },
+    {
+      "name": "富山県",
+      "code": "16",
+      "domains": [
+        "pref.toyama.jp"
+      ]
+    },
+    {
+      "name": "石川県",
+      "code": "17",
+      "domains": [
+        "pref.ishikawa.lg.jp"
+      ]
+    },
+    {
+      "name": "福井県",
+      "code": "18",
+      "domains": [
+        "pref.fukui.lg.jp"
+      ]
+    },
+    {
+      "name": "山梨県",
+      "code": "19",
+      "domains": [
+        "pref.yamanashi.jp"
+      ]
+    },
+    {
+      "name": "長野県",
+      "code": "20",
+      "domains": [
+        "pref.nagano.lg.jp"
+      ]
+    },
+    {
+      "name": "岐阜県",
+      "code": "21",
+      "domains": [
+        "pref.gifu.lg.jp"
+      ]
+    },
+    {
+      "name": "静岡県",
+      "code": "22",
+      "domains": [
+        "pref.shizuoka.jp"
+      ]
+    },
+    {
+      "name": "愛知県",
+      "code": "23",
+      "domains": [
+        "pref.aichi.jp"
+      ]
+    },
+    {
+      "name": "三重県",
+      "code": "24",
+      "domains": [
+        "pref.mie.lg.jp"
+      ]
+    },
+    {
+      "name": "滋賀県",
+      "code": "25",
+      "domains": [
+        "pref.shiga.lg.jp"
+      ]
+    },
+    {
+      "name": "京都府",
+      "code": "26",
+      "domains": [
+        "pref.kyoto.jp"
+      ]
+    },
+    {
+      "name": "大阪府",
+      "code": "27",
+      "domains": [
+        "pref.osaka.lg.jp"
+      ]
+    },
+    {
+      "name": "兵庫県",
+      "code": "28",
+      "domains": [
+        "pref.hyogo.lg.jp"
+      ]
+    },
+    {
+      "name": "奈良県",
+      "code": "29",
+      "domains": [
+        "pref.nara.lg.jp"
+      ]
+    },
+    {
+      "name": "和歌山県",
+      "code": "30",
+      "domains": [
+        "pref.wakayama.lg.jp"
+      ]
+    },
+    {
+      "name": "鳥取県",
+      "code": "31",
+      "domains": [
+        "pref.tottori.lg.jp"
+      ]
+    },
+    {
+      "name": "島根県",
+      "code": "32",
+      "domains": [
+        "pref.shimane.lg.jp"
+      ]
+    },
+    {
+      "name": "岡山県",
+      "code": "33",
+      "domains": [
+        "pref.okayama.lg.jp"
+      ]
+    },
+    {
+      "name": "広島県",
+      "code": "34",
+      "domains": [
+        "pref.hiroshima.lg.jp"
+      ]
+    },
+    {
+      "name": "山口県",
+      "code": "35",
+      "domains": [
+        "pref.yamaguchi.lg.jp"
+      ]
+    },
+    {
+      "name": "徳島県",
+      "code": "36",
+      "domains": [
+        "pref.tokushima.lg.jp"
+      ]
+    },
+    {
+      "name": "香川県",
+      "code": "37",
+      "domains": [
+        "pref.kagawa.lg.jp"
+      ]
+    },
+    {
+      "name": "愛媛県",
+      "code": "38",
+      "domains": [
+        "pref.ehime.jp"
+      ]
+    },
+    {
+      "name": "高知県",
+      "code": "39",
+      "domains": [
+        "pref.kochi.lg.jp"
+      ]
+    },
+    {
+      "name": "福岡県",
+      "code": "40",
+      "domains": [
+        "pref.fukuoka.lg.jp"
+      ]
+    },
+    {
+      "name": "佐賀県",
+      "code": "41",
+      "domains": [
+        "pref.saga.lg.jp"
+      ]
+    },
+    {
+      "name": "長崎県",
+      "code": "42",
+      "domains": [
+        "pref.nagasaki.jp"
+      ]
+    },
+    {
+      "name": "熊本県",
+      "code": "43",
+      "domains": [
+        "pref.kumamoto.jp"
+      ]
+    },
+    {
+      "name": "大分県",
+      "code": "44",
+      "domains": [
+        "pref.oita.jp"
+      ]
+    },
+    {
+      "name": "宮崎県",
+      "code": "45",
+      "domains": [
+        "pref.miyazaki.lg.jp"
+      ]
+    },
+    {
+      "name": "鹿児島県",
+      "code": "46",
+      "domains": [
+        "pref.kagoshima.jp"
+      ]
+    },
+    {
+      "name": "沖縄県",
+      "code": "47",
+      "domains": [
+        "pref.okinawa.jp"
+      ]
+    },
+    {
+      "name": "総務省",
+      "code": "MIC",
+      "domains": [
+        "soumu.go.jp"
+      ]
+    }
+  ]
+}

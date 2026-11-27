@@ -15,13 +15,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import publisher as p
 
 
-def make_data(extra=False, *, date="2026-11-27T23:00:00+09:00"):
+def make_data(extra=False, *, date="2026-11-27T23:00:00+09:00", mic=False, additional_authority=None):
     rows = [
         ["東京テスト後援会", "東京都", "2025", "4", "https://www.senkyo.metro.tokyo.lg.jp/reports/one.pdf", "https://www.senkyo.metro.tokyo.lg.jp/reports/"],
         ["神奈川テスト後援会", "神奈川県", "2025", "", "https://www.pref.kanagawa.jp/reports/two.pdf", ""],
     ]
     if extra:
         rows.append(["追加団体", "神奈川県", "2025", "8", "https://www.pref.kanagawa.jp/reports/three.pdf", ""])
+    if mic:
+        rows.append(["総務省対象団体", "総務省", "2025", "", "https://www.soumu.go.jp/reports/mic.pdf", "https://www.soumu.go.jp/reports/"])
+    if additional_authority:
+        domain = p.AUTHORITY_HOSTS[additional_authority][0]
+        rows.append(["新しい都道府県の団体", additional_authority, "2025", "5", f"https://www.{domain}/reports/additional.pdf", ""])
     stream = io.StringIO(newline="")
     writer = csv.writer(stream)
     writer.writerow(p.HEADERS)
@@ -29,8 +34,9 @@ def make_data(extra=False, *, date="2026-11-27T23:00:00+09:00"):
     reports = stream.getvalue().encode("utf-8-sig")
     meta = {
         "version": "finance-public-year-guard-v1-20261127", "target_report_year": 2025,
-        "updated_at": date, "total": len(rows), "scope": list(p.AUTHORITIES),
-        "regions": {"東京都": 1, "神奈川県": len(rows) - 1}, "missing_pages": 1,
+        "updated_at": date, "total": len(rows), "scope": p.ordered_authorities(row[1] for row in rows),
+        "regions": {name: sum(row[1] == name for row in rows) for name in p.ordered_authorities(row[1] for row in rows)},
+        "missing_pages": sum(not row[3] for row in rows),
         "reports_csv_sha256": p.sha256(reports),
     }
     return reports, meta
@@ -131,6 +137,34 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(2, result.meta["total"])
         self.assertEqual(1, result.meta["missing_pages"])
 
+    def test_mic_and_new_prefecture_scope_tracks_actual_rows(self):
+        sample = snapshot(mic=True, additional_authority="埼玉県")
+        self.assertEqual(["埼玉県", "東京都", "神奈川県", "総務省"], sample.meta["scope"])
+        self.assertEqual({"埼玉県": 1, "東京都": 1, "神奈川県": 1, "総務省": 1}, sample.meta["regions"])
+        self.assertEqual(2, sample.meta["missing_pages"])
+
+    def test_all_registered_sources_have_separate_official_domains(self):
+        self.assertEqual(48, len(p.AUTHORITIES))
+        for authority, domains in p.AUTHORITY_HOSTS.items():
+            for domain in domains:
+                with self.subTest(authority=authority, domain=domain):
+                    self.assertTrue(p.official(f"https://www.{domain}/example.pdf", authority))
+                    self.assertFalse(p.official(f"https://www.{domain}.example.org/example.pdf", authority))
+        self.assertFalse(p.official("https://www.soumu.go.jp/a.pdf", "東京都"))
+        self.assertFalse(p.official("https://www.pref.kanagawa.jp/a.pdf", "総務省"))
+        self.assertFalse(p.official("https://www.soumu.go.jp/a.pdf", "未登録"))
+
+    def test_unknown_authority_and_absent_scope_rejected(self):
+        reports, meta = make_data()
+        altered = reports.decode("utf-8-sig").replace("東京都", "未登録").encode("utf-8-sig")
+        with self.assertRaises(p.PublishError):
+            p.parse_reports(altered)
+        meta["scope"] = ["埼玉県", *meta["scope"]]
+        meta["regions"]["埼玉県"] = 0
+        with self.assertRaises(p.PublishError) as caught:
+            p.validate_bytes(reports, encode_meta(meta))
+        self.assertEqual("meta_counts_mismatch", caught.exception.code)
+
     def test_wrong_year_rejected_even_with_new_hash(self):
         reports, meta = make_data()
         reports = reports.replace(b",2025,", b",2024,")
@@ -202,7 +236,7 @@ class ValidationTests(unittest.TestCase):
             sample = write_snapshot(folder)
             pointer = {
                 "schema_version": 1, "kind": "political-finance-public-snapshot",
-                "target_report_year": 2025, "scope": list(p.AUTHORITIES), "snapshot_path": relative,
+                "target_report_year": 2025, "scope": sample.meta["scope"], "snapshot_path": relative,
                 "reports_csv_path": relative + "/data/reports.csv", "metadata_path": relative + "/data/meta.json",
                 "total": sample.meta["total"], "regions": sample.meta["regions"],
                 "files_sha256": {p.FILES[0]: p.sha256(sample.reports), p.FILES[1]: p.sha256(sample.metadata)},
@@ -249,6 +283,23 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual(p.git_blob_sha(b"existing index"), new_tree["index.html"])
         self.assertEqual(p.git_blob_sha(b"other file"), new_tree["other.txt"])
         self.assertNotIn("do-not-log-this-token", json.dumps(result))
+
+    def test_legacy_two_authorities_accept_mic_then_reject_rollback(self):
+        client = self.make_client()
+        result = p.publish_snapshot(client, snapshot(mic=True))
+        self.assertEqual("repository_updated", result["state"])
+        self.assertEqual(1, result["regions"]["総務省"])
+        client.requests.clear()
+        with self.assertRaises(p.PublishError) as caught:
+            p.publish_snapshot(client, snapshot(date="2026-11-28T10:00:00+09:00"))
+        self.assertEqual("public_rows_removed", caught.exception.code)
+        self.assertFalse(any(method != "GET" for method, _, _ in client.requests))
+
+    def test_future_prefecture_is_added_without_reconfiguration(self):
+        client = self.make_client()
+        result = p.publish_snapshot(client, snapshot(mic=True, additional_authority="大阪府"))
+        self.assertEqual("repository_updated", result["state"])
+        self.assertEqual(1, result["regions"]["大阪府"])
 
     def test_equal_csv_does_not_publish_only_new_timestamp(self):
         client = self.make_client()

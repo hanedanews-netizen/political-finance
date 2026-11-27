@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-FILES = ["publisher.py", "service.py", "export_data.py", "config.example.json"]
+FILES = ["publisher.py", "service.py", "export_data.py", "sources.py",
+         "authorities.json", "export_handoff.py", "config.example.json"]
 
 SHELL = r'''#!/bin/sh
 # QNAP public-data publisher; writes only its own app and container.
@@ -24,6 +25,17 @@ finance_publish_lock=
 finance_publish_previous_id=
 finance_publish_previous_running=false
 finance_publish_restore=0
+finance_publish_mode=publish
+case "$#" in
+    0) ;;
+    1)
+        case "$1" in
+            --export-only) finance_publish_mode=export ;;
+            *) echo "Usage: sh install_public_publish.sh [--export-only]" >&2; exit 2 ;;
+        esac
+        ;;
+    *) echo "Usage: sh install_public_publish.sh [--export-only]" >&2; exit 2 ;;
+esac
 
 finance_publish_cleanup() {
     if [ -n "$finance_publish_tty_state" ]; then
@@ -91,7 +103,8 @@ data=base64.b64decode(raw.split(marker,1)[1],validate=False)
 if hashlib.sha256(data).hexdigest()!=sys.argv[1]:
     raise SystemExit("ERROR: payload SHA-256 mismatch")
 items=json.loads(gzip.decompress(data))
-expected={"publisher.py","service.py","export_data.py","config.example.json"}
+expected={"publisher.py","service.py","export_data.py","sources.py",
+          "authorities.json","export_handoff.py","config.example.json"}
 if set(items)!=expected:
     raise SystemExit("ERROR: unexpected payload files")
 for name,content in items.items():
@@ -107,6 +120,27 @@ for name,content in items.items():
     path.chmod(0o644)
 print("PAYLOAD SHA-256 OK / FILES",len(items))
 PY
+
+if [ "$finance_publish_mode" = export ]; then
+    finance_publish_reports=/share/NASDevelopment/_reports
+    if [ ! -d "$finance_publish_reports" ]; then
+        echo "ERROR: 出力先 /share/NASDevelopment/_reports が見つかりません。" >&2
+        exit 1
+    fi
+    echo "=== 総務省・都道府県の取得済み2025年分を公開用ZIPへ出力 ==="
+    docker run --rm --memory 192m --cpus 0.5 \
+        -v "$finance_publish_root:/archive" \
+        -v "$finance_publish_release:/app:ro" \
+        -v "$finance_publish_reports:/reports" \
+        --entrypoint python "$finance_publish_image" \
+        /app/export_handoff.py --root /archive \
+        --output /reports/finance_public_all_2025.zip
+    echo "=== 公開用ZIPの生成・整合性確認が完了 ==="
+    echo "ZIP: /share/NASDevelopment/_reports/finance_public_all_2025.zip"
+    echo "件数: /share/NASDevelopment/_reports/finance_public_all_2025_status.json"
+    echo "このモードは公開用ファイルの作成までです。GitHubへの反映は別に行います。"
+    exit 0
+fi
 
 if [ ! -f "$finance_publish_app/config.json" ]; then
     cp "$finance_publish_release/config.example.json" "$finance_publish_app/config.json"
@@ -201,7 +235,7 @@ printf '%s\n' "$finance_publish_release" > "$finance_publish_app/current_release
 echo
 echo "=== 公開データ自動更新ジョブを起動 ==="
 echo "起動後すぐ、その後は1時間ごとに最新DBを確認します。"
-echo "対象: 2025年分・東京都/神奈川県。公開ファイル: data/reports.csv, data/meta.json"
+echo "対象: 2025年分・47都道府県/総務省の取得済みデータ。公開ファイル: data/reports.csv, data/meta.json"
 echo "状態: /share/OtaGikaiAI/logs/finance_public_publish_status.json"
 echo "確認: docker logs --tail 20 $finance_publish_name"
 echo "publication_state=published は公開サイトのCSV照合まで完了したことを示します。"

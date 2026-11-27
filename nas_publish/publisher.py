@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish validated 2025 Tokyo/Kanagawa CSV snapshots to one GitHub repository.
+"""Publish validated 2025 registered-authority CSV snapshots to one repository.
 
 No PDF, SQLite database, index.html, or arbitrary local file is uploaded. This
 module does not collect reports or regenerate a snapshot: call the existing
@@ -29,11 +29,13 @@ import urllib.request
 import uuid
 from dataclasses import dataclass
 
+from sources import AUTHORITY_HOSTS, AUTHORITY_ORDER, official, ordered_authorities
 
-VERSION = "finance-public-publisher-v1-20261127"
+
+VERSION = "finance-public-publisher-v2-20261127"
 REPOSITORY = "hanedanews-netizen/political-finance"
 YEAR = 2025
-AUTHORITIES = ("東京都", "神奈川県")
+AUTHORITIES = AUTHORITY_ORDER
 HEADERS = ("title", "authority", "report_year", "pages", "pdf_url", "source_url")
 FILES = ("data/reports.csv", "data/meta.json")
 META_KEYS = frozenset(("version", "target_report_year", "updated_at", "total",
@@ -95,25 +97,12 @@ def timestamp(value) -> dt.datetime:
         raise PublishError("invalid_timestamp", "更新日時にはタイムゾーン付きの日時が必要です。") from exc
 
 
-def official(url: str, authority: str) -> bool:
-    suffix = {"東京都": "metro.tokyo.lg.jp", "神奈川県": "pref.kanagawa.jp"}.get(authority)
-    try:
-        parts = urllib.parse.urlsplit(url)
-        host = (parts.hostname or "").lower()
-        return bool(suffix and parts.scheme == "https" and not parts.username
-                    and not parts.password and parts.port in (None, 443)
-                    and not re.search(r"[\x00-\x20\x7f]", url)
-                    and (host == suffix or host.endswith("." + suffix)))
-    except (TypeError, ValueError):
-        return False
-
-
 def parse_reports(data: bytes) -> dict:
     check(0 < len(data) <= CSV_LIMIT, "csv_size", "公開 CSV のサイズが許容範囲外です。")
     try:
         reader = csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
         check(tuple(reader.fieldnames or ()) == HEADERS, "csv_columns", "公開 CSV の列が一致しません。")
-        regions = {name: 0 for name in AUTHORITIES}
+        regions = {}
         urls = set()
         missing = 0
         for row in reader:
@@ -130,12 +119,14 @@ def parse_reports(data: bytes) -> dict:
                   "csv_pages", "ページ数は正の整数または空欄である必要があります。")
             check(row["pdf_url"] not in urls, "duplicate_url", "公開 CSV の PDF URL が重複しています。")
             urls.add(row["pdf_url"])
-            regions[row["authority"]] += 1
+            regions[row["authority"]] = regions.get(row["authority"], 0) + 1
             missing += not row["pages"]
     except (UnicodeError, csv.Error) as exc:
         raise PublishError("invalid_csv", "公開 CSV を正常に読めません。") from exc
     check(bool(urls), "empty_csv", "空の公開データは送信できません。")
-    return {"total": len(urls), "regions": regions, "missing_pages": missing,
+    scope = ordered_authorities(regions)
+    return {"total": len(urls), "scope": scope,
+            "regions": {name: regions[name] for name in scope}, "missing_pages": missing,
             "urls": frozenset(urls)}
 
 
@@ -156,8 +147,11 @@ def validate_bytes(reports: bytes, metadata: bytes, snapshot_id: str = "manual")
     check(0 < len(metadata) <= META_LIMIT, "meta_size", "公開メタデータのサイズが許容範囲外です。")
     meta = json_object(metadata, "meta.json")
     check(set(meta) == META_KEYS, "meta_columns", "公開メタデータの項目が一致しません。")
+    scope = meta.get("scope")
     check(type(meta.get("target_report_year")) is int and meta["target_report_year"] == YEAR
-          and meta.get("scope") == list(AUTHORITIES),
+          and isinstance(scope, list) and bool(scope)
+          and all(isinstance(name, str) and name in AUTHORITY_HOSTS for name in scope)
+          and scope == ordered_authorities(scope),
           "meta_scope", "公開メタデータの対象年・地域が一致しません。")
     check(isinstance(meta.get("version"), str) and 0 < len(meta["version"]) <= 128,
           "meta_version", "公開メタデータの版が不正です。")
@@ -167,7 +161,8 @@ def validate_bytes(reports: bytes, metadata: bytes, snapshot_id: str = "manual")
           and meta["reports_csv_sha256"] == sha256(reports),
           "csv_hash_mismatch", "CSV と公開メタデータの SHA-256 が一致しません。")
     stats = parse_reports(reports)
-    check(type(meta.get("total")) is int and meta["total"] == stats["total"]
+    check(meta["scope"] == stats["scope"]
+          and type(meta.get("total")) is int and meta["total"] == stats["total"]
           and type(meta.get("missing_pages")) is int and meta["missing_pages"] == stats["missing_pages"]
           and isinstance(meta.get("regions"), dict) and meta["regions"] == stats["regions"]
           and all(type(n) is int for n in meta["regions"].values()),
@@ -220,7 +215,7 @@ def load_current_snapshot(archive_root: Path | str) -> Snapshot:
     pointer = json_object(regular_bytes(pointer_path, META_LIMIT), "current.json")
     check(pointer.get("schema_version") == 1
           and pointer.get("kind") == "political-finance-public-snapshot"
-          and pointer.get("target_report_year") == YEAR and pointer.get("scope") == list(AUTHORITIES),
+          and pointer.get("target_report_year") == YEAR and isinstance(pointer.get("scope"), list),
           "invalid_pointer", "current.json が対象の公開スナップショットを指していません。")
     relative = pointer.get("snapshot_path")
     directory = safe_path(root, relative)
@@ -234,6 +229,7 @@ def load_current_snapshot(archive_root: Path | str) -> Snapshot:
     hashes = pointer.get("files_sha256", {})
     check(isinstance(hashes, dict) and hashes.get(FILES[0]) == sha256(result.reports)
           and hashes.get(FILES[1]) == sha256(result.metadata)
+          and pointer.get("scope") == result.meta["scope"]
           and pointer.get("total") == result.meta["total"]
           and pointer.get("regions") == result.meta["regions"],
           "pointer_mismatch", "current.json と公開スナップショットが一致しません。")

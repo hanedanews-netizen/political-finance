@@ -26,7 +26,8 @@ class ServiceIntegrationTests(unittest.TestCase):
             ("東京対象", "東京都", 2025, "https://www.senkyo.metro.tokyo.lg.jp/a.pdf", "", "a", "done"),
             ("神奈川対象", "神奈川県", 2025, "https://www.pref.kanagawa.jp/b.pdf", "", "b", "done"),
             ("旧年対象外", "東京都", 2024, "https://www.senkyo.metro.tokyo.lg.jp/c.pdf", "", "c", "done"),
-            ("総務省対象外", "総務省", 2025, "https://www.soumu.go.jp/d.pdf", "", "d", "done"),
+            ("総務省対象", "総務省", 2025, "https://www.soumu.go.jp/d.pdf", "", "d", "done"),
+            ("総務省旧年対象外", "総務省", 2024, "https://www.soumu.go.jp/old.pdf", "", "old", "done"),
             ("未取得", "東京都", 2025, "https://www.senkyo.metro.tokyo.lg.jp/e.pdf", "", "e", "pending"),
         ]
         catalog.executemany("INSERT INTO finance_documents_v1 VALUES(?,?,?,?,?,?,?)", rows)
@@ -49,10 +50,44 @@ class ServiceIntegrationTests(unittest.TestCase):
         paths = list((self.root / "database").glob("*.sqlite3"))
         before = {p: p.read_bytes() for p in paths}
         result = service.preflight(self.root)
-        self.assertEqual(result["total"], 2)
-        self.assertEqual(result["regions"], {"東京都": 1, "神奈川県": 1})
-        self.assertEqual(result["missing_pages"], 1)
+        self.assertEqual(result["total"], 3)
+        self.assertEqual(result["regions"], {"東京都": 1, "神奈川県": 1, "総務省": 1})
+        self.assertEqual(result["missing_pages"], 2)
         self.assertEqual(before, {p: p.read_bytes() for p in paths})
+
+    def test_future_prefecture_downloads_appear_automatically(self):
+        catalog = sqlite3.connect(self.root / "database/archive_catalog.sqlite3")
+        catalog.executemany("INSERT INTO finance_documents_v1 VALUES(?,?,?,?,?,?,?)", [
+            ("千葉対象", "千葉県", 2025, "https://www.pref.chiba.lg.jp/new.pdf", "", "chiba", "done"),
+            ("埼玉未取得", "埼玉県", 2025, "https://www.pref.saitama.lg.jp/pending.pdf", "", "saitama", "pending"),
+            ("大阪旧年", "大阪府", 2024, "https://www.pref.osaka.lg.jp/old.pdf", "", "osaka", "done"),
+        ])
+        catalog.commit()
+        catalog.close()
+        with tempfile.TemporaryDirectory() as temporary:
+            snapshot = service.generate(self.root, Path(temporary))
+        self.assertEqual(snapshot.meta["total"], 4)
+        self.assertEqual(snapshot.meta["scope"], ["千葉県", "東京都", "神奈川県", "総務省"])
+        self.assertNotIn("埼玉県", snapshot.meta["regions"])
+        rows = list(csv.DictReader(io.StringIO(snapshot.reports.decode("utf-8-sig"))))
+        self.assertEqual("", next(row["pages"] for row in rows if row["authority"] == "総務省"))
+        self.assertEqual("", next(row["pages"] for row in rows if row["authority"] == "千葉県"))
+
+    def test_unknown_authority_and_wrong_official_host_stop_export(self):
+        for authority, url in (("未登録", "https://www.soumu.go.jp/x.pdf"),
+                               ("総務省", "https://www.pref.kanagawa.jp/x.pdf")):
+            with self.subTest(authority=authority):
+                catalog = sqlite3.connect(self.root / "database/archive_catalog.sqlite3")
+                catalog.execute("INSERT INTO finance_documents_v1 VALUES(?,?,?,?,?,?,?)",
+                                ("不正対象", authority, 2025, url, "", "bad", "done"))
+                catalog.commit()
+                catalog.close()
+                with self.assertRaises(ValueError):
+                    service.preflight(self.root)
+                catalog = sqlite3.connect(self.root / "database/archive_catalog.sqlite3")
+                catalog.execute("DELETE FROM finance_documents_v1 WHERE sha256='bad'")
+                catalog.commit()
+                catalog.close()
 
     def test_repository_update_is_not_marked_published_until_hash_matches(self):
         with patch.object(service.publisher, "read_token", return_value="secret"), \
