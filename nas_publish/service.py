@@ -19,7 +19,7 @@ import export_data
 import publisher
 
 
-VERSION = "finance-public-service-v1-20261127"
+VERSION = "finance-public-service-v2-20261128"
 PUBLIC_CSV = "https://hanedanews-netizen.github.io/political-finance/data/reports.csv"
 PUBLIC_META = "https://hanedanews-netizen.github.io/political-finance/data/meta.json"
 JST = dt.timezone(dt.timedelta(hours=9))
@@ -79,7 +79,10 @@ def cycle(config: dict, stop: threading.Event, *, verify_seconds: int = 300) -> 
                               "message": "GitHub上のCSVを確認しました。公開サイトへの反映を確認しています。"})
         deadline = time.monotonic() + verify_seconds
         while not stop.is_set():
-            if public_matches(snapshot.csv_sha256):
+            # The publisher may retain separately validated official-index URLs
+            # that have not reached the NAS catalog yet. Verify the exact merged
+            # CSV actually committed, not the input catalog-only export.
+            if public_matches(result["reports_csv_sha256"]):
                 return write(config, {**result, "publication_state": "published",
                                      "published_checked_at": now(),
                                      "public_url": PUBLIC_CSV,

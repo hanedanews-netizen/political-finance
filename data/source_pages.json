@@ -1,0 +1,2270 @@
+{
+  "schema_version": 1,
+  "reports_csv_sha256": "e53d5bfa0ea1697315fbb1db7e849a8eb00b0dd7632e48521fe9cc93a6ee21ec",
+  "pages": [
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/index.html",
+      "sha256": "871b1a845d164c37c17cec49eaaa217c202ca6f1afe1b4da790356fdfd09d129",
+      "checked_at": "2026-11-27T16:43:09+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0001koumeitou/index.html",
+      "sha256": "0be2d270af334a748216059dcf9d5950ba8f8d0ae19be48d4ddd7e63451ea661",
+      "checked_at": "2026-11-27T16:43:13+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0002kokuminnminnshutou/index.html",
+      "sha256": "8696542d2efa195a389d36e853dbb051ff883822241a15a3d3cf240b6cbb63fd",
+      "checked_at": "2026-11-27T16:43:17+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0003sanseitou/index.html",
+      "sha256": "273e8db23c8286efb9dbe4656b3260ee029ce842e577d65c9c03300ea96c194a",
+      "checked_at": "2026-11-27T16:43:22+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0004syakaiminsyutou/index.html",
+      "sha256": "fd2ad6f9ff0723690fbd2ff758734845c14fa3090d3586dc45ed79a2b38e859d",
+      "checked_at": "2026-11-27T16:43:26+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0005jiyuuminsyutou/index.html",
+      "sha256": "27a609c5a211b10cb674dc4dbec2452722b4760022b691db6f9e502a71a61038",
+      "checked_at": "2026-11-27T16:43:30+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0006nipponishinnokai/index.html",
+      "sha256": "f546d92ba947fcc79abaf43eda7fd05abf08512af59483c5ce3b8e104039b082",
+      "checked_at": "2026-11-27T16:43:34+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0007nihonkyousantou/index.html",
+      "sha256": "7f72f2badb3069c9e0aeb0c17d4ded08f6d910d61f478cd331244f2e38b72e2e",
+      "checked_at": "2026-11-27T16:43:39+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0008rikkenminsyutou/index.html",
+      "sha256": "fc04d13e9078d8b14ddaa18d96013c4e34e9de56577e615b2fdb663ac6de00c0",
+      "checked_at": "2026-11-27T16:43:43+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0101kuni_a/index.html",
+      "sha256": "9abe4f68abbaf1d41591b05d1db2bb67381304291c57433c24525f006e0d85ac",
+      "checked_at": "2026-11-27T16:43:46+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0102kuni_i/index.html",
+      "sha256": "04d6ce81aac3cba8a3dbe56271e1b448e4c66d2df9dd5105064195a3ee9631a1",
+      "checked_at": "2026-11-27T16:43:52+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0104kuni_e/index.html",
+      "sha256": "981ada41b81d39a2fd2026f1d2bf4016828f089d81178d25882f9a595e69eb16",
+      "checked_at": "2026-11-27T16:43:57+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0105kuni_o/index.html",
+      "sha256": "e1a6ed2f831f325c58fc4cbf07e6fcc39701a2c9b0cf3e6a760029e1d755b3b5",
+      "checked_at": "2026-11-27T16:44:02+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0106kuni_ka/index.html",
+      "sha256": "172ea7f7384a07e4f60d0317760b5a4a2de7a75bfee3d17d3c51c47b12b1f288",
+      "checked_at": "2026-11-27T16:44:06+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0108kuni_ku/index.html",
+      "sha256": "360052554088f11485da140904f8b41dd8761e64a02d2eccb6f185a45cd99031",
+      "checked_at": "2026-11-27T16:44:12+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0109kuni_ke/index.html",
+      "sha256": "1502e60e2e5cfc375abbe5ab893e6d04b1a8d7c57b88b50c5cee3adfe43e701e",
+      "checked_at": "2026-11-27T16:44:16+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0110kuni_ko/index.html",
+      "sha256": "c1c3312db68351649c2b9dd47148c145e7ee7dcf8981cc23677e18e3491b5b8c",
+      "checked_at": "2026-11-27T16:44:20+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0111kuni_sa/index.html",
+      "sha256": "9787e08c4a8e4e01387ea21dba95b9f4c193a11c6dcf3f9a63f6ef125909444c",
+      "checked_at": "2026-11-27T16:44:25+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0112kuni_si/index.html",
+      "sha256": "911b354643650ca6c185b4ab08f9a64d661fc4c11694d00bf02148813c2061f8",
+      "checked_at": "2026-11-27T16:44:29+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0114kuni_se/index.html",
+      "sha256": "0b21c3134032af70705789311db0c7ce98c0f93c8e05f86f9b8dffb129d1e93a",
+      "checked_at": "2026-11-27T16:44:34+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0115kuni_so/index.html",
+      "sha256": "d33d8c620442514383e2e93c432e0cb80e4f900e86b1b1ab2520b22e458a007c",
+      "checked_at": "2026-11-27T16:44:38+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0117kuni_ti/index.html",
+      "sha256": "a64a917391130f224dae5d76193d7e115b08f40a4e25ce995d54c20cd848ce2a",
+      "checked_at": "2026-11-27T16:44:41+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0119kuni_te/index.html",
+      "sha256": "ab47be5d5cbb527f016b2773121efbe87e252520148eea161462ef0cd0df6fbd",
+      "checked_at": "2026-11-27T16:44:46+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0120kuni_to/index.html",
+      "sha256": "33f6cde3e1da3489690c85357d9e4ae094dde24c21d88af29baa47da91cf27d3",
+      "checked_at": "2026-11-27T16:44:50+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0121kuni_na/index.html",
+      "sha256": "01706fd7b79c7bb36a82b1dddb8099730e0964eef8894ecee5ce392709c135ca",
+      "checked_at": "2026-11-27T16:44:54+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0122kuni_ni/index.html",
+      "sha256": "c251fad136c1b1b2ff704171540b42d39b4aeab1a7dd81227b345c4089732257",
+      "checked_at": "2026-11-27T16:45:00+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0126kuni_ha/index.html",
+      "sha256": "11be0465661ee9abf10b7003e0999436577d2ec414fa77016ba6e1b7003cce4d",
+      "checked_at": "2026-11-27T16:45:04+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0128kuni_hu/index.html",
+      "sha256": "3b8f915d525b35a42729e761e14fc72bef2d4ae5f131e61670b008d099ee7957",
+      "checked_at": "2026-11-27T16:45:08+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0130kuni_ho/index.html",
+      "sha256": "1a9b4c833873f3dd5ea43d5f9819ecec8839e00345efddcb9d047b0dc55b7866",
+      "checked_at": "2026-11-27T16:45:12+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0131kuni_ma/index.html",
+      "sha256": "02cc50fc2b9faf58e8c6908d69ebdb53c6d9e231655c1360befed3617620d4ee",
+      "checked_at": "2026-11-27T16:45:16+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0132kuni_mi/index.html",
+      "sha256": "8448f4c328564af68b59d77e73f828fd6903b719113fe8b81da9fe86c6d8cca4",
+      "checked_at": "2026-11-27T16:45:20+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0136kuni_ya/index.html",
+      "sha256": "146435151a5985ce9cae2371d4a80f689a0eb49256c9fe82498af905326a837a",
+      "checked_at": "2026-11-27T16:45:26+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0138kuni_yo/index.html",
+      "sha256": "977a939cc76af7072d9556f97326734e8df714ff3786950f90764611a728c337",
+      "checked_at": "2026-11-27T16:45:31+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0140kuni_ri/index.html",
+      "sha256": "f9791fa73f58920fc2cd22dd7b2376aa88da6af7eb7f6d9ea52fb222f19867aa",
+      "checked_at": "2026-11-27T16:45:36+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0144kuni_wa/index.html",
+      "sha256": "2fa089de6b5367a82c4ffaa7ca4513119dab82a5c668e68e396dea34d9da84f4",
+      "checked_at": "2026-11-27T16:45:42+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0201kanri_a/index.html",
+      "sha256": "17628b6d0f247f75eecc69b972d8fdbc3bc0bd7a233f4196a15f6e8867fa062c",
+      "checked_at": "2026-11-27T16:45:47+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0202kanri_i/index.html",
+      "sha256": "a231569cd19c036a2c2389a3cef3a452c604a9a5bcd10de7413abea40b252731",
+      "checked_at": "2026-11-27T16:45:52+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0203kanri_u/index.html",
+      "sha256": "f563a21dfb3904a88aa16193a30de552a98ec9d70ecdfe743806d14d463eb6a4",
+      "checked_at": "2026-11-27T16:45:58+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0204kanri_e/index.html",
+      "sha256": "24e9a167b00b4d8019567ba1d02bcc47bf22f0fed2a97737efd68f4fa1939c80",
+      "checked_at": "2026-11-27T16:46:03+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0205kanri_o/index.html",
+      "sha256": "ec253bd47a517e55947c4767509ca77560aef8dc53ba4a11869ed2bc903e2ed2",
+      "checked_at": "2026-11-27T16:46:08+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0206kanri_ka/index.html",
+      "sha256": "e1e10ce5db894ca8bd5db57077a4e08171c0aae98f10773f641f22199e9cd7b2",
+      "checked_at": "2026-11-27T16:46:13+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0207kanri_ki/index.html",
+      "sha256": "9386551ae7c5c7a69c9776e05c1f53fe222a1815c92fcfb256bff1fda612afad",
+      "checked_at": "2026-11-27T16:46:19+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0208kanri_ku/index.html",
+      "sha256": "330d7a7eeb6fcdfe399c6ce1aeb1495bbecc2ae2601bfd987c8abd3840b8d1f4",
+      "checked_at": "2026-11-27T16:46:24+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0209kanri_ke/index.html",
+      "sha256": "238e3ed790276df99c79403f2af203440509aa18c524187c303523180e957820",
+      "checked_at": "2026-11-27T16:46:29+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0210kanri_ko/index.html",
+      "sha256": "56902a5814dfc3cc2e5eb63508d50a1f3758e87586383865c7724013ca84a9d4",
+      "checked_at": "2026-11-27T16:46:35+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0211kanri_sa/index.html",
+      "sha256": "cad462b359da5bcaa274437630903a55275df3d93477b8a3d202c36f5c11f854",
+      "checked_at": "2026-11-27T16:46:40+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0212kanri_si/index.html",
+      "sha256": "be13e85d1aa747ac547c2945696925b0e516130b97a826b620ddef0c9e9eaaa0",
+      "checked_at": "2026-11-27T16:46:46+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0213kanri_su/index.html",
+      "sha256": "b35af6d987a2dffcde5296805806daa531557a38efb3edbd634e61cfc9e20ac9",
+      "checked_at": "2026-11-27T16:46:51+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0214kanri_se/index.html",
+      "sha256": "fe54e826e9a33913972cb89974c7537f5d7bced4ebc6c424837df43f35969f71",
+      "checked_at": "2026-11-27T16:46:56+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0215kanri_so/index.html",
+      "sha256": "f0de36834f7c41393d0ec69e69372e59b117f8d5c56c2f61c063477220911220",
+      "checked_at": "2026-11-27T16:47:01+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0216kanri_ta/index.html",
+      "sha256": "f15a5df9ebfa0c03d44a313136d6d73086ba7472a5300842de4a4f28da265b4c",
+      "checked_at": "2026-11-27T16:47:06+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0217kanri_ti/index.html",
+      "sha256": "5a4778b48448af4089cd2e95f47f40f5eab8004fd9598617ff4b62dda5454f7b",
+      "checked_at": "2026-11-27T16:47:11+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0218kanri_tu/index.html",
+      "sha256": "7f5cb9248689159d8e5a387bf14880f76feba914c4bbe5784c6a7fcdd21a0291",
+      "checked_at": "2026-11-27T16:47:17+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0219kanri_te/index.html",
+      "sha256": "d80b6c98febe68a350165c877e20a3b36da0386bd6ffa5a5a33ebb998592ca17",
+      "checked_at": "2026-11-27T16:47:23+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0220kanri_to/index.html",
+      "sha256": "64905644061fbbab6b3d9b8f3e7992bea2cd386434873a992795754fe149a456",
+      "checked_at": "2026-11-27T16:47:30+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0221kanri_na/index.html",
+      "sha256": "ec9ea70547d45ca813afdc510c175a9f0741c7e83684b109de9022d9cae759e1",
+      "checked_at": "2026-11-27T16:47:36+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0222kanri_ni/index.html",
+      "sha256": "ee0cd068df8ebeb148fd246fc5b000c0c36f3ec451a4f0c0ee1228b4c5a831d6",
+      "checked_at": "2026-11-27T16:47:42+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0224kanri_ne/index.html",
+      "sha256": "010d300bc28f2fea5561832a552fb9879dd0a333d1cbbc82872a376800b50231",
+      "checked_at": "2026-11-27T16:47:47+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0225kanri_no/index.html",
+      "sha256": "f632ad7b65c6c9511a292414b0666332098cfe50d60df1b7ae581dc30d45fa9e",
+      "checked_at": "2026-11-27T16:47:53+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0226kanri_ha/index.html",
+      "sha256": "19b5531dc6966f34b606f294591e54a17c4e8eb0338d87f6e554e9c44e678dbe",
+      "checked_at": "2026-11-27T16:47:58+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0227kanri_hi/index.html",
+      "sha256": "7f76d8f7a9e14d43fcb186edee3d31475d285338f5f0770b3d593afe7d6d251d",
+      "checked_at": "2026-11-27T16:48:03+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0228kanri_hu/index.html",
+      "sha256": "ef75b48407646041df8b5c1f19f76c233b90ad299eed230081b7223259a33dd6",
+      "checked_at": "2026-11-27T16:48:08+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0229kanri_he/index.html",
+      "sha256": "32e0d98a3ea705ebde2013fd4778b2b60b495fc21260004d1d7368cf01f2a71d",
+      "checked_at": "2026-11-27T16:48:14+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0230kanri_ho/index.html",
+      "sha256": "55ec8ee8ffc4eea14cc1b1a945289f671679929ca7e67c7c395d2ff726c85c82",
+      "checked_at": "2026-11-27T16:48:19+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0231kanri_ma/index.html",
+      "sha256": "bc1924392b6d69c22133c8dc62899c66c18ff0be32f2c5ef7b9430156a5ae411",
+      "checked_at": "2026-11-27T16:48:25+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0232kanri_mi/index.html",
+      "sha256": "c62eec0a7da95576fb651fd61bbffba39fe3c7f6973ecfad3e827995da98bd23",
+      "checked_at": "2026-11-27T16:48:30+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0233kanri_mu/index.html",
+      "sha256": "bf8f6b485eaa25afe109225c33fb9aaed86aaba1c66ec323a0468e00ddc7154a",
+      "checked_at": "2026-11-27T16:48:35+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0235kanri_mo/index.html",
+      "sha256": "41e0a4c1a41f085d391f365715161442b99e6215f3d31f4fafc81047052b3792",
+      "checked_at": "2026-11-27T16:48:40+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0236kanri_ya/index.html",
+      "sha256": "38ddfd3398157a3a7a8a25311b17db49cacfc521a63d0eadecac8c7cd11a4aab",
+      "checked_at": "2026-11-27T16:48:45+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0237kanri_yu/index.html",
+      "sha256": "4db7a8e5cc9f89d4ee11cf7d5359cb8129fb51d3f3d9bdef80686ab85e4e83b1",
+      "checked_at": "2026-11-27T16:48:51+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0238kanri_yo/index.html",
+      "sha256": "4ce7a5a33ae610083ee7226d3c3e8666606ebf201a7722c7c54aa0bdf5137c90",
+      "checked_at": "2026-11-27T16:48:58+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0240kanri_ri/index.html",
+      "sha256": "4e7d6a0f088a5146745e276af3a358cf4d2ee601f182b2dafddac81511dc156e",
+      "checked_at": "2026-11-27T16:49:03+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0244kanri_wa/index.html",
+      "sha256": "f4ded9e02a9a6807336ee00be964986577f16ef101ca0935c45897d60517a544",
+      "checked_at": "2026-11-27T16:49:13+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0301sonota_a/index.html",
+      "sha256": "3f030ca843186f1ba1d97f089289e4a59e304b3fa76914084630f1cfa00ea3ff",
+      "checked_at": "2026-11-27T16:49:18+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0302sonota_i/index.html",
+      "sha256": "3e71258464c82ee9f49c1e65f89d6752c5c0140d7befd5711dbc64a27182f670",
+      "checked_at": "2026-11-27T16:49:24+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0303sonota_u/index.html",
+      "sha256": "6e5b21caa8d7025e28c436af91f63b2a7efe56875fa9ac6a5ef5f2ef98a45bda",
+      "checked_at": "2026-11-27T16:49:30+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0304sonota_e/index.html",
+      "sha256": "b6832b01b8fc270be318ba8bac05df4c41ef8b1a7c8f7cf5721d476151ab8cff",
+      "checked_at": "2026-11-27T16:49:35+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0305sonota_o/index.html",
+      "sha256": "233feaa40b369f084befc19ad41c3befa98404fbdd7d6ed3399afc4a95d082bb",
+      "checked_at": "2026-11-27T16:49:40+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0306sonota_ka/index.html",
+      "sha256": "ec8acea0b82ef2984d56b1c3405a7c6fb2a0d9dcd102e9afdffd90fd48ca98d1",
+      "checked_at": "2026-11-27T16:49:46+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0307sonota_ki/index.html",
+      "sha256": "0d93765378c39ab0f1a88a3ed8f02ff471d47a7ebbee7755c05a27a14f41e9ee",
+      "checked_at": "2026-11-27T16:49:51+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0308sonota_ku/index.html",
+      "sha256": "1ae45c6affafdd975a9bbc01e946520771765c7c252a283b6cf0c99fd1d8466a",
+      "checked_at": "2026-11-27T16:49:56+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0309sonota_ke/index.html",
+      "sha256": "26454cdd39408a967a1919a4525e687626e7a0d2dc436c5d541dce522a9b02af",
+      "checked_at": "2026-11-27T16:50:01+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0310sonota_ko/index.html",
+      "sha256": "3e153694a6fd15c441ad885959b422adf2ebe99d00294397386b6c4f28ac8b0f",
+      "checked_at": "2026-11-27T16:50:07+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0311sonota_sa/index.html",
+      "sha256": "4d910c9c262200ca82a02291127f4f5ed4cb403c9427b4b445777e09ed9712bc",
+      "checked_at": "2026-11-27T16:50:13+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0312sonota_si/index.html",
+      "sha256": "c73da5544d185a0c9ea5bec614def5df05662672d5a3e4d4ee38423a6f3f9720",
+      "checked_at": "2026-11-27T16:50:19+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0313sonota_su/index.html",
+      "sha256": "37293bd87de0e99990535177cb1337be8fdaba5201359878c4a9370a9e302679",
+      "checked_at": "2026-11-27T16:50:24+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0314sonota_se/index.html",
+      "sha256": "7473567a2fe82602d3f01ffff0f18cc9aa0bcdc6561fa72445f89f10dd4f5aa8",
+      "checked_at": "2026-11-27T16:50:30+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0315sonota_so/index.html",
+      "sha256": "c491734132e810a1271be41705695cbb027030614ef86507d31833307b716761",
+      "checked_at": "2026-11-27T16:50:35+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0316sonota_ta/index.html",
+      "sha256": "7d8de08c3bf74701a9a67d69b4914102e706de4e41e89cf2254e25708450526d",
+      "checked_at": "2026-11-27T16:50:40+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0317sonota_ti/index.html",
+      "sha256": "3da9ba2b786d34c2d8aa2df4afd4171362b531f8ffe799b81f9ba1e251a038a6",
+      "checked_at": "2026-11-27T16:50:46+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0318sonota_tu/index.html",
+      "sha256": "60ad0ed2eaddc91a55cb32d5a91e94e577ea0aa5a711d245e498b13bc52e8870",
+      "checked_at": "2026-11-27T16:50:51+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0319sonota_te/index.html",
+      "sha256": "5f90bd7b355e24632014be09a25e02002c42e49b8854e9fdc25f62a592619f82",
+      "checked_at": "2026-11-27T16:50:56+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0320sonota_to/index.html",
+      "sha256": "7905f42ebd9c6315533da95eba3e8263c59ca9f225b956e5776f31d94a53e860",
+      "checked_at": "2026-11-27T16:51:01+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0321sonota_na/index.html",
+      "sha256": "e57d3d7170176b3312121a2c92c5cfe5517a816d8852889fae11c27445e51804",
+      "checked_at": "2026-11-27T16:51:06+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0322sonota_ni/index.html",
+      "sha256": "10a7413098519f987ffd06b46a42d24cd140e894d0edc945f293b184d2e13336",
+      "checked_at": "2026-11-27T16:51:11+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0324sonota_ne/index.html",
+      "sha256": "840423239f5b1cf32e7305b3be8badea9b99156ba5745f298e421f0de9f5dc3f",
+      "checked_at": "2026-11-27T16:51:16+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0325sonota_no/index.html",
+      "sha256": "1d08f24e846c883e934c73ab55c3b7b80cf790f1ffdd9367395e464cfeb42621",
+      "checked_at": "2026-11-27T16:51:21+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0326sonota_ha/index.html",
+      "sha256": "a353e1a152e05dbe78a239a1cbfc703aaa45b3c5a57cae31324acfbbe6d7909e",
+      "checked_at": "2026-11-27T16:51:26+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0327sonota_hi/index.html",
+      "sha256": "657b15e5aef7f664dde4809d31fbb7b0dde0e2f3b454d572b80d840af53a78b4",
+      "checked_at": "2026-11-27T16:51:31+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0328sonota_hu/index.html",
+      "sha256": "fe6163fc6e6fac3d71f9fa4d2a74cf617e91343a34ade6fa0531a5b7ae9577a1",
+      "checked_at": "2026-11-27T16:51:37+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0329sonota_he/index.html",
+      "sha256": "6dba3f0d1341f6d2c96c6118ccf7fc5cc0078f423b19d4dcdd7cc75ab505b863",
+      "checked_at": "2026-11-27T16:51:43+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0330sonota_ho/index.html",
+      "sha256": "b9ff5fdc8e1e265b2d8615503da91ae24b8f8719358518436ef71a4602f2f36e",
+      "checked_at": "2026-11-27T16:51:48+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0331sonota_ma/index.html",
+      "sha256": "c7a8f781592fe1db4f94d222692d8aeff62149e234a98f9593f789253d8f22d0",
+      "checked_at": "2026-11-27T16:51:53+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0332sonota_mi/index.html",
+      "sha256": "c255b589a6ca817235e5ebd04f72994656c1af1b608f2461aea8a028d0aaa9df",
+      "checked_at": "2026-11-27T16:51:59+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0333sonota_mu/index.html",
+      "sha256": "ed7cca7ed54f72c2d115dceefed28e141e9deb8884598b240629435e8a4b700d",
+      "checked_at": "2026-11-27T16:52:05+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0334sonota_me/index.html",
+      "sha256": "714ed3adee357ff5dd80a3e9ded2601d608aeeb6355e42d7a2faf1a4ab4849ee",
+      "checked_at": "2026-11-27T16:52:10+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0335sonota_mo/index.html",
+      "sha256": "c992c7bed4e487429e799628607ed1ba025bab76d8609597fe2418decc2a287d",
+      "checked_at": "2026-11-27T16:52:15+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0336sonota_ya/index.html",
+      "sha256": "5188c94b40c493244ab9bd6ef776100ddee5b12cd799c3e3c3ec4384164a792e",
+      "checked_at": "2026-11-27T16:52:21+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0337sonota_yu/index.html",
+      "sha256": "993c550806a651831755ec1063b933622abd581f3372b88fe116be3c014d7f27",
+      "checked_at": "2026-11-27T16:52:26+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0338sonota_yo/index.html",
+      "sha256": "9a35ea6010aa1687ed486bff50fbacb255b9e18998e15e1afb3e9119cf9dfced",
+      "checked_at": "2026-11-27T16:52:32+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0340sonota_ri/index.html",
+      "sha256": "b77a9e01ee6933d919462b0e8a12d97fb2e4db6b9f8a55e9d604e1269598fdb3",
+      "checked_at": "2026-11-27T16:52:37+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0341sonota_ru/index.html",
+      "sha256": "e5f2624b1f01545c80710ad2a07dacfe0d650a38dfd6c9872660a0f7105761ad",
+      "checked_at": "2026-11-27T16:52:42+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0342sonota_re/index.html",
+      "sha256": "1e1b6ab771ce8e153a6342b51b9fbbf9fa213728ee616c0b68c9664c79f4c8e8",
+      "checked_at": "2026-11-27T16:52:48+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "神奈川県",
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0344sonota_wa/index.html",
+      "sha256": "5164fff11239df3ece4b68c8052357beb59fc0d880dcad57a0d3ba201bd33508",
+      "checked_at": "2026-11-27T16:52:53+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表(令和7年分 定期公表) : 神奈川県",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/760227.html",
+      "sha256": "848cddc76c58c69061bd5d27f72c7d3cc145ff6cf6362bcd0d481b7ec66456fb",
+      "checked_at": "2026-11-27T16:43:10+00:00",
+      "title": "政治資金収支報告書 令和8年11月26日公表分 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758467.html",
+      "sha256": "7cc71f66a5998b8d946712b885eeddf79b21c0b9bfd7d9079def704933311931",
+      "checked_at": "2026-11-27T16:43:16+00:00",
+      "title": "令和7年分 政党の支部「公明党」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758498.html",
+      "sha256": "12c0a702c549a71813c9e6c560e4146f874ea376829355a16bd9d2b85f990835",
+      "checked_at": "2026-11-27T16:43:21+00:00",
+      "title": "令和7年分 政党の支部「国民民主党」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758503.html",
+      "sha256": "288292c0a24e57310224ff45b17b78953c74d0b47f65cb9db2612964389a42a3",
+      "checked_at": "2026-11-27T16:43:26+00:00",
+      "title": "令和7年分 政党の支部「参政党」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758507.html",
+      "sha256": "e91d421c762599234c5bd953b620398e311c8a63c6b01c122d502a4ceb2bf714",
+      "checked_at": "2026-11-27T16:43:30+00:00",
+      "title": "令和7年分 政党の支部「社会民主党」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758522.html",
+      "sha256": "cbe593a637c82eb57d4ff161535fa076b7f4bc32e9e96c48fa35c8d5617bf29e",
+      "checked_at": "2026-11-27T16:43:35+00:00",
+      "title": "令和7年分 政党の支部「自由民主党」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758524.html",
+      "sha256": "bee0649a8aa6600024a8cef9338a6971d36852210bd8a9a7b3285ae004cdf6e5",
+      "checked_at": "2026-11-27T16:43:39+00:00",
+      "title": "令和7年分 政党の支部「日本維新の会」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758535.html",
+      "sha256": "4bfc2e09e41ba940bb2c2cb50f16185b5482233b360fdcaa2e4f51eacf9daca8",
+      "checked_at": "2026-11-27T16:43:44+00:00",
+      "title": "令和7年分 政党の支部「日本保守党」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758537.html",
+      "sha256": "61cb7a80596b2340fe918d36b149c91de3ff1b9fc8c4351763ab5e0760531026",
+      "checked_at": "2026-11-27T16:43:52+00:00",
+      "title": "令和7年分 政党の支部「日本共産党」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758539.html",
+      "sha256": "522a5016b89dc74edb3decf602ed133cbc65b2d94d076263bd3a05880df13809",
+      "checked_at": "2026-11-27T16:43:59+00:00",
+      "title": "令和7年分 政党の支部「立憲民主党」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758542.html",
+      "sha256": "3d54a90810f24c8aa188c863a66bc48bcc4ba96f35e00fd3fc748cce0282818c",
+      "checked_at": "2026-11-27T16:44:04+00:00",
+      "title": "令和7年分 国会議員関係政治団体 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758550.html",
+      "sha256": "3ade4397661a7eaa6cd99da4630b2ab5fecef909ec52c6ca23eccbaf0739c2a6",
+      "checked_at": "2026-11-27T16:44:09+00:00",
+      "title": "令和7年分 資金管理団体「あ行(あ~お)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758552.html",
+      "sha256": "5b45878c78f23119d9d5c5beaaf83c62a4c8aa77c1de72d5dc53becdfafece2b",
+      "checked_at": "2026-11-27T16:44:15+00:00",
+      "title": "令和7年分 資金管理団体「か行(か~こ)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758554.html",
+      "sha256": "f94e407fc86b26f01e5d174b016f6fec373bd78c62d1ecf824163a2220dfc768",
+      "checked_at": "2026-11-27T16:44:20+00:00",
+      "title": "令和7年分 資金管理団体「さ行(さ~そ)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758566.html",
+      "sha256": "b94aca4ad6ffb2a5f0cb8fe5e6d84ffa29857599d23d9515310b6edc21b82968",
+      "checked_at": "2026-11-27T16:44:25+00:00",
+      "title": "令和7年分 資金管理団体「た行(た~と)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758567.html",
+      "sha256": "e97c1e7fea3109f304b6da1e1f43d9f9ac6ce1593e3f470f8f072d8d389760ed",
+      "checked_at": "2026-11-27T16:44:29+00:00",
+      "title": "令和7年分 資金管理団体「な行(な~の)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758568.html",
+      "sha256": "0e5dfa85d976cfe753c81b4e3041eed5603581435575a4bbd30b44bcd250ff30",
+      "checked_at": "2026-11-27T16:44:34+00:00",
+      "title": "令和7年分 資金管理団体「は行(は~ほ)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758571.html",
+      "sha256": "558d99ee3a8423c9aa86bc244727fae7ac8b8c6ff111659db1e0d155450b39b1",
+      "checked_at": "2026-11-27T16:44:40+00:00",
+      "title": "令和7年分 資金管理団体「ま行(ま~も)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758573.html",
+      "sha256": "f79c9f67770a20ce81c3de466df31759165f301538093c46f16dd16aa1c515e5",
+      "checked_at": "2026-11-27T16:44:45+00:00",
+      "title": "令和7年分 資金管理団体「や行(や~よ)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758575.html",
+      "sha256": "466adf5b74ecdb71c18c91c171023066f3fab695caad80554e2d3b6185a8068c",
+      "checked_at": "2026-11-27T16:44:51+00:00",
+      "title": "令和7年分 資金管理団体「わ行」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758577.html",
+      "sha256": "bec8ea284e30aa242d59268b6d22ca222e8a02e933ae33d3a97324652aec7995",
+      "checked_at": "2026-11-27T16:44:56+00:00",
+      "title": "令和7年分 その他の政治団体「あ行(あ~お)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758584.html",
+      "sha256": "704060948817a6fd3554229cb4832ced02c858a10a57cca1d1ff0f5adc8b3c2f",
+      "checked_at": "2026-11-27T16:45:03+00:00",
+      "title": "令和7年分 その他の政治団体「か行(か~こ)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758588.html",
+      "sha256": "91a064f7b50779e05119a44dd29b5f0544fad61caf592bfe0158ad358781b5a0",
+      "checked_at": "2026-11-27T16:45:09+00:00",
+      "title": "令和7年分 その他の政治団体「さ行(さ~そ)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758601.html",
+      "sha256": "f31442492cc79e66234a845bca50daac3568fcb09fda7bc89f8b8e7c35439801",
+      "checked_at": "2026-11-27T16:45:16+00:00",
+      "title": "令和7年分 その他の政治団体「た行(た~と)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758602.html",
+      "sha256": "e38e0267849858a5fdd5354d712a6fccf6aa60b6800d1508ee8956547360d81c",
+      "checked_at": "2026-11-27T16:45:20+00:00",
+      "title": "令和7年分 その他の政治団体「な行(な~の)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758603.html",
+      "sha256": "8cc2c56e1db3efa3bbd9e51830733d03f8ed63f4a92ed9b19058a9904fbd580f",
+      "checked_at": "2026-11-27T16:45:27+00:00",
+      "title": "令和7年分 その他の政治団体「は行(は~ほ)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758605.html",
+      "sha256": "52cf1a8e914903ef940501ef4f8e6e22a47bec248aea7cab8339f7375e1fc653",
+      "checked_at": "2026-11-27T16:45:30+00:00",
+      "title": "令和7年分 その他の政治団体「ま行(ま~も)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758715.html",
+      "sha256": "882f07d0b02ff6d21bf2b7ddf9e5fcb13711908ab785f2b99732cd5f7ec25037",
+      "checked_at": "2026-11-27T16:45:34+00:00",
+      "title": "令和7年分 その他の政治団体「や行(や~よ)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758716.html",
+      "sha256": "ef670c64598ed77cdcfa4b5f47bfae8ff49a056bb7d4f7879f328f664e07ad8c",
+      "checked_at": "2026-11-27T16:45:39+00:00",
+      "title": "令和7年分 その他の政治団体「ら行(ら~ろ)」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "群馬県",
+      "url": "https://www.pref.gunma.jp/page/758717.html",
+      "sha256": "b3925ae72ec7602a2a30bd3a404068ff9d47876e9bdef2d5163f11196d47ad74",
+      "checked_at": "2026-11-27T16:45:43+00:00",
+      "title": "令和7年分 その他の政治団体「わ行」 - 群馬県ホームページ(選挙管理委員会)",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/",
+      "sha256": "402aac83d125fc5a401c84d542f90dc5998eff1a582a70077babb4f8682b97e9",
+      "checked_at": "2026-11-27T16:43:17+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/000010.html",
+      "sha256": "b2754d637634b1d376f318a554d3cfe79ab779b32fccd48b17dd437a9854324e",
+      "checked_at": "2026-11-27T16:43:22+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党本部|公明党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/000020.html",
+      "sha256": "5728048a573638257e928341aa597f9768ea595236e5089db68378157a2c640f",
+      "checked_at": "2026-11-27T16:43:27+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党本部|国民民主党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/000030.html",
+      "sha256": "7d9a4d05b8c77e9055768ad5d1eff22f0f9c58b0fe2ecc32e9eb3d1fcc6f3fb0",
+      "checked_at": "2026-11-27T16:43:32+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党本部|参政党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/000040.html",
+      "sha256": "e756917df690421a7a4345b781726d7add4e203e922d9cd13abc55db12f647aa",
+      "checked_at": "2026-11-27T16:43:37+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党本部|社会民主党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/000050.html",
+      "sha256": "f1987e4dedfd49e7e4c95dbba905b6848341179eb23e8cdc764c955cc89b7de7",
+      "checked_at": "2026-11-27T16:43:42+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党本部|自由民主党本部",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/000060.html",
+      "sha256": "374983a57a4f1134c31991d755e68d7d57e851931fafe7151857cc634ac3c78d",
+      "checked_at": "2026-11-27T16:43:48+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党本部|チームみらい",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/000070.html",
+      "sha256": "b92110ac6f014d94293b56441e1dff47571b05b03332f0c247ef0328dcb04604",
+      "checked_at": "2026-11-27T16:43:53+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党本部|日本維新の会",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/000080.html",
+      "sha256": "2569687655013f35a13a460d7a7b4a26fdcc813744addf490a520998a8a06e74",
+      "checked_at": "2026-11-27T16:43:58+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党本部|日本保守党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/000090.html",
+      "sha256": "8048bc2ac3b6bb33c059cf343a43888320e5ca964998cb4071ad55fcb65c0c89",
+      "checked_at": "2026-11-27T16:44:03+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党本部|日本共産党中央委員会",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/000100.html",
+      "sha256": "fc6928926233665995c5e1f78c274506e50f12098471f45020f5d9969ebda3e1",
+      "checked_at": "2026-11-27T16:44:08+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党本部|みんなでつくる党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/000110.html",
+      "sha256": "dede83b12765fe211f2f3ad772b571c93c1bcdb0553d7a48047b28625e137c18",
+      "checked_at": "2026-11-27T16:44:13+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党本部|立憲民主党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/000120.html",
+      "sha256": "fb26d5d808d71a81c00a976e2e6a7e6836b71a8d47478166684bf80e80e5c929",
+      "checked_at": "2026-11-27T16:44:18+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党本部|れいわ新選組",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SL/000010.html",
+      "sha256": "0bab4deb9fb7d551e2d1d69b57a484cce5ea4862ba4ab08b22679c9a80fa6961",
+      "checked_at": "2026-11-27T16:44:25+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党の支部|公明党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SL/000020.html",
+      "sha256": "071e724925ebc1f6412ce9accf5a5ffb89ce2c5691ba61e863c1cbac5a93e65c",
+      "checked_at": "2026-11-27T16:44:31+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党の支部|国民民主党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SL/000030.html",
+      "sha256": "fdbcc0893bda97f50f809692a0f3fc3c32f8ba241aad0fcfff325610552a8861",
+      "checked_at": "2026-11-27T16:44:36+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党の支部|参政党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SL/000040.html",
+      "sha256": "50c482129809535d2b9c309b43914ef96aa5533dd40d2e2077c5ddade171facd",
+      "checked_at": "2026-11-27T16:44:40+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党の支部|社会民主党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SL/000050.html",
+      "sha256": "05f934f197ed89a82520c9369802057efe0733c5a95a8332d220a22f86542755",
+      "checked_at": "2026-11-27T16:44:45+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党の支部|自由民主党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SL/000060.html",
+      "sha256": "b922e519bc5dec229fa035e95245d7220dc228235936605dbbe4fb249e147d71",
+      "checked_at": "2026-11-27T16:44:50+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党の支部|日本維新の会",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SL/000070.html",
+      "sha256": "1d3deecd4e46f38599a0fceb4464a21463887f97f5abd7ff3678e6c72519c0d7",
+      "checked_at": "2026-11-27T16:44:55+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党の支部|立憲民主党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SL/000080.html",
+      "sha256": "7bbca4b51b398268727985caa5398498c6e44533fab40d120beb54c48356ba1d",
+      "checked_at": "2026-11-27T16:45:00+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政党の支部|れいわ新選組",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/007210.html",
+      "sha256": "19c17cf24cb08a841311068d7d3c7e018f61c9699b6e1ec1a0f6339aaf38aa98",
+      "checked_at": "2026-11-27T16:45:05+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政治資金団体|一般財団法人国民政治協会",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/007220.html",
+      "sha256": "ec878eca3f0aa66651d2067ade05c9650648722468ad8293982789c41b3da725",
+      "checked_at": "2026-11-27T16:45:10+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政治資金団体|国民改革懇話会",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SF/007230.html",
+      "sha256": "c418624100b2ee65bea716df632af7701c978b52332e3fc79cf7db48cd245fa2",
+      "checked_at": "2026-11-27T16:45:15+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|政治資金団体|未来創造党",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/01.html",
+      "sha256": "a72d6776b1785cc4b4b1c49e7146bd84c3880d5f23eb00fedf8a0526d87c349d",
+      "checked_at": "2026-11-27T16:45:20+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ア」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/02.html",
+      "sha256": "e35e8910bfdb00e4a9584f9ba4e7129defc96a27ae1c42b31ec818227542a15b",
+      "checked_at": "2026-11-27T16:45:25+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「イ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/03.html",
+      "sha256": "4dacbb1fcce3da30034613f229f8810c03026d8a39d7653f478c61a0224b97b1",
+      "checked_at": "2026-11-27T16:45:30+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ウ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/04.html",
+      "sha256": "48f474a9f12b7e749d5fc2328fdfa49c59b4f99fbe6618418800d2a3b154a8bb",
+      "checked_at": "2026-11-27T16:45:36+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「エ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/05.html",
+      "sha256": "4a38ff6ec454bfc0d6ada9cc575145e0327798228c5bdeab3d96c87f2ddb5782",
+      "checked_at": "2026-11-27T16:45:41+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「オ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/06.html",
+      "sha256": "81985f52e0de4802a01cb6145f87a95a790a00d079d4a2ca22862297a66394d4",
+      "checked_at": "2026-11-27T16:45:46+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「カ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/07.html",
+      "sha256": "efb91a72de20b65a32225854a68f4e0f92de3a1bb3f88e4754d27aea57c5681f",
+      "checked_at": "2026-11-27T16:45:51+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「キ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/08.html",
+      "sha256": "87ca4298a4ab94b9fb5d377776d4cc17a65e0f9af79b4fc6f0b290bbd3ffa3d0",
+      "checked_at": "2026-11-27T16:45:57+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ク」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/09.html",
+      "sha256": "11417fd36b66984d65425d0e10bc5913b30c5e0682bd4c016d15b54b94f4e127",
+      "checked_at": "2026-11-27T16:46:02+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ケ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/10.html",
+      "sha256": "b5c5fac8a6b49add88c73fb6b887e9c2b2c9b2ea2d30df4435daa9edb89d5cd6",
+      "checked_at": "2026-11-27T16:46:07+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「コ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/11.html",
+      "sha256": "32213362842faf5e6d9bb9074043aeb1a280dbd5ec6a7523aa957a295cde4ded",
+      "checked_at": "2026-11-27T16:46:12+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「サ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/12.html",
+      "sha256": "a968034869abc88ce09e89cf419798e4028e61949263995a057aef3388ccdbbb",
+      "checked_at": "2026-11-27T16:46:17+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「シ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/13.html",
+      "sha256": "99cfcd55b0fd5ff23cc4f5a78b1c21a8b0a8687256d812e7fab53034549c3f64",
+      "checked_at": "2026-11-27T16:46:22+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ス」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/14.html",
+      "sha256": "9941ad2fd01a600871604dbfdf229c487f9d4824cb9a61b103bbd97209759bae",
+      "checked_at": "2026-11-27T16:46:27+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「セ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/15.html",
+      "sha256": "3d8b000ca01a3bd716c8997b42afa64b4f62e7d4d8a935c9e055f0e632bf8ad1",
+      "checked_at": "2026-11-27T16:46:33+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ソ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/16.html",
+      "sha256": "caa276f75f20cbbe0d3ac91f136ac7fa1d77627239edbbe5b5e838560be87f9d",
+      "checked_at": "2026-11-27T16:46:38+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「タ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/17.html",
+      "sha256": "5834ab533a746a885ae0baa96242683d39dd5ec62439bbf6d6c4bfb589276fb6",
+      "checked_at": "2026-11-27T16:46:43+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「チ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/18.html",
+      "sha256": "b1677b34592434acdc6e6092d1195aebcbda56164573a2cd7942e5114bf60e76",
+      "checked_at": "2026-11-27T16:46:48+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ツ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/19.html",
+      "sha256": "7122ceb6b161c5344c01324b3771dee8893a3fd42a84e555cf7d806722d7cd85",
+      "checked_at": "2026-11-27T16:46:53+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「テ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/20.html",
+      "sha256": "799033a39dfe37d5e72b340797d3cf62dfab685f6ef309a5447a385c1839754d",
+      "checked_at": "2026-11-27T16:46:59+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ト」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/21.html",
+      "sha256": "37c03578538199946ab318f3dd07e84c01223ca0f35056abfe61d731b5aa6f81",
+      "checked_at": "2026-11-27T16:47:04+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ナ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/22.html",
+      "sha256": "5ed9ec6de944c3647e5b6ea9d2c0ef523a26e7d1491e6671cef6abcd36b26775",
+      "checked_at": "2026-11-27T16:47:10+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ニ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/23.html",
+      "sha256": "9af7d3d922eab3a22d914ff7ac26deeccbd408665a54762f2aba3d03abdde2d8",
+      "checked_at": "2026-11-27T16:47:15+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ヌ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/24.html",
+      "sha256": "95faeac40ec4107e9b0287d5cca279f4555dcb0c239b4ee8fc37d36690fb4d79",
+      "checked_at": "2026-11-27T16:47:21+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ネ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/25.html",
+      "sha256": "f1b9cc9018505397ef547f0c7f0870bbfb9bc1468a224ccce0dfc5cbb761dd9b",
+      "checked_at": "2026-11-27T16:47:27+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ノ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/26.html",
+      "sha256": "09db481837bf790c0ed3d8238784b1dee733853700ede0ee81093f0f176cccc8",
+      "checked_at": "2026-11-27T16:47:34+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ハ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/27.html",
+      "sha256": "df9403087721e20f682a5c8c383bacd18f0b212759b114e57888dbbd69c1682c",
+      "checked_at": "2026-11-27T16:47:40+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ヒ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/28.html",
+      "sha256": "5ebd2a0e44e36adbb0e5a62ffc9cf60cea1ca9d3856ec293fbafef8b7865e80c",
+      "checked_at": "2026-11-27T16:47:46+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「フ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/29.html",
+      "sha256": "99412808411f38f911b1af9af611796960fae03eb429a1a7378c7b475c33e635",
+      "checked_at": "2026-11-27T16:47:51+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ヘ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/30.html",
+      "sha256": "0618d0000c12ed4acddfef537c58c4bb12989b45137d305fa4ba9b6df29dba77",
+      "checked_at": "2026-11-27T16:47:56+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ホ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/31.html",
+      "sha256": "d739581480244fd249c582fccefee547d54ce81961e2a57ebd88e1050628335e",
+      "checked_at": "2026-11-27T16:48:01+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「マ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/32.html",
+      "sha256": "74a373c9953c7dcaeeb5891c8fbf77fb6f34d0332b0fd998a0597f39c4bbce62",
+      "checked_at": "2026-11-27T16:48:07+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ミ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/33.html",
+      "sha256": "74baefaff40e00adab7a1a44bad6437fc08924e66680ec8a0ab3ed5498146cfa",
+      "checked_at": "2026-11-27T16:48:12+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ム」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/34.html",
+      "sha256": "8250ce636e4a42103aa5f592116406ee646193b50aadc4e873164dc9505bfadc",
+      "checked_at": "2026-11-27T16:48:18+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「メ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/35.html",
+      "sha256": "07c37ecd0c4272beb21284213cd688049f7333ad0601b34165fe2e65fc917baf",
+      "checked_at": "2026-11-27T16:48:22+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「モ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/36.html",
+      "sha256": "82b36ca4dcc268cbaa5bf5dd0f0c9ad91ae994dea828a8929f14d8f3331409aa",
+      "checked_at": "2026-11-27T16:48:28+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ヤ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/37.html",
+      "sha256": "355a02da854af7e512d4dd18d21b3a9bdea7444b7c5b59150d63e3e58d237138",
+      "checked_at": "2026-11-27T16:48:33+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ユ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/38.html",
+      "sha256": "15e6888baafd04005ac5bcfb5ae6219ef0ff7b2652786bb3caed8add13c985d3",
+      "checked_at": "2026-11-27T16:48:38+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ヨ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/39.html",
+      "sha256": "2d916118078d74a9c7758f9b7cc411d5fe8fecf32a2d1a706ce3db5939db3d26",
+      "checked_at": "2026-11-27T16:48:43+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ラ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/40.html",
+      "sha256": "8fca3746db8867b30e95f606be115e5328eca890f69770a430f117c66fd3300b",
+      "checked_at": "2026-11-27T16:48:48+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「リ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/42.html",
+      "sha256": "7d0b78dcccc341c7639c5b3eeacbabf96f8f283e9bb6ba40154c452fd16dfe0a",
+      "checked_at": "2026-11-27T16:48:53+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「レ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/43.html",
+      "sha256": "2baea0070d768d39895c8f137750dba4b5f1f8e6a9fe0635df772f64bfb77b3f",
+      "checked_at": "2026-11-27T16:48:59+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ロ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/44.html",
+      "sha256": "bd3f33db4bd09bf08693c606912cbb8f6b7d8aae8726a575bd29aa214374fd80",
+      "checked_at": "2026-11-27T16:49:05+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|国会議員関係政治団体(政党の支部を除く。)|「ワ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/01.html",
+      "sha256": "7559bcbd0e38b0a79132f8afda564b57f5e120e6e981ac4c1b0d06fcefc3bc8a",
+      "checked_at": "2026-11-27T16:49:10+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ア」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/02.html",
+      "sha256": "950f69135389020dde2464ee8e679c1424ab22b2229047eb66af71d0c131fec5",
+      "checked_at": "2026-11-27T16:49:15+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「イ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/03.html",
+      "sha256": "458132539e52654be44bce5fcbc1d418d1cdc87edf82c48c35bd8b81768286ba",
+      "checked_at": "2026-11-27T16:49:20+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ウ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/05.html",
+      "sha256": "f48a33bc49a867f1b525a1e4ffbe9a286749f7cf607ff28ba6ac9a36dd88d727",
+      "checked_at": "2026-11-27T16:49:26+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「オ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/06.html",
+      "sha256": "cdc41ca4022219f1c343976f25ed571fc859a9193fb4c35427706b9f854c5180",
+      "checked_at": "2026-11-27T16:49:37+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「カ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/07.html",
+      "sha256": "35303740915f2f32a820117ef25496399dde53e7456f5c290127c39e4edb7b81",
+      "checked_at": "2026-11-27T16:49:42+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「キ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/09.html",
+      "sha256": "52aa25612bce20a2ae37b63438c2843e69e6a7bf5c3d2b3e8350d60404a2aff4",
+      "checked_at": "2026-11-27T16:49:47+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ケ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/10.html",
+      "sha256": "3f611f81e7ad83703cbdf5e850455ea5c800f84bbc006a3a28c8ecadf4bb34ee",
+      "checked_at": "2026-11-27T16:49:51+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「コ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/11.html",
+      "sha256": "11fdb36253e243d737d97f4dd2a61aca7e40a5ea600c82f1f95e13982392223e",
+      "checked_at": "2026-11-27T16:49:57+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「サ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/12.html",
+      "sha256": "36259e99e05f23b71dd695045eb7dcf114810e6c1afae31542f8e32fac5a9fb8",
+      "checked_at": "2026-11-27T16:50:02+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「シ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/14.html",
+      "sha256": "0d3f34e3a3dde43397c43306c04fcaeea6cc09c3650471a74874d3f4e72416b5",
+      "checked_at": "2026-11-27T16:50:07+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「セ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/16.html",
+      "sha256": "a7e1a05b254ee4b75da3a84d145111b4a69028a95042edde874f42027b85d9a9",
+      "checked_at": "2026-11-27T16:50:12+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「タ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/17.html",
+      "sha256": "810bce3e4aa2d1471b4fa9226bee9e372d5b1d2ce9bcb83a1a82087e5a72a2ad",
+      "checked_at": "2026-11-27T16:50:18+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「チ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/18.html",
+      "sha256": "260b75a2c3cf67b818e9436ce440bc27f3a706e6dd81ce02052af8614c8662e1",
+      "checked_at": "2026-11-27T16:50:23+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ツ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/19.html",
+      "sha256": "ebb98a80d28fa87a8f524107c7afc4e64197dac65a66c12dcb27998fca21f3a9",
+      "checked_at": "2026-11-27T16:50:28+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「テ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/20.html",
+      "sha256": "d8e1099b38762ca12d17a310429dfc777495ad914d5a61c6224fad6fd11ac834",
+      "checked_at": "2026-11-27T16:50:33+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ト」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/21.html",
+      "sha256": "1abc56a95021568c3b70fb94bade42a47bda4f5f6adc3572f6d03d048b1681d7",
+      "checked_at": "2026-11-27T16:50:38+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ナ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/22.html",
+      "sha256": "9e9fb67866bedd650831acf30021ae11ededc2cd9bc9c37df1ea98acef12e1cd",
+      "checked_at": "2026-11-27T16:50:43+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ニ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/26.html",
+      "sha256": "e9e47d5834e7cf29bb3f8e6eb3fe46d8941de15ef6f4ef42197ff565e2c29889",
+      "checked_at": "2026-11-27T16:50:47+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ハ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/27.html",
+      "sha256": "fb6633b7bb24c317496c0bd66cbc179b7f2b2521a342269674a4f88358ca45c1",
+      "checked_at": "2026-11-27T16:50:52+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ヒ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/28.html",
+      "sha256": "177f00fc505ce18e7fe341fd68804d31b123e01e94574ccaa0d059d60679d155",
+      "checked_at": "2026-11-27T16:50:58+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「フ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/32.html",
+      "sha256": "04550e80d129ce2537ddcd53b5d618577e41e0155d7e9908079625521349de9f",
+      "checked_at": "2026-11-27T16:51:02+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ミ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/34.html",
+      "sha256": "973286a3e82ac7a22a4de0bb79cf039d13501d19141c3109c9f84b14f767d67f",
+      "checked_at": "2026-11-27T16:51:07+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「メ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/35.html",
+      "sha256": "b67dd1e2acfbd06810ddf0ea1ea69151c7a39df092422495584c5e6ff8cc41c8",
+      "checked_at": "2026-11-27T16:51:12+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「モ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/36.html",
+      "sha256": "d76c6a898e23ebed6c2b9ac1e4742e611330efc89ee7eb820c4658e2140edc49",
+      "checked_at": "2026-11-27T16:51:18+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ヤ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/37.html",
+      "sha256": "d028df08251fa1e74ad124e2036f05abae3620a10c8200262beeaaa470561a15",
+      "checked_at": "2026-11-27T16:51:22+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ユ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/38.html",
+      "sha256": "db05c4a5f605425b07743a157bd7edd542642f9b1864391663e22b8b7282ddb1",
+      "checked_at": "2026-11-27T16:51:28+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ヨ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/40.html",
+      "sha256": "dafca941ae2852e7997d4e240f500d047ee3febc27436881268ee39a8707f410",
+      "checked_at": "2026-11-27T16:51:33+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「リ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/44.html",
+      "sha256": "0cb576bc44e12392cfded274cdc98031da06c0bc5c6b7bafd78bd461a3f3285c",
+      "checked_at": "2026-11-27T16:51:39+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|資金管理団体(国会議員関係政治団体を除く。) |「ワ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/01.html",
+      "sha256": "117535aab17444ec2691246dfc57886a26673a01aa0cee5f57a622f4c388798a",
+      "checked_at": "2026-11-27T16:51:44+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ア」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/02.html",
+      "sha256": "89922119a9faffb63be1850efdac65add1f02341e08699d1926536ab7ffbe34c",
+      "checked_at": "2026-11-27T16:51:49+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「イ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/03.html",
+      "sha256": "24d2176655a8ad2476b02580957705f522d9c7cd43ccd2c2569e919149a2f6ed",
+      "checked_at": "2026-11-27T16:51:55+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ウ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/04.html",
+      "sha256": "2d954a476d5d3a81a949d12ef336900390d9411c255a7a41c18971aceadf49b3",
+      "checked_at": "2026-11-27T16:52:01+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「エ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/05.html",
+      "sha256": "212c593851a550ca7ff212c88df7a5bf6faac3720c8de83566617159528784e8",
+      "checked_at": "2026-11-27T16:52:08+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「オ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/06.html",
+      "sha256": "8bdccf550cab7fd37d0bf9c17e3fb8eeb9c6931357291e23c7a3030852465e0f",
+      "checked_at": "2026-11-27T16:52:13+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「カ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/07.html",
+      "sha256": "66881d8239a844ac8c25ee8b1c72c05b1d319353e50c846b8067750a3f0e8f9b",
+      "checked_at": "2026-11-27T16:52:18+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「キ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/08.html",
+      "sha256": "422c013e3be67e6099493488a5b79c5a137e899aba19e96fd3aa5da00b1d7d2c",
+      "checked_at": "2026-11-27T16:52:23+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ク」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/09.html",
+      "sha256": "30e0532abe133b875e59d8a8436b293c067ec733483894f03f830bc3732e48e6",
+      "checked_at": "2026-11-27T16:52:29+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ケ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/10.html",
+      "sha256": "c4eb5a64fb1ff19e215041495ed92635abbdae9808da7caeec80c67549f7f8cf",
+      "checked_at": "2026-11-27T16:52:34+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「コ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/11.html",
+      "sha256": "a95c087ee68d3ec6af626a4f871d67369d0c3e67f1e8a1645e4f0b4b411e9183",
+      "checked_at": "2026-11-27T16:52:39+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「サ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/12.html",
+      "sha256": "77c3c9712a84657b152e01c4822dfdd3e18b09be030389a0317c06022b018f8e",
+      "checked_at": "2026-11-27T16:52:44+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「シ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/13.html",
+      "sha256": "163fa97dd51e95b88be68efd2c08d07a5c80f4fb2b37ed694b9e7faf3d6c6329",
+      "checked_at": "2026-11-27T16:52:50+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ス」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/14.html",
+      "sha256": "009574638b03952fbf24e2cb42b9b7fa454e21c27cb24a7d1e6e4fc8adf9ef00",
+      "checked_at": "2026-11-27T16:52:55+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「セ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/15.html",
+      "sha256": "721f717108f346890853f2894138e4cb6faeffb04039cb7f654756309c480362",
+      "checked_at": "2026-11-27T16:53:01+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ソ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/16.html",
+      "sha256": "ca8f13540bf24fc51587294c24045107daffca9df935e001b2379f384a4dd51b",
+      "checked_at": "2026-11-27T16:53:06+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「タ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/17.html",
+      "sha256": "9b4b27079591d9f1a05c885859f26bfed211d6010ff2505590be2771a5f0d2ac",
+      "checked_at": "2026-11-27T16:53:12+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「チ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/18.html",
+      "sha256": "e276a187b5039140c6c43971cd715330572dab7df81a11eac1edc5cd59eec829",
+      "checked_at": "2026-11-27T16:53:18+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ツ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/19.html",
+      "sha256": "055476276c7288516281f7cc52c58bdc32e286b3f3cdcb46055bda4138e7a627",
+      "checked_at": "2026-11-27T16:53:24+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「テ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/20.html",
+      "sha256": "fd831c99846c9c079c191e7e85cf1b05a50290bf04f82bb821bb17b010cbe96e",
+      "checked_at": "2026-11-27T16:53:29+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ト」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/21.html",
+      "sha256": "2fabb6370cf38a421c0ed299c1955154e2abb9cb9aaec980bed41a8fcde6f828",
+      "checked_at": "2026-11-27T16:53:34+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ナ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/22.html",
+      "sha256": "ff878fa50c8aebf3337823f0ee822a18efa766bd1c3bb09e43c7ea81830d7d26",
+      "checked_at": "2026-11-27T16:53:39+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ニ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/24.html",
+      "sha256": "e10ee1b449f11491c0a1be5a8193fde0b3a976e30d6efd38daa8ba7809f76765",
+      "checked_at": "2026-11-27T16:53:44+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ネ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/25.html",
+      "sha256": "5c18e948d32c760f2c02659735d3e99a7d2f9e128830858ecbbef6816918c4ea",
+      "checked_at": "2026-11-27T16:53:49+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ノ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/26.html",
+      "sha256": "a310bcad92afd7c37e88c770b08ef0ef76a1b329adeb76772f3893740960c579",
+      "checked_at": "2026-11-27T16:53:55+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ハ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/27.html",
+      "sha256": "b7462c5af02d0a5c65665049d70ed270d1c1557864414c44a221f8d5b97487b9",
+      "checked_at": "2026-11-27T16:54:01+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ヒ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/28.html",
+      "sha256": "ad7f9625c3cec8feb49adcd107285a558834c40c12356fb975eeb317ebab9dd1",
+      "checked_at": "2026-11-27T16:54:06+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「フ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/29.html",
+      "sha256": "26e40ce97e9473f3a8438c89f3fab0adab7fe767701d827fadab17cc32419c80",
+      "checked_at": "2026-11-27T16:54:11+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ヘ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/30.html",
+      "sha256": "889a4aa54e3096589b262ae7cc7ed9179edb13d24d862bccb20f5750cf3310e1",
+      "checked_at": "2026-11-27T16:54:16+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ホ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/31.html",
+      "sha256": "31fd41a82f1113f7a8de634e0ae138115bc7813e32348c14fbcb86596a04fb61",
+      "checked_at": "2026-11-27T16:54:21+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「マ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/32.html",
+      "sha256": "fdff582107cd32734725c029183a9a4c17d37f5349a92f9a3f9ebdf2263beaa3",
+      "checked_at": "2026-11-27T16:54:26+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ミ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/33.html",
+      "sha256": "47692bb124072ce2efd2893b6391116bb0a0f3f62b4fa016ddfded03c78aec66",
+      "checked_at": "2026-11-27T16:54:31+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ム」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/34.html",
+      "sha256": "931687851efc730c0c6bdac42be53a5fa195e0c1f1cfefd87a437219964cd6a3",
+      "checked_at": "2026-11-27T16:54:37+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「メ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/35.html",
+      "sha256": "c59277a640962cac4a7da88f293d49bfd95c9793cab475343e2ac95db8efa40d",
+      "checked_at": "2026-11-27T16:54:42+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「モ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/36.html",
+      "sha256": "ac3bb00dc5abfa989c4799dc518f2215224b55a72c732de43909ac2a3d1d8684",
+      "checked_at": "2026-11-27T16:54:47+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ヤ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/37.html",
+      "sha256": "377d618448dce90e734ed99681fc40bc063b505e342b7219b3b2ff53fdbc3996",
+      "checked_at": "2026-11-27T16:54:52+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ユ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/38.html",
+      "sha256": "476a4248be9c067724c2bbd1f843c4b91082c310ee7035734cdece2d54fa88bf",
+      "checked_at": "2026-11-27T16:54:57+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ヨ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/39.html",
+      "sha256": "0c5b4b5fbac09ced104ba8fc87f0b5825f44dd82b3455bea62190735b9732bd7",
+      "checked_at": "2026-11-27T16:55:02+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ラ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/40.html",
+      "sha256": "12a40ce837b92258327a29b80c1070c2a4e235728b86b139ff3d7ed7f1cf690d",
+      "checked_at": "2026-11-27T16:55:07+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「リ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/42.html",
+      "sha256": "21a71eaee03554cde21b39cb8e953711fd29f0519c0f938902f0c6c5f0a50fda",
+      "checked_at": "2026-11-27T16:55:12+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「レ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/43.html",
+      "sha256": "4892a162b253549606818549b4a4157e36d4b6ee599f275d3868f252c0d12fe5",
+      "checked_at": "2026-11-27T16:55:18+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ロ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/44.html",
+      "sha256": "29e2b460a0d7cadff2b17d0053526ead29163adc107a7f6af1bb32aa39d4d0ee",
+      "checked_at": "2026-11-27T16:55:24+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|その他の政治団体|「ワ」から名称が始まる団体",
+      "report_year": 2025
+    },
+    {
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SG/index.html",
+      "sha256": "8839918541ea8e8d88729a6b5a5e7ee5169f1d7bedda9f4e3d86c95a0ea34c0f",
+      "checked_at": "2026-11-27T16:55:29+00:00",
+      "title": "総務省|政治資金収支報告書|令和8年11月27日公表(令和7年分 定期公表)|総務大臣届出の国会議員関係政治団体の収支報告書(再掲)",
+      "report_year": 2025
+    }
+  ]
+}

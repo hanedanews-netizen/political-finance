@@ -116,6 +116,19 @@ class ServiceIntegrationTests(unittest.TestCase):
         self.assertEqual(result["code"], "export_error")
         github.assert_not_called()
 
+    def test_live_verification_uses_published_merged_hash(self):
+        merged_hash = "b" * 64
+        with patch.object(service.publisher, "read_token", return_value="secret"), \
+             patch.object(service.publisher, "GitHub"), \
+             patch.object(service.publisher, "publish_snapshot", return_value={
+                 "state": "repository_updated", "reports_csv_sha256": merged_hash}), \
+             patch.object(service, "public_matches", return_value=True) as verify, \
+             patch("builtins.print"):
+            result = service.cycle(self.config, threading.Event(), verify_seconds=0)
+        verify.assert_called_once_with(merged_hash)
+        self.assertEqual("published", result["publication_state"])
+        self.assertEqual(merged_hash, result["reports_csv_sha256"])
+
     def test_public_verification_requires_matching_metadata_without_credentials(self):
         with tempfile.TemporaryDirectory() as temporary:
             snapshot = service.generate(self.root, Path(temporary))

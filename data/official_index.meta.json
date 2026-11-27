@@ -1,0 +1,18 @@
+{
+  "version": "finance-public-official-index-v1-20261128",
+  "target_report_year": 2025,
+  "updated_at": "2026-11-27T16:56:02+00:00",
+  "total": 4062,
+  "scope": [
+    "群馬県",
+    "神奈川県",
+    "総務省"
+  ],
+  "regions": {
+    "群馬県": 894,
+    "神奈川県": 369,
+    "総務省": 2799
+  },
+  "missing_pages": 4062,
+  "reports_csv_sha256": "cc8c6ea2023ee02f3e49efb6a1a8f560851cc3d9be501deca1ff6ca880d424fe"
+}

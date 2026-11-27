@@ -32,12 +32,14 @@ from dataclasses import dataclass
 from sources import AUTHORITY_HOSTS, AUTHORITY_ORDER, official, ordered_authorities
 
 
-VERSION = "finance-public-publisher-v2-20261127"
+VERSION = "finance-public-publisher-v3-20261128"
 REPOSITORY = "hanedanews-netizen/political-finance"
 YEAR = 2025
 AUTHORITIES = AUTHORITY_ORDER
 HEADERS = ("title", "authority", "report_year", "pages", "pdf_url", "source_url")
 FILES = ("data/reports.csv", "data/meta.json")
+OFFICIAL_INDEX_FILES = ("data/official_index.csv", "data/official_index.meta.json")
+READ_FILES = (*FILES, *OFFICIAL_INDEX_FILES)
 META_KEYS = frozenset(("version", "target_report_year", "updated_at", "total",
                       "scope", "regions", "missing_pages", "reports_csv_sha256"))
 CSV_LIMIT = 32 * 1024 * 1024
@@ -311,14 +313,14 @@ class GitHub:
         return sha
 
     def file(self, commit_sha: str, path: str) -> bytes | None:
-        check(path in FILES, "public_file_scope", "指定されたファイルは公開更新の対象ではありません。")
+        check(path in READ_FILES, "public_file_scope", "指定されたファイルは公開更新の対象ではありません。")
         try:
             info = self.request("GET", "/contents/" + path + "?ref=" + commit_sha)
         except GitHubError as exc:
             if exc.status == 404:
                 return None
             raise
-        limit = CSV_LIMIT if path == FILES[0] else META_LIMIT
+        limit = CSV_LIMIT if path in (FILES[0], OFFICIAL_INDEX_FILES[0]) else META_LIMIT
         check(isinstance(info, dict) and info.get("type") == "file" and type(info.get("size")) is int
               and 0 <= info["size"] <= limit and isinstance(info.get("sha"), str)
               and GIT_HASH.fullmatch(info["sha"]) is not None,
@@ -361,6 +363,70 @@ class GitHub:
               "github_invalid_response", "GitHub のブランチ更新を確認できません。")
 
 
+def official_index_snapshot(client: GitHub, head: str) -> Snapshot | None:
+    """Read the optional, explicitly maintained pair at the same immutable head.
+
+    Only two 404 responses mean absence. A partial pair, an invalid snapshot, or
+    any other network/API error stops the run; it cannot silently drop links.
+    This publisher never writes either fallback file.
+    """
+    reports = client.file(head, OFFICIAL_INDEX_FILES[0])
+    metadata = client.file(head, OFFICIAL_INDEX_FILES[1])
+    check((reports is None) == (metadata is None), "official_index_pair_incomplete",
+          "公式掲載一覧の CSV とメタデータが一組で存在しないため、公開更新を停止しました。")
+    if reports is None:
+        return None
+    try:
+        return validate_bytes(reports, metadata, "official-index-" + head)
+    except PublishError as exc:
+        raise PublishError("official_index_invalid",
+                           "公式掲載一覧の年分・公式リンク・件数・SHA-256 の検査に失敗しました。") from exc
+
+
+def merge_official_index(snapshot: Snapshot, fallback: Snapshot,
+                         current_csv: bytes | None) -> Snapshot:
+    """Overlay NAS records on the validated, explicit official-link fallback.
+
+    Current public rows are used only to preserve known page counts for URLs
+    in the fallback. They are never an implicit allowlist of retained rows.
+    """
+    def rows(data: bytes) -> dict[str, dict]:
+        return {r["pdf_url"]: r for r in csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline=""))}
+
+    incoming, indexed = rows(snapshot.reports), rows(fallback.reports)
+    if current_csv is not None:
+        parse_reports(current_csv)
+    current = rows(current_csv) if current_csv is not None else {}
+    identities = {}
+    for collection in (current, indexed, incoming):
+        for url, row in collection.items():
+            identity = (row["authority"], row["report_year"])
+            check(url not in identities or identities[url] == identity,
+                  "official_index_identity_conflict",
+                  "同じ公式 PDF の届出先または年分が一致しないため、公開更新を停止しました。")
+            identities[url] = identity
+    merged = {url: dict(row) for url, row in indexed.items()}
+    for url, row in incoming.items():
+        merged[url] = dict(row)
+    for url, row in merged.items():
+        if url in indexed and not row["pages"]:
+            row["pages"] = indexed[url]["pages"] or current.get(url, {}).get("pages", "")
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=HEADERS)
+    writer.writeheader()
+    writer.writerows(sorted(merged.values(), key=lambda r: (r["authority"], r["title"], r["pdf_url"])))
+    reports = stream.getvalue().encode("utf-8-sig")
+    stats = parse_reports(reports)
+    meta = {
+        "version": "finance-public-merged-v1-20261128", "target_report_year": YEAR,
+        "updated_at": snapshot.meta["updated_at"], "total": stats["total"],
+        "scope": stats["scope"], "regions": stats["regions"],
+        "missing_pages": stats["missing_pages"], "reports_csv_sha256": sha256(reports),
+    }
+    metadata = (json.dumps(meta, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    return validate_bytes(reports, metadata, snapshot.snapshot_id)
+
+
 def publish_snapshot(client: GitHub, snapshot: Snapshot) -> dict:
     # Revalidate even when a caller constructed Snapshot itself.
     snapshot = validate_bytes(snapshot.reports, snapshot.metadata, snapshot.snapshot_id)
@@ -370,6 +436,9 @@ def publish_snapshot(client: GitHub, snapshot: Snapshot) -> dict:
     # Never silently repair a partially missing public dataset without review.
     check((current_csv is None) == (current_meta is None),
           "remote_pair_incomplete", "GitHub の CSV とメタデータが一組で存在しません。")
+    fallback = official_index_snapshot(client, head)
+    if fallback is not None:
+        snapshot = merge_official_index(snapshot, fallback, current_csv)
     result = {"repository": client.repository, "branch": client.branch,
               "snapshot_id": snapshot.snapshot_id, "total": snapshot.meta["total"],
               "regions": snapshot.meta["regions"], "reports_csv_sha256": snapshot.csv_sha256}

@@ -15,10 +15,10 @@ SHELL = r'''#!/bin/sh
 set -eu
 umask 077
 finance_publish_self=$(readlink -f "$0")
-finance_publish_root=/share/OtaGikaiAI
-finance_publish_name=political-finance-public-publish-v01
-finance_publish_image=ota-downloader:v01
-finance_publish_app="$HOME/ai_desk/finance_public_publish_v1"
+finance_publish_root=${FINANCE_ARCHIVE_ROOT:-}
+finance_publish_name=${FINANCE_PUBLISH_CONTAINER:-public-data-publisher}
+finance_publish_image=${FINANCE_PUBLISH_IMAGE:-}
+finance_publish_app=${FINANCE_PUBLISH_APP:-"$HOME/.local/share/public-data-publisher"}
 finance_publish_digest=@@DIGEST@@
 finance_publish_tty_state=
 finance_publish_lock=
@@ -35,6 +35,19 @@ case "$#" in
         esac
         ;;
     *) echo "Usage: sh install_public_publish.sh [--export-only]" >&2; exit 2 ;;
+esac
+
+if [ -z "$finance_publish_root" ] || [ -z "$finance_publish_image" ]; then
+    echo "ERROR: FINANCE_ARCHIVE_ROOT と FINANCE_PUBLISH_IMAGE を設定してください。" >&2
+    exit 2
+fi
+case "$finance_publish_root" in
+    /*) ;;
+    *) echo "ERROR: FINANCE_ARCHIVE_ROOT は絶対パスで指定してください。" >&2; exit 2 ;;
+esac
+case "$finance_publish_app" in
+    /*) ;;
+    *) echo "ERROR: FINANCE_PUBLISH_APP は絶対パスで指定してください。" >&2; exit 2 ;;
 esac
 
 finance_publish_cleanup() {
@@ -81,8 +94,8 @@ if [ ! -f "$finance_publish_root/database/archive_catalog.sqlite3" ]; then
     exit 1
 fi
 docker image inspect "$finance_publish_image" >/dev/null
-mkdir -p "$finance_publish_app/releases" "$finance_publish_app/credentials"
-chmod 700 "$finance_publish_app" "$finance_publish_app/credentials"
+mkdir -p "$finance_publish_app/releases" "$finance_publish_app/private"
+chmod 700 "$finance_publish_app" "$finance_publish_app/private"
 if ! mkdir "$finance_publish_app/install.lock" 2>/dev/null; then
     echo "ERROR: 別の導入処理が実行中です。install.lockを確認してください。" >&2
     exit 1
@@ -122,9 +135,13 @@ print("PAYLOAD SHA-256 OK / FILES",len(items))
 PY
 
 if [ "$finance_publish_mode" = export ]; then
-    finance_publish_reports=/share/NASDevelopment/_reports
+    finance_publish_reports=${FINANCE_EXPORT_DIR:-}
+    case "$finance_publish_reports" in
+        /*) ;;
+        *) echo "ERROR: FINANCE_EXPORT_DIR は既存の出力先の絶対パスで指定してください。" >&2; exit 2 ;;
+    esac
     if [ ! -d "$finance_publish_reports" ]; then
-        echo "ERROR: 出力先 /share/NASDevelopment/_reports が見つかりません。" >&2
+        echo "ERROR: FINANCE_EXPORT_DIR で指定した出力先が見つかりません。" >&2
         exit 1
     fi
     echo "=== 総務省・都道府県の取得済み2025年分を公開用ZIPへ出力 ==="
@@ -136,8 +153,8 @@ if [ "$finance_publish_mode" = export ]; then
         /app/export_handoff.py --root /archive \
         --output /reports/finance_public_all_2025.zip
     echo "=== 公開用ZIPの生成・整合性確認が完了 ==="
-    echo "ZIP: /share/NASDevelopment/_reports/finance_public_all_2025.zip"
-    echo "件数: /share/NASDevelopment/_reports/finance_public_all_2025_status.json"
+    echo "ZIP: $finance_publish_reports/finance_public_all_2025.zip"
+    echo "件数: $finance_publish_reports/finance_public_all_2025_status.json"
     echo "このモードは公開用ファイルの作成までです。GitHubへの反映は別に行います。"
     exit 0
 fi
@@ -145,6 +162,14 @@ fi
 if [ ! -f "$finance_publish_app/config.json" ]; then
     cp "$finance_publish_release/config.example.json" "$finance_publish_app/config.json"
 fi
+docker run --rm --memory 128m \
+    -v "$finance_publish_app/config.json:/settings/config.json:ro" \
+    --entrypoint python "$finance_publish_image" -c '
+import json
+config=json.load(open("/settings/config.json"))
+if config.get("archive_root")!="/archive" or config.get("token_file")!="/run/secrets/publisher_token":
+    raise SystemExit("ERROR: 既存設定のコンテナ内パスを config.example.json と合わせてください。既存設定・認証ファイルは変更していません。")
+'
 echo "=== 最新DBから公開CSVを作成・検査（送信前） ==="
 docker run --rm --memory 192m --cpus 0.5 \
     -v "$finance_publish_root:/archive" \
@@ -153,7 +178,7 @@ docker run --rm --memory 192m --cpus 0.5 \
     --entrypoint python "$finance_publish_image" \
     /app/service.py --config /settings/config.json --preflight
 
-if [ ! -s "$finance_publish_app/credentials/github_token" ]; then
+if [ ! -s "$finance_publish_app/private/publisher_token" ]; then
     echo
     echo "GitHub専用トークンをNASの端末へ入力します。チャットへの貼り付けは不要です。"
     echo "対象: hanedanews-netizen/political-finance / Contents: Read and write"
@@ -173,9 +198,9 @@ if [ ! -s "$finance_publish_app/credentials/github_token" ]; then
         github_pat_*|ghp_*) ;;
         *) echo "ERROR: GitHubトークンの形式を確認してください。" >&2; exit 1 ;;
     esac
-    printf '%s\n' "$finance_publish_token" > "$finance_publish_app/credentials/github_token.new"
-    chmod 600 "$finance_publish_app/credentials/github_token.new"
-    mv "$finance_publish_app/credentials/github_token.new" "$finance_publish_app/credentials/github_token"
+    printf '%s\n' "$finance_publish_token" > "$finance_publish_app/private/publisher_token.new"
+    chmod 600 "$finance_publish_app/private/publisher_token.new"
+    mv "$finance_publish_app/private/publisher_token.new" "$finance_publish_app/private/publisher_token"
     unset finance_publish_token
 fi
 
@@ -183,7 +208,7 @@ echo "=== GitHub接続と公開ブランチを確認（送信前） ==="
 docker run --rm --memory 128m \
     -v "$finance_publish_release:/app:ro" \
     -v "$finance_publish_app/config.json:/settings/config.json:ro" \
-    -v "$finance_publish_app/credentials:/credentials:ro" \
+    -v "$finance_publish_app/private:/run/secrets:ro" \
     -w /app --entrypoint python "$finance_publish_image" -c '
 import publisher
 from pathlib import Path
@@ -219,7 +244,7 @@ if ! docker run -d --name "$finance_publish_name" \
     -v "$finance_publish_root:/archive" \
     -v "$finance_publish_release:/app:ro" \
     -v "$finance_publish_app/config.json:/settings/config.json:ro" \
-    -v "$finance_publish_app/credentials:/credentials:ro" \
+    -v "$finance_publish_app/private:/run/secrets:ro" \
     --entrypoint python "$finance_publish_image" \
     -u /app/service.py --config /settings/config.json
 then
@@ -236,7 +261,7 @@ echo
 echo "=== 公開データ自動更新ジョブを起動 ==="
 echo "起動後すぐ、その後は1時間ごとに最新DBを確認します。"
 echo "対象: 2025年分・47都道府県/総務省の取得済みデータ。公開ファイル: data/reports.csv, data/meta.json"
-echo "状態: /share/OtaGikaiAI/logs/finance_public_publish_status.json"
+echo "状態ファイル: 設定ファイルの status_file で指定した場所"
 echo "確認: docker logs --tail 20 $finance_publish_name"
 echo "publication_state=published は公開サイトのCSV照合まで完了したことを示します。"
 echo "この起動メッセージだけでは、データ更新や公開成功は確定しません。"

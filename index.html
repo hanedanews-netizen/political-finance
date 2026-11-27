@@ -28,6 +28,10 @@ small,.muted{color:#52647a}#status{font-weight:bold;font-size:17px;margin-top:0}
 .topline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.chips button{font-size:13px;padding:7px 10px}
 .chips button[aria-pressed="true"]{background:#142b45;color:#fff;border-color:#142b45}
+.coverage-summary{display:block;margin:6px 0 0}.source-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.source-group{min-width:0}.source-group h3{font-size:14px;margin:0 0 8px}.source-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.source-cards button{display:grid;gap:3px;min-width:0;text-align:left;font-size:13px;padding:8px 10px}.source-cards button span:last-child{font-size:12px;color:#52647a}
+.source-cards button[data-covered="true"]{border-color:#8cb4a4;background:#f3faf6}.source-cards button[aria-pressed="true"]{background:#142b45;color:#fff;border-color:#142b45}.source-cards button[aria-pressed="true"] span{color:#fff}
 .pending{color:#6e561c;background:#fff9e8;border:1px solid #e8d9ac;padding:12px;border-radius:6px}
 .empty{padding:20px;text-align:center;color:#52647a}.error{color:#a12020}
 footer{padding:16px;color:#52647a;line-height:1.7}.number{width:90px}
@@ -39,14 +43,19 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
 <header>
   <div class="brand"><img src="assets/favicon.svg?v=20261128" alt="" width="36" height="36"><span>羽田ゆきまさ報道局</span></div>
   <h1>政治資金収支報告書検索</h1>
-  <p>2025年分（令和7年分）｜総務省・都道府県選挙管理委員会の公式PDF</p>
+  <p>2025年分（令和7年分）｜47都道府県・総務省の公式PDFに対応</p>
 </header>
 <main>
 <section class="panel" aria-label="検索条件">
   <div class="topline"><p id="status" role="status">公開データを読み込み中…</p><button id="reload" type="button">最新データを読み込む</button></div>
   <small id="updated"></small>
+  <p class="muted">公式掲載一覧のPDFリンクを含みます。ページ数が「未集計」の資料も公式PDFを開けます。</p>
   <p><a href="data/reports.csv" download>公開データCSVをダウンロード</a></p>
-  <details id="source-details" open><summary>届出先別の件数</summary><div id="sources" class="chips" aria-label="届出先で絞り込む"></div></details>
+  <div id="available-sources" class="chips" aria-label="データ掲載のある届出先で絞り込む"></div>
+  <details id="source-details"><summary>47都道府県・総務省のデータ掲載状況 <span id="coverage-summary" class="coverage-summary"></span></summary>
+    <p class="muted">このサイトに掲載している報告書の件数です。件数はPDFファイル単位で、分冊はそれぞれ1件と数えます。「データ未反映」は、このサイトの一覧にまだ資料がない状態です。公式サイトの公表状況や収集完了を示すものではありません。</p>
+    <div id="sources" class="source-groups" aria-label="47都道府県・総務省から選ぶ"></div>
+  </details>
   <div class="controls">
     <label>キーワード<input id="q" type="search" placeholder="自民党、公明党、参政党、団体名など"></label>
     <label>届出先<select id="region"><option value="">すべての届出先</option></select></label>
@@ -59,7 +68,7 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
   <div id="parties" class="chips" aria-label="政党名クイック検索"></div>
   <small>政党名・略称を団体名から検索します。所属政党を確認した一覧ではありません。</small>
   <div class="actions"><button id="four" type="button">4ページのみ</button><button id="all" type="button">ページ数条件解除</button><button id="reset" type="button">全条件解除</button></div>
-  <small>収録データのある届出先を表示します。ページ数が未集計の報告書は「未集計」と表示します。ページ数は収支額を示すものではありません。</small>
+  <small>47都道府県・総務省すべてを選択できます。新しい届出先の資料が公開データに加わると、件数と検索結果に反映します。ページ数「未集計」は未確認の値です。ページ数は収支額を示すものではありません。</small>
   <p id="source-note" class="pending" hidden></p>
 </section>
 <section class="panel" aria-label="検索結果">
@@ -73,7 +82,8 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
 <script>
 'use strict';
 const $=id=>document.getElementById(id), TARGET_YEAR='2025';
-let data=[],page=1,registry=[],sourceMap=new Map(),counts=new Map(),loadSequence=0;
+let data=[],page=1,registry=[],sourceMap=new Map(),counts=new Map(),sourceButtons=[],loadSequence=0;
+const regions=[['国',r=>r.code==='MIC'],['北海道・東北',r=>+r.code>=1&&+r.code<=7],['関東',r=>+r.code>=8&&+r.code<=14],['北陸・甲信越',r=>+r.code>=15&&+r.code<=20],['東海',r=>+r.code>=21&&+r.code<=24],['近畿',r=>+r.code>=25&&+r.code<=30],['中国',r=>+r.code>=31&&+r.code<=35],['四国',r=>+r.code>=36&&+r.code<=39],['九州・沖縄',r=>+r.code>=40&&+r.code<=47]];
 const initial=new URLSearchParams(location.search);
 $('q').value=initial.get('q')||'';
 if(['asc','desc','name','nameDesc'].includes(initial.get('sort'))) $('sort').value=initial.get('sort');
@@ -87,8 +97,8 @@ function parseCSV(s){
   if(quoted)throw Error('CSVの引用符が閉じていません。');
   if(value||row.length){row.push(value.replace(/\r$/,''));result.push(row)}return result;
 }
-function safeLink(url,authority){
-  try{const u=new URL(url),entry=sourceMap.get(authority);
+function safeLink(url,authority,map=sourceMap){
+  try{const u=new URL(url),entry=map.get(authority);
     return entry&&u.protocol==='https:'&&!u.username&&!u.password&&(!u.port||u.port==='443')&&!/[\u0000-\u0020\u007f]/.test(url)&&entry.domains.some(d=>u.hostname===d||u.hostname.endsWith('.'+d))?u.href:null;
   }catch{return null}
 }
@@ -96,16 +106,25 @@ function matches(title,term){const t=compact(term),name=compact(title),g=groups.
 for(const name of ['すべて',...groups.map(g=>g[0])]){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{$('q').value=name==='すべて'?'':name;page=1;render()};$('parties').append(b)}
 function populateSources(selection){
   counts=new Map();for(const r of data)counts.set(r.authority,(counts.get(r.authority)||0)+1);
-  const names=registry.map(r=>r.name).filter(n=>counts.has(n)||n==='総務省'||n===selection);
+  const names=registry.map(r=>r.name);sourceButtons=[];
   const first=document.createElement('option');first.value='';first.textContent='すべての届出先（'+data.length.toLocaleString()+'件）';
-  $('region').replaceChildren(first);$('sources').replaceChildren();
-  for(const name of names){
-    const count=counts.get(name)||0,label=name+'（'+(count?count.toLocaleString()+'件':'データ反映待ち')+'）';
-    const option=document.createElement('option');option.value=name;option.textContent=label;$('region').append(option);
-    const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.authority=name;b.onclick=()=>{$('region').value=name;page=1;render()};$('sources').append(b);
+  $('region').replaceChildren(first);$('sources').replaceChildren();$('available-sources').replaceChildren();
+  function sourceButton(name,label){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.authority=name;b.onclick=()=>{$('region').value=name;page=1;render()};sourceButtons.push(b);return b}
+  $('available-sources').append(sourceButton('','すべて（'+data.length.toLocaleString()+'件）'));
+  for(const [region,test] of regions){
+    const entries=registry.filter(test),optgroup=document.createElement('optgroup'),section=document.createElement('section'),heading=document.createElement('h3'),cards=document.createElement('div');
+    optgroup.label=region;section.className='source-group';heading.textContent=region;cards.className='source-cards';
+    for(const {name} of entries){
+      const count=counts.get(name)||0,label=name+'（'+(count?count.toLocaleString()+'件':'データ未反映')+'）';
+      const option=document.createElement('option');option.value=name;option.textContent=label;optgroup.append(option);
+      const b=sourceButton(name,''),title=document.createElement('span'),state=document.createElement('span');
+      title.textContent=name;state.textContent=count?'掲載 '+count.toLocaleString()+' 件':'データ未反映';b.dataset.covered=String(count>0);b.append(title,state);cards.append(b);
+      if(count)$('available-sources').append(sourceButton(name,label));
+    }
+    section.append(heading,cards);$('sources').append(section);$('region').append(optgroup);
   }
   $('region').value=names.includes(selection)?selection:'';
-  $('source-details').open=names.length<=8;
+  $('coverage-summary').textContent='データ掲載 '+counts.size+' / 48 届出先・データ未反映 '+(registry.length-counts.size)+' 届出先';
 }
 function render(){
   const terms=norm($('q').value).trim().split(/\s+/).filter(Boolean),lo=$('min').value,hi=$('max').value,sort=$('sort').value,limit=+$('limit').value,authority=$('region').value;
@@ -124,10 +143,10 @@ function render(){
   }
   $('rows').replaceChildren(frag);
   $('empty').hidden=a.length>0;$('empty').textContent=authority&&!counts.has(authority)?authority+'の報告書は、公開用データにまだ反映されていません。':'条件に一致する報告書がありません。検索条件を変更してください。';
-  const missing=authority&&!counts.has(authority)?authority:!counts.has('総務省')?'総務省':'';
+  const missing=authority&&!counts.has(authority)?authority:'';
   $('source-note').hidden=!missing;
   $('source-note').textContent=missing+'の表示機能は対応済みです。報告書の一覧は、公開用データが反映されると表示されます。これは公式サイトで未公表という意味ではありません。';
-  for(const b of $('sources').children)b.setAttribute('aria-pressed',String(b.dataset.authority===authority));
+  for(const b of sourceButtons)b.setAttribute('aria-pressed',String(b.dataset.authority===authority));
   const params=new URLSearchParams();if(authority)params.set('authority',authority);if($('q').value)params.set('q',$('q').value);if(sort!=='asc')params.set('sort',sort);
   history.replaceState(null,'',location.pathname+(params.toString()?'?'+params:'')+location.hash);
 }
@@ -138,7 +157,9 @@ async function loadData(){
   try{
     const sources=await fetchJson('data/authorities.json?v=2');
     if(sources.schema_version!==1||!Array.isArray(sources.records)||sources.records.length!==48)throw Error('届出先の登録情報を読み込めません。');
-    registry=sources.records;sourceMap=new Map(registry.map(r=>[r.name,r]));
+    const nextRegistry=sources.records,nextMap=new Map(nextRegistry.map(r=>[r.name,r]));
+    const codes=new Set(nextRegistry.map(r=>r.code));
+    if(nextMap.size!==48||codes.size!==48||!codes.has('MIC')||!Array.from({length:47},(_,i)=>String(i+1).padStart(2,'0')).every(c=>codes.has(c))||nextRegistry.some(r=>!Array.isArray(r.domains)||r.domains.length===0||r.domains.some(d=>typeof d!=='string'||!/^([a-z0-9-]+\.)+(lg|go)\.jp$|^pref\.[a-z]+\.jp$/.test(d))))throw Error('届出先の登録情報を確認してください。');
     let meta=null;try{meta=await fetchJson('data/meta.json')}catch{}
     const version=meta&&(meta.reports_csv_sha256||meta.updated_at)||'';
     const response=await fetch('data/reports.csv'+(version?'?v='+encodeURIComponent(version):''),{cache:'no-cache'});
@@ -146,7 +167,7 @@ async function loadData(){
     const bytes=await response.arrayBuffer(),rows=parseCSV(new TextDecoder('utf-8').decode(bytes)),head=rows.shift();
     if(!head||head.map(h=>h==='report_year'?'year':h).join(',')!=='title,authority,year,pages,pdf_url,source_url')throw Error('公開CSVの形式が一致しません。');
     const next=rows.map(r=>{
-      if(r.length!==6||r[2]!==TARGET_YEAR||!sourceMap.has(r[1])||!safeLink(r[4],r[1])||(r[5]&&!safeLink(r[5],r[1]))||(r[3]&&!/^[1-9]\d*$/.test(r[3])))throw Error('公開CSVの対象年・届出先・リンクを確認してください。');
+      if(r.length!==6||r[2]!==TARGET_YEAR||!nextMap.has(r[1])||!safeLink(r[4],r[1],nextMap)||(r[5]&&!safeLink(r[5],r[1],nextMap))||(r[3]&&(!/^[1-9]\d*$/.test(r[3])||!Number.isSafeInteger(Number(r[3])))))throw Error('公開CSVの対象年・届出先・リンクを確認してください。');
       return {title:r[0],authority:r[1],year:r[2],pages:r[3]?Number(r[3]):null,pdf_url:r[4],source_url:r[5]};
     });
     if(meta&&meta.reports_csv_sha256&&crypto.subtle){
@@ -154,7 +175,7 @@ async function loadData(){
       if(hash!==meta.reports_csv_sha256||meta.total!==next.length)throw Error('公開データの更新中です。少し待って「最新データを読み込む」を押してください。');
     }
     if(seq!==loadSequence)return;
-    data=next;page=1;populateSources(selection);
+    registry=nextRegistry;sourceMap=nextMap;data=next;page=1;populateSources(selection);
     $('status').textContent='公開データ '+data.length.toLocaleString()+' 件｜'+counts.size+' 届出先';
     $('updated').textContent=meta&&meta.updated_at?'データ更新：'+new Date(meta.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST':'';
     render();

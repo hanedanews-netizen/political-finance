@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "target_report_year": 2025,
+  "updated_at": "2026-11-27T16:56:02+00:00",
+  "reports_csv_sha256": "e53d5bfa0ea1697315fbb1db7e849a8eb00b0dd7632e48521fe9cc93a6ee21ec",
+  "source_type": "previous_public_catalog_and_official_index",
+  "meaning": "Counts refer to public official PDF links; not NAS downloads or zero-yen classifications.",
+  "previous_public_rows_preserved": 5581,
+  "added_official_index_rows": 4062,
+  "official_index_csv_sha256": "cc8c6ea2023ee02f3e49efb6a1a8f560851cc3d9be501deca1ff6ca880d424fe",
+  "known_unavailable_links_excluded": [
+    {
+      "url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/0114kuni_se/01_8634.pdf",
+      "reason": "HTTP 404 confirmed by live request"
+    }
+  ],
+  "sources": [
+    {
+      "authority": "神奈川県",
+      "source_url": "https://www.pref.kanagawa.jp/osirase/9400/r81126/index.html",
+      "report_year": 2025,
+      "index_pages_checked": 114,
+      "index_traversal_complete": true,
+      "observed_pdf_links": 1829,
+      "updated_at": "2026-11-27T16:52:53+00:00",
+      "errors": []
+    },
+    {
+      "authority": "群馬県",
+      "source_url": "https://www.pref.gunma.jp/page/760227.html",
+      "report_year": 2025,
+      "index_pages_checked": 30,
+      "index_traversal_complete": true,
+      "observed_pdf_links": 894,
+      "updated_at": "2026-11-27T16:45:43+00:00",
+      "errors": []
+    },
+    {
+      "authority": "栃木県",
+      "source_url": "https://www.pref.tochigi.lg.jp/k05/pref/senkyo/jyouhou/houkokusho03/r08houkokusyo.html",
+      "report_year": 2025,
+      "index_pages_checked": 0,
+      "index_traversal_complete": false,
+      "observed_pdf_links": 0,
+      "updated_at": "2026-11-27T16:43:20+00:00",
+      "errors": [
+        {
+          "url": "https://www.pref.tochigi.lg.jp/k05/pref/senkyo/jyouhou/houkokusho03/r08houkokusyo.html",
+          "error": "FetchError: robots.txt unavailable: The read operation timed out"
+        }
+      ]
+    },
+    {
+      "authority": "総務省",
+      "source_url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/",
+      "report_year": 2025,
+      "index_pages_checked": 139,
+      "index_traversal_complete": true,
+      "observed_pdf_links": 2799,
+      "updated_at": "2026-11-27T16:55:29+00:00",
+      "failed_pages": 0
+    }
+  ]
+}

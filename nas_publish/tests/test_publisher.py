@@ -51,6 +51,23 @@ def snapshot(extra=False, **kw):
     return p.validate_bytes(reports, encode_meta(meta))
 
 
+def snapshot_rows(rows, date="2026-11-28T10:00:00+09:00"):
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=p.HEADERS)
+    writer.writeheader()
+    writer.writerows(rows)
+    reports = stream.getvalue().encode("utf-8-sig")
+    stats = p.parse_reports(reports)
+    meta = {"version": "test-official-index", "target_report_year": 2025,
+            "updated_at": date, "reports_csv_sha256": p.sha256(reports),
+            **{key: stats[key] for key in ("total", "scope", "regions", "missing_pages")}}
+    return p.validate_bytes(reports, encode_meta(meta))
+
+
+def snapshot_records(value):
+    return list(csv.DictReader(io.StringIO(value.reports.decode("utf-8-sig"))))
+
+
 def write_snapshot(folder, extra=False):
     s = snapshot(extra)
     (folder / "data").mkdir(parents=True)
@@ -61,11 +78,11 @@ def write_snapshot(folder, extra=False):
 
 class MemoryGitHub(p.GitHub):
     """Git Data and Contents endpoint simulator; never opens a socket."""
-    def __init__(self, reports=None, metadata=None):
+    def __init__(self, reports=None, metadata=None, *, index_reports=None, index_metadata=None):
         super().__init__("do-not-log-this-token")
         self.requests = []
         self.blobs = {}
-        for data in (reports, metadata, b"existing index", b"other file"):
+        for data in (reports, metadata, index_reports, index_metadata, b"existing index", b"other file"):
             if data is not None:
                 self.blobs[p.git_blob_sha(data)] = data
         entries = {"index.html": p.git_blob_sha(b"existing index"), "other.txt": p.git_blob_sha(b"other file")}
@@ -73,6 +90,10 @@ class MemoryGitHub(p.GitHub):
             entries[p.FILES[0]] = p.git_blob_sha(reports)
         if metadata is not None:
             entries[p.FILES[1]] = p.git_blob_sha(metadata)
+        if index_reports is not None:
+            entries[p.OFFICIAL_INDEX_FILES[0]] = p.git_blob_sha(index_reports)
+        if index_metadata is not None:
+            entries[p.OFFICIAL_INDEX_FILES[1]] = p.git_blob_sha(index_metadata)
         self.trees = {"1" * 40: entries}
         self.commits = {"2" * 40: {"tree": "1" * 40, "parents": []}}
         self.branch_head = "2" * 40
@@ -173,7 +194,7 @@ class ValidationTests(unittest.TestCase):
             p.validate_bytes(reports, encode_meta(meta))
 
     def test_private_or_spoofed_url_rejected(self):
-        for bad in ("http://192.168.1.24/pdf", "file:///archive/a.pdf", "https://pref.kanagawa.jp.evil.example/a.pdf",
+        for bad in ("http://198.51.100.24/pdf", "file:///archive/a.pdf", "https://pref.kanagawa.jp.evil.example/a.pdf",
                     "https://user:pass@www.pref.kanagawa.jp/a.pdf", "https://www.pref.kanagawa.jp:8080/a.pdf",
                     "https://www.pref.kanagawa.jp/\na.pdf"):
             with self.subTest(bad=bad):
@@ -420,6 +441,154 @@ class PublishingTests(unittest.TestCase):
         with self.assertRaises(p.PublishError) as caught:
             p.publish_snapshot(client, snapshot(extra=True))
         self.assertEqual("remote_file_invalid", caught.exception.code)
+        self.assertFalse(any(method != "GET" for method, _, _ in client.requests))
+
+
+class OfficialIndexFallbackTests(unittest.TestCase):
+    def client(self, current, fallback):
+        return MemoryGitHub(current.reports, current.metadata,
+                            index_reports=fallback.reports, index_metadata=fallback.metadata)
+
+    def published(self, client):
+        return p.validate_bytes(client.file(client.branch_head, p.FILES[0]),
+                                client.file(client.branch_head, p.FILES[1]))
+
+    def test_retains_only_validated_index_rows_and_recomputes_metadata(self):
+        current = snapshot(mic=True)
+        fallback = snapshot_rows(snapshot_records(current)[-1:])
+        client = self.client(current, fallback)
+        base = client.branch_head
+        incoming = snapshot(extra=True, date="2026-11-28T11:00:00+09:00")
+        result = p.publish_snapshot(client, incoming)
+        published = self.published(client)
+        self.assertEqual("repository_updated", result["state"])
+        self.assertEqual(4, published.meta["total"])
+        self.assertEqual({"東京都": 1, "神奈川県": 2, "総務省": 1}, published.meta["regions"])
+        self.assertEqual(2, published.meta["missing_pages"])
+        self.assertEqual(incoming.meta["updated_at"], published.meta["updated_at"])
+        self.assertEqual(set(p.META_KEYS), set(published.meta))
+        self.assertEqual(published.csv_sha256, result["reports_csv_sha256"])
+        for path in p.OFFICIAL_INDEX_FILES:
+            reads = [suffix for method, suffix, _ in client.requests
+                     if method == "GET" and suffix.startswith("/contents/" + path + "?")]
+            self.assertEqual(["/contents/" + path + "?ref=" + base], reads)
+        tree_writes = [body for method, path, body in client.requests if method == "POST" and path == "/git/trees"]
+        self.assertEqual(set(p.FILES), {r["path"] for r in tree_writes[0]["tree"]})
+        self.assertEqual(fallback.reports, client.file(client.branch_head, p.OFFICIAL_INDEX_FILES[0]))
+        self.assertEqual(fallback.metadata, client.file(client.branch_head, p.OFFICIAL_INDEX_FILES[1]))
+
+    def test_fallback_preserves_known_public_pages_until_nas_has_value(self):
+        original = snapshot_records(snapshot(mic=True))
+        original[-1]["pages"] = "27"
+        current = snapshot_rows(original)
+        index_row = dict(original[-1], pages="")
+        fallback = snapshot_rows([index_row])
+        for nas_has_row in (False, True):
+            with self.subTest(nas_has_row=nas_has_row):
+                client = self.client(current, fallback)
+                incoming = snapshot(extra=True, mic=nas_has_row, date="2026-11-28T11:00:00+09:00")
+                p.publish_snapshot(client, incoming)
+                published = self.published(client)
+                mic = next(r for r in snapshot_records(published) if r["authority"] == "総務省")
+                self.assertEqual("27", mic["pages"])
+                self.assertEqual(1, published.meta["missing_pages"])
+
+    def test_nas_values_overlay_index_and_current_values(self):
+        current = snapshot(mic=True)
+        index_row = dict(snapshot_records(current)[-1], pages="8", title="公式一覧の旧表記")
+        fallback = snapshot_rows([index_row])
+        records = snapshot_records(snapshot(extra=True, mic=True))
+        records[-1]["pages"] = "12"
+        records[-1]["title"] = "NASで更新された団体名"
+        incoming = snapshot_rows(records, date="2026-11-28T11:00:00+09:00")
+        client = self.client(current, fallback)
+        p.publish_snapshot(client, incoming)
+        mic = next(r for r in snapshot_records(self.published(client)) if r["authority"] == "総務省")
+        self.assertEqual("12", mic["pages"])
+        self.assertEqual("NASで更新された団体名", mic["title"])
+
+    def test_known_index_page_count_is_used_when_nas_count_blank(self):
+        current = snapshot(mic=True)
+        fallback = snapshot_rows([dict(snapshot_records(current)[-1], pages="8")])
+        client = self.client(current, fallback)
+        p.publish_snapshot(client, snapshot(mic=True, date="2026-11-28T11:00:00+09:00"))
+        mic = next(r for r in snapshot_records(self.published(client)) if r["authority"] == "総務省")
+        self.assertEqual("8", mic["pages"])
+
+    def test_ordinary_public_row_loss_still_stops_without_any_writes(self):
+        current = snapshot(extra=True, mic=True)
+        fallback = snapshot_rows(snapshot_records(current)[-1:])
+        client = self.client(current, fallback)
+        with self.assertRaises(p.PublishError) as caught:
+            p.publish_snapshot(client, snapshot(date="2026-11-28T11:00:00+09:00"))
+        self.assertEqual("public_rows_removed", caught.exception.code)
+        self.assertFalse(any(method != "GET" for method, _, _ in client.requests))
+
+    def test_partial_index_pair_stops(self):
+        sample = snapshot()
+        for reports, meta in ((sample.reports, None), (None, sample.metadata)):
+            with self.subTest(csv_present=reports is not None):
+                client = MemoryGitHub(sample.reports, sample.metadata,
+                                      index_reports=reports, index_metadata=meta)
+                with self.assertRaises(p.PublishError) as caught:
+                    p.publish_snapshot(client, snapshot(extra=True))
+                self.assertEqual("official_index_pair_incomplete", caught.exception.code)
+                self.assertFalse(any(method != "GET" for method, _, _ in client.requests))
+
+    def test_invalid_index_pair_stops_even_when_nas_contains_all_rows(self):
+        sample = snapshot(mic=True)
+        bad_year = sample.reports.replace(b",2025,", b",2024,")
+        bad_year_meta = {**sample.meta, "reports_csv_sha256": p.sha256(bad_year)}
+        for reports, meta in ((sample.reports + b"\n", sample.metadata),
+                              (bad_year, encode_meta(bad_year_meta)),
+                              (sample.reports, encode_meta({**sample.meta, "total": 999})),
+                              (sample.reports, b"not-json")):
+            with self.subTest(metadata=meta[:60]):
+                client = MemoryGitHub(sample.reports, sample.metadata,
+                                      index_reports=reports, index_metadata=meta)
+                with self.assertRaises(p.PublishError) as caught:
+                    p.publish_snapshot(client, snapshot(extra=True, mic=True))
+                self.assertEqual("official_index_invalid", caught.exception.code)
+                self.assertFalse(any(method != "GET" for method, _, _ in client.requests))
+
+    def test_same_url_authority_or_year_conflict_rejected(self):
+        sample = snapshot()
+        for field, value in (("authority", "神奈川県"), ("report_year", "2024")):
+            with self.subTest(field=field):
+                rows = snapshot_records(sample)
+                rows[0][field] = value
+                stream = io.StringIO(newline="")
+                writer = csv.DictWriter(stream, fieldnames=p.HEADERS)
+                writer.writeheader()
+                writer.writerows(rows)
+                # This isolates the identity guard. The HTTP entry point also
+                # rejects this content at the strict snapshot-validation gate.
+                fallback = p.Snapshot(stream.getvalue().encode("utf-8-sig"), sample.metadata,
+                                      sample.meta, sample.urls)
+                with self.assertRaises(p.PublishError) as caught:
+                    p.merge_official_index(sample, fallback, sample.reports)
+                self.assertEqual("official_index_identity_conflict", caught.exception.code)
+
+    def test_transient_index_read_error_is_not_treated_as_absent(self):
+        current = snapshot()
+        client = MemoryGitHub(current.reports, current.metadata)
+        original = client.request
+        def request(method, suffix, payload=None):
+            if suffix.startswith("/contents/" + p.OFFICIAL_INDEX_FILES[0]):
+                raise p.GitHubError(503)
+            return original(method, suffix, payload)
+        with patch.object(client, "request", side_effect=request), self.assertRaises(p.GitHubError):
+            p.publish_snapshot(client, snapshot(extra=True))
+        self.assertFalse(any(method != "GET" for method, _, _ in client.requests))
+
+    def test_repeated_merge_does_not_create_timestamp_only_commit(self):
+        current = snapshot(mic=True)
+        fallback = snapshot_rows(snapshot_records(current)[-1:])
+        client = self.client(current, fallback)
+        p.publish_snapshot(client, snapshot(extra=True, date="2026-11-28T11:00:00+09:00"))
+        client.requests.clear()
+        result = p.publish_snapshot(client, snapshot(extra=True, date="2026-11-28T12:00:00+09:00"))
+        self.assertEqual("unchanged", result["state"])
         self.assertFalse(any(method != "GET" for method, _, _ in client.requests))
 
 

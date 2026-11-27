@@ -1,12 +1,20 @@
 {
-  "updated_at": "2026-11-27T13:05:22.143992+09:00",
-  "total": 5581,
+  "version": "finance-public-47-v3-20261128",
+  "target_report_year": 2025,
+  "updated_at": "2026-11-27T16:56:02+00:00",
+  "total": 9643,
+  "scope": [
+    "群馬県",
+    "東京都",
+    "神奈川県",
+    "総務省"
+  ],
   "regions": {
+    "群馬県": 894,
     "東京都": 4122,
-    "神奈川県": 1459
+    "神奈川県": 1828,
+    "総務省": 2799
   },
-  "missing_page_count": 476,
-  "excluded_urls": 0,
-  "four_page_reports": 1874,
-  "max_pages": 503
+  "missing_pages": 4538,
+  "reports_csv_sha256": "e53d5bfa0ea1697315fbb1db7e849a8eb00b0dd7632e48521fe9cc93a6ee21ec"
 }

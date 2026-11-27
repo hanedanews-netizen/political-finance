@@ -1,141 +1,108 @@
-# QNAPから公開データを自動更新する
+# 公開データをGitHub Pagesへ更新する
 
-このフォルダは、QNAPの政治資金DBから公開用CSVを生成し、GitHub Pagesへ反映する追加プログラムです。**リポジトリにファイルがあるだけでは動作しません。QNAPへの導入と専用の認証設定が一度必要です。**
+このフォルダは、政治資金DBから公開用CSVを生成し、GitHub Pagesへ反映するプログラムです。**GitHubにファイルを配置・更新しただけではNAS上で動作しません。実行環境への導入と専用の認証設定が必要です。**
+
+この公開版には、個別のNASの接続先、ユーザー名、保存場所、稼働中のコンテナ名を含めていません。導入時に実際の環境に合わせて設定します。
 
 ## 動作
 
-- 起動直後、その後は1時間ごとにDBから公開データを生成します。
-- 対象は **2025年分（令和7年分）・47都道府県／総務省のうち、DBで取得済みになっている報告書**です。東京都・神奈川県・総務省に加え、今後ほかの都道府県で取得済みデータが増えた場合も、次の更新で自動的に公開対象へ加わります。
-- 届出先は `authorities.json` の48件と各公式ドメインで検証します。未登録の届出先・公式以外のPDFリンクは送信を停止します。ページ数をまだ集計していない報告書は空欄で公開します。
-- 更新するファイルは `data/reports.csv` と `data/meta.json` の2つです。一度のコミットで反映し、既存の画面や他のファイルを保持します。
-- CSVが同じなら更新コミットを作りません。旧形式のメタデータだけは一度整備します。
-- 年分、対象地域、公式HTTPSリンク、ページ数、件数、SHA-256を検査します。既に公開しているPDF URLが消える場合は自動更新を停止します。
-- 他の更新と競合した場合は上書きを強制せず、次回に読み直します。
-- GitHubへの反映後、公開サイトのCSVとメタデータの整合性を確認します。
+- 起動直後、その後は既定で1時間ごとにDBから公開データを生成します。
+- NASから抽出する対象は **2025年分（令和7年分）・47都道府県／総務省のうち、DBで取得済みになっている報告書**です。ほかの都道府県で取得済みデータが増えた場合も、次の更新で公開対象へ加わります。
+- 届出先は `authorities.json` の48件と各公式ドメインで検証します。未登録の届出先・公式以外のリンクでは送信を停止します。未集計のページ数は空欄にします。
+- 更新するファイルは `data/reports.csv` と `data/meta.json` の2つです。一度のコミットで反映し、既存画面や他のファイルを保持します。
+- CSVが同じなら、更新日時だけのコミットを作りません。旧形式のメタデータは一度整備します。
+- 年分、地域、公式HTTPSリンク、ページ数、件数、SHA-256を検査します。公開済みURLが統合後のCSVから消える場合は自動更新を停止します。
+- 他のGitHub更新と競合した場合は強制上書きをせず、次回に読み直します。
+- GitHubへの反映後、公開サイトのCSVとメタデータを実際に送信したデータのSHA-256で照合します。
 - 処理にGPTやOpenAI APIは使いません。
 
-PDF本体、SQLite DB、OCR全文、金額、0円候補、認証情報は公開対象に含めません。この処理は、既に取得した報告書の公開対象を自動的に増やします。都道府県別の収集設定を変更しないため、未指示の都道府県のPDF収集を勝手に開始することはありません。
+PDF本体、SQLite DB、OCR全文、金額、0円候補、認証情報を公開データへ含めません。このプログラムは収集設定を変更せず、PDF収集を新しく開始することもありません。
 
-公開CSVとメタデータの届出先一覧・件数は、その時点で実際に含まれるデータから生成します。既存の東京都・神奈川県のみの公開データを引き継ぎ、総務省などのデータを追加します。公開済みのPDFが新しいCSVから欠落する場合は、自動更新を止めて確認対象にします。
+## 公式掲載一覧から先に追加したリンクの保持
 
-## 一度だけ公開用ZIPを作成する（トークン不要）
+公開サイトには、NASのダウンロードに先行して公式掲載一覧で確認したPDFリンクを追加できます。そのため、公開サイトの掲載件数とNASの取得済み件数は一致しない場合があります。ページ数が未集計でも公式PDFのリンクは利用できます。
 
-総務省や追加された都道府県を含む、最新の取得済み2025年分を取り出すモードです。公開用CSVとメタデータの2ファイルだけをZIPにします。PDF本体・OCR・DB・認証情報は含みません。
+公式一覧を使用する場合は、リポジトリに次の2ファイルを一組で配置します。
 
-Windowsの **PowerShell** に貼り付けます。NASのシェルにPowerShellのコードを貼り付けないでください。
+- `data/official_index.csv`：通常の `reports.csv` と同じ6列・2025年分・登録済みの公式URLのみ。
+- `data/official_index.meta.json`：通常の `meta.json` と同じ厳密な項目、CSVのSHA-256、件数、届出先別件数。
 
-```powershell
-& {
-    $financePublishFile = 'D:\makan\Downloads\install_public_publish.sh'
-    Invoke-WebRequest -UseBasicParsing `
-        -Uri 'https://raw.githubusercontent.com/hanedanews-netizen/political-finance/main/nas_publish/install_public_publish.sh' `
-        -OutFile $financePublishFile -ErrorAction Stop
-    scp "$financePublishFile" 'makana@192.168.1.24:install_public_publish.sh'
-    if ($LASTEXITCODE -ne 0) { throw 'NASへの転送に失敗しました。' }
-    ssh makana@192.168.1.24 'sh ~/install_public_publish.sh --export-only'
-    if ($LASTEXITCODE -ne 0) { throw '公開用ZIPの生成が完了していません。' }
-}
-```
+公開ジョブは公開CSVと同じコミットからこれらを読み、内容を検査してNASのデータと統合します。同じPDFがNASにも入った場合はNASの値を優先します。ページ数が空欄の場合は、公式一覧または現在の公開CSVにある既知のページ数を保持します。同じURLの届出先・年分が矛盾した場合は停止します。
 
-すでにNASへこのインストーラーを転送済みであれば、QNAPのシェルで次を実行できます。
+補助ファイルが両方とも404の場合は、従来どおりNASの抽出結果だけで更新します。片方だけない、内容が壊れている、通信が失敗した場合は停止します。補助ファイルに登録していない既存PDFがNASの抽出結果から消えた場合も停止し、任意の過去データを黙って残すことはありません。
+
+**書き換えるファイルは引き続き `data/reports.csv` と `data/meta.json` の2つだけです。** 補助ファイルは読み取り専用で使用します。この対応をNASで使うには、実行プログラムも最新版へ更新する必要があります。
+
+## 実行環境の設定
+
+Python 3.12以上とSQLiteを利用できる、ローカルに存在するDockerイメージを指定します。QNAPの場合はContainer StationのDockerを自動検出します。インストーラー自身は新しいイメージをビルドしません。
+
+| 環境変数 | 設定内容 |
+|---|---|
+| `FINANCE_ARCHIVE_ROOT` | アーカイブの実際のルート。絶対パス・必須 |
+| `FINANCE_PUBLISH_IMAGE` | 使用する既存のPythonイメージ名。必須 |
+| `FINANCE_EXPORT_DIR` | ZIP出力先の既存ディレクトリ。絶対パス・`--export-only` のとき必須 |
+| `FINANCE_PUBLISH_APP` | この公開ジョブの配置先。絶対パス。省略時はユーザーの標準ローカルデータ領域 |
+| `FINANCE_PUBLISH_CONTAINER` | この公開ジョブ専用のコンテナ名。省略時は `public-data-publisher` |
+
+アーカイブのルートには `database/archive_catalog.sqlite3` と `database/finance_page_count.sqlite3` が必要です。接続は `mode=ro` と `query_only=ON` を使い、稼働中のWALを読みます。既存システムのDB構造に合わせたプログラムであり、任意のDBへそのまま適用するものではありません。
+
+以下のパスとイメージ名は説明用です。実際の設定値に置き換えて、**NASのシェル**で実行してください。
 
 ```sh
-sh ~/install_public_publish.sh --export-only
+export FINANCE_ARCHIVE_ROOT='/absolute/path/to/archive'
+export FINANCE_PUBLISH_IMAGE='your-python-image:tag'
+export FINANCE_EXPORT_DIR='/absolute/path/to/export'
 ```
 
-生成されるファイル:
+公開版の新しい既定値は、個別環境で使っていた設定を引き継ぎません。旧ジョブを更新する際は、その配置先・コンテナ名を確認して明示的に設定し、既存設定と認証ファイルの配置を合わせてください。旧ジョブと新ジョブを二重起動しないよう、導入対象を確認します。
 
-- `/share/NASDevelopment/_reports/finance_public_all_2025.zip`
-- `/share/NASDevelopment/_reports/finance_public_all_2025_status.json`
+## 一度だけ公開用ZIPを作成する
 
-ZIPの作成後、そのZIPに含まれる `data/reports.csv` と `data/meta.json` を一組で公開リポジトリへ反映します。**このモードはファイル生成までで、自動公開ジョブの導入・起動は行いません。** 既存のReportsフォルダがDriveへ同期されている場合は、その同期経路も利用できます。
+トークン不要のモードです。インストーラーを利用する端末へ保存し、上の環境変数を設定して実行します。
 
-## 自動公開 1. GitHubで専用トークンを用意
+```sh
+sh install_public_publish.sh --export-only
+```
 
-GitHubの **Settings → Developer settings → Personal access tokens → Fine-grained tokens** で作成します。
+`FINANCE_EXPORT_DIR` で指定した場所に、`finance_public_all_2025.zip` と件数・検証結果のJSONが生成されます。ZIPに含まれるのは `data/reports.csv` と `data/meta.json` だけです。
+
+**このモードはNASからのファイル生成までです。GitHubへの反映や自動公開ジョブの導入・起動は行いません。** 公開済みデータへ追加する際は、公式掲載一覧の補助データも考慮して更新してください。
+
+## 自動公開の導入
+
+専用のGitHub fine-grained personal access tokenを用意します。
 
 作成画面: https://github.com/settings/personal-access-tokens/new
 
-| 項目 | 設定 |
-|---|---|
-| Token name | `finance-public-qnap` など |
-| Resource owner | `hanedanews-netizen` |
-| Repository access | **Only select repositories** |
-| 選択するリポジトリ | `political-finance` |
-| Repository permissions → Contents | **Read and write** |
-| Metadata | 自動的に付く読み取り権限 |
-| 有効期限 | 運用に合わせて設定。失効後は更新が停止するため交換が必要 |
+対象リポジトリは `hanedanews-netizen/political-finance` のみに限定し、Repository permissions の Contents を Read and write にします。有効期限を設定し、失効時は交換してください。
 
-作成したトークンは、インストーラーが表示する **NASの入力欄** に貼り付けます。入力は画面に表示されません。チャット・GitHubのファイル・設定JSONへ貼り付ける必要はありません。
-
-ChatGPTのGitHubプラグインの認証は、NASへ自動的には引き継がれません。
-
-## 自動公開 2. インストーラーを実行
-
-配布ファイルは、このフォルダの [install_public_publish.sh](install_public_publish.sh) です。
-
-Windows PowerShellで実行する例です。初回導入時だけ必要です。
-
-```powershell
-& {
-    $financePublishFile = 'D:\makan\Downloads\install_public_publish.sh'
-    Invoke-WebRequest -UseBasicParsing `
-        -Uri 'https://raw.githubusercontent.com/hanedanews-netizen/political-finance/main/nas_publish/install_public_publish.sh' `
-        -OutFile $financePublishFile -ErrorAction Stop
-    scp "$financePublishFile" 'makana@192.168.1.24:install_public_publish.sh'
-    if ($LASTEXITCODE -ne 0) { throw 'NASへの転送に失敗しました。' }
-    ssh -t makana@192.168.1.24 'sh ~/install_public_publish.sh'
-    if ($LASTEXITCODE -ne 0) { throw '導入が完了していません。表示されたエラーを確認してください。' }
-}
-```
-
-Container StationのDockerを自動検出し、既存の `ota-downloader:v01` イメージを使います。新しいイメージのビルドはありません。送信前に実際のDBでCSV生成を検査します。その後、初回だけGitHubトークンを入力します。
-
-プログラムはユーザーのホーム内 `ai_desk/finance_public_publish_v1` に配置します。収集・OCR・管理画面のコンテナを停止する処理はありません。再導入時は、この公開ジョブの旧コンテナだけを停止してバックアップ名へ変更します。
-
-SQLiteの稼働中WALを読み取れるよう、アーカイブをマウントします。DB接続には `mode=ro` と `query_only=ON` を使用します。
-
-## 自動公開 3. 公開結果を確認
-
-QNAPのシェル用です。
+設定後、対話端末で実行します。
 
 ```sh
-docker logs --tail 20 political-finance-public-publish-v01
-cat /share/OtaGikaiAI/logs/finance_public_publish_status.json
+sh install_public_publish.sh
 ```
+
+初回はNASの非表示入力欄にトークンを入力します。チャット、公開リポジトリ、設定JSONへ貼り付ける必要はありません。認証ファイルは所有者のみが読める権限で保存し、コンテナには読み取り専用で渡します。ChatGPTのGitHubプラグインの認証は、このジョブへ自動で引き継がれません。
+
+インストーラーは配布ファイルをSHA-256で検証し、DBからのCSV生成を事前に検査します。再導入時は指定した公開ジョブの管理ラベルを確認し、対象の旧コンテナだけをバックアップ名へ変更します。収集・OCR・管理画面のコンテナを変更する処理はありません。
+
+## 状態の確認
+
+導入時に指定したコンテナ名でDockerログを確認します。詳細な進行状況は設定ファイルの `status_file` に記録します。
 
 | 表示 | 意味 |
 |---|---|
 | `state=exporting` | 最新DBから公開CSVを生成中 |
 | `state=repository_updated` | GitHub上のCSVとメタデータを更新した |
 | `state=unchanged` | GitHub上の公開CSVに変更がない |
-| `publication_state=awaiting_pages` | 公開サイトでの反映確認待ち。最大5分確認し、次回も再確認 |
+| `publication_state=awaiting_pages` | 公開サイトへの反映確認待ち。最大5分確認し、次回も再確認 |
 | `publication_state=published` | 公開サイトのCSV・メタデータと送信対象のSHA-256を照合済み |
 | `state=error` | `code` と `message` に停止理由がある |
 
-**コンテナの起動、GitHubへの反映、公開サイトでの確認は別の状態です。起動メッセージだけで公開完了とは判断しません。**
+コンテナの起動、GitHubへの反映、公開サイトでの確認は別の状態です。起動メッセージだけで公開完了とは判断しません。書き込み権限不足や保護ブランチは送信時にエラーとなり、強制上書きは行いません。
 
-接続検査はGitHubへの読み取りができることを確認します。書き込み権限不足やブランチの保護は、送信時にエラーになることがあります。その場合も強制的な上書きは行いません。
-
-## 運用
-
-設定ファイル: `~/ai_desk/finance_public_publish_v1/config.json`
-
-`interval_seconds` は300～86400秒で設定できます。変更後は公開ジョブを再起動してください。
-
-トークン保存先: `~/ai_desk/finance_public_publish_v1/credentials/github_token`（所有者のみ読み取り）。交換時は公開ジョブを停止し、旧トークンファイルを自分だけが読める場所へ退避してからインストーラーを再実行します。新しいトークンの入力が求められます。
-
-停止:
-
-```sh
-docker stop political-finance-public-publish-v01
-```
-
-再開:
-
-```sh
-docker start political-finance-public-publish-v01
-```
+確認間隔は設定JSONの `interval_seconds` で300～86400秒に変更できます。変更後は対象の公開ジョブを再起動してください。認証の交換も公開ジョブを停止してから実施します。
 
 ## 開発・検証
 
@@ -145,7 +112,7 @@ python nas_publish/build_installer.py
 sh -n nas_publish/install_public_publish.sh
 ```
 
-検証には年分・地域の除外、メタデータ・ハッシュ照合、公開済みURLの欠落防止、大きいCSVの取得、更新競合、認証情報のログへの混入防止、DBの非変更、公開サイトの2ファイル整合性を含みます。認証を持つNASでの実稼働確認は導入後に行います。
+検証には年分・地域の除外、公式URL、メタデータ・ハッシュ照合、公開済みURLの欠落防止、公式掲載一覧との統合、ページ数保持、同一コミットからの読み取り、更新競合、認証情報のログへの混入防止、DBの非変更、公開サイトの整合性を含めています。
 
 参考:
 
