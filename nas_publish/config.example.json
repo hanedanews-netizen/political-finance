@@ -1,0 +1,8 @@
+{
+  "archive_root": "/archive",
+  "token_file": "/credentials/github_token",
+  "status_file": "/archive/logs/finance_public_publish_status.json",
+  "repository": "hanedanews-netizen/political-finance",
+  "branch": "main",
+  "interval_seconds": 3600
+}

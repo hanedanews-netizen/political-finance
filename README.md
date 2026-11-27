@@ -1,2 +1,23 @@
-# 公開手順
-QNAPで export.py を実行し data/reports.csv と data/meta.json を生成。GitHubの新規公開リポジトリに index.html と data/ の2ファイルだけを配置し Settings → Pages → Deploy from a branch → main / root を選択。export.py は公開不要。初期CSVはヘッダーのみ。公式URLの許可ドメイン外がある場合は出力を中止する。ページ数未集計は空欄。取得済みレコードのみ対象。CSVは原文を保存するため表計算ソフトでは文字列として読み込むこと。
+# 政治資金収支報告書検索
+
+羽田ゆきまさ報道局が運営する、東京都・神奈川県の政治資金収支報告書を検索する公開サイトです。
+
+公開サイト: https://hanedanews-netizen.github.io/political-finance/index.html
+
+団体名・政党名のキーワード検索、地域の切り替え、ページ数の表示・並べ替えに対応し、公式サイトのPDFへリンクします。ページ数は収支額を示すものではありません。
+
+## 公開データ
+
+- `index.html`: 閲覧画面
+- `data/reports.csv`: 公開用の一覧
+- `data/meta.json`: 更新日時と件数
+
+公開対象は2025年分（令和7年分）の東京都・神奈川県です。ページ数未集計は空欄で表示します。CSVは原文を保存するため、表計算ソフトでは文字列として読み込んでください。
+
+## QNAPからの自動更新
+
+導入手順とプログラムは [nas_publish/README.md](nas_publish/README.md) にあります。QNAPへの初回導入と、そのNASからGitHubへ送信するための認証が必要です。GitHubのファイルを追加しただけでは自動更新は始まりません。
+
+自動更新では最新DBから公開用データを検査・生成し、CSVとメタデータを一組で反映します。GitHubへの送信と公開サイトでの照合は別々に記録します。
+
+ルートの `export.py` は初期版です。新しいNAS自動更新では、対象年の検査を含む `nas_publish/export_data.py` を利用します。
