@@ -62,7 +62,7 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
     <label>報告年<select id="year"><option value="2025">2025年分（令和7年分）</option><option value="2024">2024年分（令和6年分）・準備中</option><option value="2023">2023年分（令和5年分）・準備中</option><option value="2022">2022年分（令和4年分）</option></select></label>
     <label>最小頁<input id="min" class="number" type="number" min="1"></label>
     <label>最大頁<input id="max" class="number" type="number" min="1"></label>
-    <label>並べ替え<select id="sort"><option value="asc">ページ数の少ない順</option><option value="desc">ページ数の多い順</option><option value="name">団体名順</option><option value="nameDesc">団体名逆順</option></select></label>
+    <label>並べ替え<select id="sort"><option value="desc" selected>ページ数の多い順</option><option value="asc">ページ数の少ない順</option><option value="name">団体名順</option><option value="nameDesc">団体名逆順</option></select></label>
     <label>表示件数<select id="limit"><option>50</option><option selected>100</option><option>200</option><option>500</option></select></label>
   </div>
   <div id="parties" class="chips" aria-label="政党名クイック検索"></div>
@@ -150,7 +150,7 @@ function render(){
   $('source-note').hidden=!missing;
   $('source-note').textContent=missing+'の表示機能は対応済みです。報告書の一覧は、公開用データが反映されると表示されます。これは公式サイトで未公表という意味ではありません。';
   for(const b of sourceButtons)b.setAttribute('aria-pressed',String(b.dataset.authority===authority));
-  const params=new URLSearchParams();params.set('year',$('year').value);if(authority)params.set('authority',authority);if($('q').value)params.set('q',$('q').value);if(sort!=='asc')params.set('sort',sort);
+  const params=new URLSearchParams();params.set('year',$('year').value);if(authority)params.set('authority',authority);if($('q').value)params.set('q',$('q').value);if(sort!=='desc')params.set('sort',sort);
   history.replaceState(null,'',location.pathname+(params.toString()?'?'+params:'')+location.hash);
 }
 async function fetchJson(path){const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('公開データを取得できません（'+r.status+'）。');return r.json()}
@@ -204,7 +204,7 @@ $('year').addEventListener('change',loadData);
 for(const id of ['q','region','min','max','sort','limit'])$(id).addEventListener('input',()=>{page=1;render()});
 $('four').onclick=()=>{$('min').value=$('max').value=4;page=1;render()};
 $('all').onclick=()=>{$('min').value=$('max').value='';page=1;render()};
-$('reset').onclick=()=>{for(const id of ['q','region','min','max'])$(id).value='';$('sort').value='asc';page=1;render()};
+$('reset').onclick=()=>{for(const id of ['q','region','min','max'])$(id).value='';$('sort').value='desc';page=1;render()};
 $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};$('reload').onclick=loadData;
 loadData();
 </script>
