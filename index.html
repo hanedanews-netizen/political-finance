@@ -155,7 +155,8 @@ function render(){
 }
 async function fetchJson(path){const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('公開データを取得できません（'+r.status+'）。');return r.json()}
 async function fetchReportBytes(meta,year,manifest){
-  if(!meta||!Array.isArray(meta.csv_parts)||meta.csv_parts.length<1||meta.csv_parts.length>100||meta.csv_encoding!=='base64-zlib'||!/^\d{8}-\d{6}$/.test(manifest.snapshot_id)||!meta.csv_parts.every((p,i)=>p==='data/multi/'+manifest.snapshot_id+'/'+year+'_part'+i+'.b64'))throw Error('公開データの分割情報が不正です。');
+  const snapshot=meta.snapshot_id||manifest.snapshot_id;
+  if(!meta||!Array.isArray(meta.csv_parts)||meta.csv_parts.length<1||meta.csv_parts.length>100||meta.csv_encoding!=='base64-zlib'||!/^\d{8}-\d{6}$/.test(snapshot)||!meta.csv_parts.every((p,i)=>p==='data/multi/'+snapshot+'/'+year+'_part'+i+'.b64'))throw Error('公開データの分割情報が不正です。');
   const parts=await Promise.all(meta.csv_parts.map(async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error('公開データの取得に失敗しました。');return (await r.text()).trim()}));
   const packed=Uint8Array.from(atob(parts.join('')),c=>c.charCodeAt(0));
   return new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
@@ -169,6 +170,7 @@ async function loadData(){
     if(sources.schema_version!==1||!Array.isArray(sources.records)||sources.records.length!==48||manifest.schema_version!==2||!manifest.years)throw Error('公開データの登録情報を確認してください。');
     const nextRegistry=sources.records,nextMap=new Map(nextRegistry.map(r=>[r.name,r])),codes=new Set(nextRegistry.map(r=>r.code));
     if(nextMap.size!==48||codes.size!==48||!codes.has('MIC')||!Array.from({length:47},(_,i)=>String(i+1).padStart(2,'0')).every(c=>codes.has(c))||nextRegistry.some(r=>!Array.isArray(r.domains)||r.domains.length===0||r.domains.some(d=>typeof d!=='string'||!/^([a-z0-9-]+\.)+(lg|go)\.jp$|^pref\.[a-z]+\.jp$/.test(d))))throw Error('届出先の登録情報を確認してください。');
+    for(const option of $('year').options){const y=option.value;option.textContent=y+'年分（令和'+(Number(y)-2018)+'年分）'+(manifest.years[y]?'':'・準備中')}
     const meta=manifest.years[year];
     if(!meta){
       if(seq!==loadSequence)return;
@@ -190,7 +192,7 @@ async function loadData(){
     registry=nextRegistry;sourceMap=nextMap;data=next;loadedYear=year;page=1;populateSources(selection);
     $('status').textContent=year+'年分｜公開データ '+data.length.toLocaleString()+' 件｜'+counts.size+' 届出先';
     $('year-stats').textContent='ページ数確認済み '+(data.length-missing).toLocaleString()+' 件／未集計 '+missing.toLocaleString()+' 件｜全国の報告書の全件を網羅するものではありません。';
-    $('updated').textContent='データ更新：'+new Date(manifest.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST';
+    $('updated').textContent='データ更新：'+new Date(meta.source_snapshot_at||manifest.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST';
     render();
   }catch(error){
     if(seq!==loadSequence)return;

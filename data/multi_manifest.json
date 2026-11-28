@@ -1,11 +1,12 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-11-28T18:51:42.756236+00:00",
-  "snapshot_id": "20261128-185142",
+  "updated_at": "2026-11-28T18:55:24.134114+00:00",
+  "snapshot_id": "20261128-185524",
   "years": {
     "2022": {
-      "total": 4265,
-      "missing_pages": 3865,
+      "snapshot_id": "20261128-185524",
+      "total": 4320,
+      "missing_pages": 1920,
       "regions": {
         "青森県": 16,
         "栃木県": 629,
@@ -15,7 +16,7 @@
         "福井県": 179,
         "岐阜県": 136,
         "静岡県": 194,
-        "愛知県": 1798,
+        "愛知県": 1853,
         "京都府": 182,
         "大阪府": 178,
         "香川県": 206,
@@ -24,12 +25,13 @@
         "宮崎県": 178
       },
       "excluded": 0,
-      "reports_csv_sha256": "60f285c4b12d8ce6795c45ca98bfa65ee93e527ded3cc5699e205faac2d23e46",
+      "reports_csv_sha256": "e31b0ded64cf826466fa7ffaa3b9dd891e168a736f40b15dd0cc7d3d51f181e3",
       "csv_encoding": "base64-zlib",
       "csv_parts": [
-        "data/multi/20261128-185142/2022_part0.b64"
+        "data/multi/20261128-185524/2022_part0.b64",
+        "data/multi/20261128-185524/2022_part1.b64"
       ],
-      "source_snapshot_at": "2026-11-28T18:47:04.071476+00:00",
+      "source_snapshot_at": "2026-11-28T18:52:37.055899+00:00",
       "historical_provisional": true
     },
     "2025": {
@@ -78,7 +80,8 @@
         "data/multi/20261128-185142/2025_part8.b64"
       ],
       "source_snapshot_at": "2026-11-28T18:47:04.071476+00:00",
-      "historical_provisional": false
+      "historical_provisional": false,
+      "snapshot_id": "20261128-185142"
     }
   }
 }
