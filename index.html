@@ -50,7 +50,7 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
   <div class="topline"><p id="status" role="status">公開データを読み込み中…</p><button id="reload" type="button">最新データを読み込む</button></div>
   <small id="updated"></small>
   <p class="muted">公式掲載一覧のPDFリンクを含みます。ページ数が「未集計」の資料も公式PDFを開けます。</p>
-  <p><a href="data/reports.csv" download>公開データCSVをダウンロード</a></p>
+  <p><a id="csv-download" href="data/reports.csv" download="reports.csv">公開データCSVをダウンロード</a></p>
   <div id="available-sources" class="chips" aria-label="データ掲載のある届出先で絞り込む"></div>
   <details id="source-details"><summary>47都道府県・総務省のデータ掲載状況 <span id="coverage-summary" class="coverage-summary"></span></summary>
     <p class="muted">このサイトに掲載している報告書の件数です。件数はPDFファイル単位で、分冊はそれぞれ1件と数えます。「データ未反映」は、このサイトの一覧にまだ資料がない状態です。公式サイトの公表状況や収集完了を示すものではありません。</p>
@@ -82,7 +82,7 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
 <script>
 'use strict';
 const $=id=>document.getElementById(id), TARGET_YEAR='2025';
-let data=[],page=1,registry=[],sourceMap=new Map(),counts=new Map(),sourceButtons=[],loadSequence=0;
+let csvObjectUrl=null;let data=[],page=1,registry=[],sourceMap=new Map(),counts=new Map(),sourceButtons=[],loadSequence=0;
 const regions=[['国',r=>r.code==='MIC'],['北海道・東北',r=>+r.code>=1&&+r.code<=7],['関東',r=>+r.code>=8&&+r.code<=14],['北陸・甲信越',r=>+r.code>=15&&+r.code<=20],['東海',r=>+r.code>=21&&+r.code<=24],['近畿',r=>+r.code>=25&&+r.code<=30],['中国',r=>+r.code>=31&&+r.code<=35],['四国',r=>+r.code>=36&&+r.code<=39],['九州・沖縄',r=>+r.code>=40&&+r.code<=47]];
 const initial=new URLSearchParams(location.search);
 $('q').value=initial.get('q')||'';
@@ -151,6 +151,15 @@ function render(){
   history.replaceState(null,'',location.pathname+(params.toString()?'?'+params:'')+location.hash);
 }
 async function fetchJson(path){const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('公開データを取得できません（'+r.status+'）。');return r.json()}
+async function fetchReportBytes(meta,version){
+  if(meta&&meta.csv_parts){
+    if(!Array.isArray(meta.csv_parts)||meta.csv_parts.length!==5||meta.csv_encoding!=='base64-zlib'||!meta.csv_parts.every(p=>/^data\/snapshots\/20261128-014724\/part[0-4]\.b64$/.test(p)))throw Error('公開データの分割情報が不正です。');
+    const parts=await Promise.all(meta.csv_parts.map(async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error('公開データの取得に失敗しました。');return (await r.text()).trim()}));
+    const packed=Uint8Array.from(atob(parts.join('')),c=>c.charCodeAt(0));
+    return new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
+  }
+  const r=await fetch('data/reports.csv'+(version?'?v='+encodeURIComponent(version):''),{cache:'no-cache'});if(!r.ok)throw Error('公開CSVを取得できません（'+r.status+'）。');return r.arrayBuffer();
+}
 async function loadData(){
   const seq=++loadSequence,selection=$('region').value||new URLSearchParams(location.search).get('authority')||'';
   $('reload').disabled=true;$('status').classList.remove('error');$('status').textContent='公開データを読み込み中…';
@@ -162,9 +171,7 @@ async function loadData(){
     if(nextMap.size!==48||codes.size!==48||!codes.has('MIC')||!Array.from({length:47},(_,i)=>String(i+1).padStart(2,'0')).every(c=>codes.has(c))||nextRegistry.some(r=>!Array.isArray(r.domains)||r.domains.length===0||r.domains.some(d=>typeof d!=='string'||!/^([a-z0-9-]+\.)+(lg|go)\.jp$|^pref\.[a-z]+\.jp$/.test(d))))throw Error('届出先の登録情報を確認してください。');
     let meta=null;try{meta=await fetchJson('data/meta.json')}catch{}
     const version=meta&&(meta.reports_csv_sha256||meta.updated_at)||'';
-    const response=await fetch('data/reports.csv'+(version?'?v='+encodeURIComponent(version):''),{cache:'no-cache'});
-    if(!response.ok)throw Error('公開CSVを取得できません（'+response.status+'）。');
-    const bytes=await response.arrayBuffer(),rows=parseCSV(new TextDecoder('utf-8').decode(bytes)),head=rows.shift();
+    const bytes=await fetchReportBytes(meta,version),rows=parseCSV(new TextDecoder('utf-8').decode(bytes)),head=rows.shift();
     if(!head||head.map(h=>h==='report_year'?'year':h).join(',')!=='title,authority,year,pages,pdf_url,source_url')throw Error('公開CSVの形式が一致しません。');
     const next=rows.map(r=>{
       if(r.length!==6||r[2]!==TARGET_YEAR||!nextMap.has(r[1])||!safeLink(r[4],r[1],nextMap)||(r[5]&&!safeLink(r[5],r[1],nextMap))||(r[3]&&(!/^[1-9]\d*$/.test(r[3])||!Number.isSafeInteger(Number(r[3])))))throw Error('公開CSVの対象年・届出先・リンクを確認してください。');
@@ -175,6 +182,7 @@ async function loadData(){
       if(hash!==meta.reports_csv_sha256||meta.total!==next.length)throw Error('公開データの更新中です。少し待って「最新データを読み込む」を押してください。');
     }
     if(seq!==loadSequence)return;
+    if(csvObjectUrl)URL.revokeObjectURL(csvObjectUrl);csvObjectUrl=URL.createObjectURL(new Blob([bytes],{type:'text/csv;charset=utf-8'}));$('csv-download').href=csvObjectUrl;
     registry=nextRegistry;sourceMap=nextMap;data=next;page=1;populateSources(selection);
     $('status').textContent='公開データ '+data.length.toLocaleString()+' 件｜'+counts.size+' 届出先';
     $('updated').textContent=meta&&meta.updated_at?'データ更新：'+new Date(meta.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST':'';

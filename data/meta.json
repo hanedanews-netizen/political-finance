@@ -1,20 +1,46 @@
 {
   "version": "finance-public-47-v3-20261128",
   "target_report_year": 2025,
-  "updated_at": "2026-11-27T16:56:02+00:00",
-  "total": 9643,
+  "updated_at": "2026-11-28T01:47:24.728854+00:00",
+  "total": 14740,
   "scope": [
+    "青森県",
+    "宮城県",
+    "秋田県",
     "群馬県",
     "東京都",
     "神奈川県",
+    "静岡県",
+    "愛知県",
+    "広島県",
+    "香川県",
+    "愛媛県",
+    "熊本県",
     "総務省"
   ],
   "regions": {
+    "青森県": 743,
+    "宮城県": 564,
+    "秋田県": 113,
     "群馬県": 894,
     "東京都": 4122,
     "神奈川県": 1828,
+    "静岡県": 870,
+    "愛知県": 870,
+    "広島県": 863,
+    "香川県": 112,
+    "愛媛県": 112,
+    "熊本県": 850,
     "総務省": 2799
   },
-  "missing_pages": 4538,
-  "reports_csv_sha256": "e53d5bfa0ea1697315fbb1db7e849a8eb00b0dd7632e48521fe9cc93a6ee21ec"
+  "missing_pages": 9635,
+  "reports_csv_sha256": "d2df89e40453a8e43e0dcf88d4554c9906bf6badba293b3839bc699ae0814597",
+  "csv_encoding": "base64-zlib",
+  "csv_parts": [
+    "data/snapshots/20261128-014724/part0.b64",
+    "data/snapshots/20261128-014724/part1.b64",
+    "data/snapshots/20261128-014724/part2.b64",
+    "data/snapshots/20261128-014724/part3.b64",
+    "data/snapshots/20261128-014724/part4.b64"
+  ]
 }
