@@ -22,7 +22,7 @@ button{cursor:pointer}button:hover{background:#e5effb}button:disabled{cursor:def
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d7a542;outline-offset:2px}
 a{color:#1455a0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}
 th,td{text-align:left;padding:12px;border-bottom:1px solid #e2e8f0}th{background:#edf2f7}
-td:nth-child(4){text-align:right;font-variant-numeric:tabular-nums}.short{color:#17643c;font-weight:bold}
+td:nth-child(4){text-align:right;font-variant-numeric:tabular-nums}.short{color:#17643c;font-weight:bold}.zero-mark{display:inline-block;font-weight:700;color:#7c3e05;background:#fff4d6;border:1px solid #d5ad6b;padding:3px 6px;border-radius:4px}.zero-help{line-height:1.65}
 .pager{display:flex;gap:12px;align-items:center;justify-content:center;margin:12px}
 small,.muted{color:#52647a}#status{font-weight:bold;font-size:17px;margin-top:0}
 .topline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
@@ -49,7 +49,7 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
 <section class="panel" aria-label="検索条件">
   <div class="topline"><p id="status" role="status">公開データを読み込み中…</p><button id="reload" type="button">最新データを読み込む</button></div>
   <small id="updated"></small>
-  <p id="year-stats" class="muted" aria-live="polite"></p><p id="historical-note" class="pending" hidden>過年度は保存時の公式リンク・団体名等の暫定索引です。掲載終了等で公式PDFを閲覧できない場合があります。団体名・対象年を本文と照合中の資料を含みます。保存PDF本体はこのサイトでは公開していません。</p>
+  <p class="pending zero-help"><strong>0円自動判定について（重要）</strong>：OCRによる暫定候補です。誤読・見落とし・訂正前の資料が含まれる可能性があります。法令違反や活動実態を示すものではありません。必ず公式PDFの総括表で確認してください。「全5項目0円候補」と「当年収入・支出0円候補（繰越あり）」は区別しています。表示のない資料が非0円という意味ではありません。現在の判定対象は2025年分の東京都・神奈川県のみです。<span id="zero-updated"></span></p><p id="year-stats" class="muted" aria-live="polite"></p><p id="historical-note" class="pending" hidden>過年度は保存時の公式リンク・団体名等の暫定索引です。掲載終了等で公式PDFを閲覧できない場合があります。団体名・対象年を本文と照合中の資料を含みます。保存PDF本体はこのサイトでは公開していません。</p>
   <p><a id="csv-download" href="data/reports.csv" download="reports.csv">公開データCSVをダウンロード</a></p>
   <div id="available-sources" class="chips" aria-label="データ掲載のある届出先で絞り込む"></div>
   <details id="source-details"><summary>47都道府県・総務省のデータ掲載状況 <span id="coverage-summary" class="coverage-summary"></span></summary>
@@ -59,6 +59,7 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
   <div class="controls">
     <label>キーワード<input id="q" type="search" placeholder="自民党、公明党、参政党、団体名など"></label>
     <label>届出先<select id="region"><option value="">すべての届出先</option></select></label>
+    <label>0円自動判定<select id="zero"><option value="">すべて</option><option value="zero">全5項目0円候補のみ</option><option value="carry">当年収支0円候補（繰越あり）</option><option value="any">すべての0円候補</option></select></label>
     <label>報告年<select id="year"><option value="2025">2025年分（令和7年分）</option><option value="2024">2024年分（令和6年分）・準備中</option><option value="2023">2023年分（令和5年分）・準備中</option><option value="2022">2022年分（令和4年分）</option></select></label>
     <label>最小頁<input id="min" class="number" type="number" min="1"></label>
     <label>最大頁<input id="max" class="number" type="number" min="1"></label>
@@ -73,7 +74,7 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
 </section>
 <section class="panel" aria-label="検索結果">
   <p id="count" aria-live="polite"></p>
-  <div class="scroll"><table><thead><tr><th>団体名</th><th>届出先</th><th>報告年</th><th>PDF総頁数</th><th>公式PDF</th><th>出典</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>団体名</th><th>届出先</th><th>報告年</th><th>PDF総頁数</th><th>0円自動判定（暫定）</th><th>公式PDF</th><th>出典</th></tr></thead><tbody id="rows"></tbody></table></div>
   <p id="empty" class="empty" hidden></p>
   <div class="pager"><button id="prev" type="button">前へ</button><span id="page"></span><button id="next" type="button">次へ</button></div>
 </section>
@@ -82,11 +83,14 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
 <script>
 'use strict';
 const $=id=>document.getElementById(id), YEARS=['2025','2024','2023','2022'];
-let loadedYear=null;
+let loadedYear=null, zeroMap=new Map(), zeroAvailable=false;
+const zeroLabels={zero:'全5項目0円候補',carry:'当年収入・支出0円候補（繰越あり）',carry_partial:'当年収入・支出0円候補（繰越額未確定）'};
+const zeroKey=(year,authority,url)=>[String(year),authority,url.replace(/^http:\/\//,'https://')].join('\n');
 let csvObjectUrl=null;let data=[],page=1,registry=[],sourceMap=new Map(),counts=new Map(),sourceButtons=[],loadSequence=0;
 const regions=[['国',r=>r.code==='MIC'],['北海道・東北',r=>+r.code>=1&&+r.code<=7],['関東',r=>+r.code>=8&&+r.code<=14],['北陸・甲信越',r=>+r.code>=15&&+r.code<=20],['東海',r=>+r.code>=21&&+r.code<=24],['近畿',r=>+r.code>=25&&+r.code<=30],['中国',r=>+r.code>=31&&+r.code<=35],['四国',r=>+r.code>=36&&+r.code<=39],['九州・沖縄',r=>+r.code>=40&&+r.code<=47]];
 const initial=new URLSearchParams(location.search);
 $('year').value=YEARS.includes(initial.get('year'))?initial.get('year'):'2025';
+$('zero').value=['zero','carry','any'].includes(initial.get('zero'))?initial.get('zero'):'';
 $('q').value=initial.get('q')||'';
 if(['asc','desc','name','nameDesc'].includes(initial.get('sort'))) $('sort').value=initial.get('sort');
 const norm=s=>s.normalize('NFKC').toLowerCase(), compact=s=>norm(s).replace(/\s+/g,'');
@@ -131,7 +135,8 @@ function populateSources(selection){
 function render(){
   if(loadedYear!==$('year').value)return;
   const terms=norm($('q').value).trim().split(/\s+/).filter(Boolean),lo=$('min').value,hi=$('max').value,sort=$('sort').value,limit=+$('limit').value,authority=$('region').value;
-  const a=data.filter(r=>(!authority||r.authority===authority)&&terms.every(t=>matches(r.title,t))&&(!lo||r.pages!==null&&r.pages>=+lo)&&(!hi||r.pages!==null&&r.pages<=+hi));
+  const z=$('zero').value;
+  const a=data.filter(r=>(!z||(z==='any'?!!r.zero:z==='carry'?['carry','carry_partial'].includes(r.zero):r.zero===z))&&(!authority||r.authority===authority)&&terms.every(t=>matches(r.title,t))&&(!lo||r.pages!==null&&r.pages>=+lo)&&(!hi||r.pages!==null&&r.pages<=+hi));
   a.sort((x,y)=>{const n=x.title.localeCompare(y.title,'ja');if(sort==='name')return n;if(sort==='nameDesc')return -n;return (x.pages===null)-(y.pages===null)||(sort==='desc'?(y.pages??0)-(x.pages??0):(x.pages??0)-(y.pages??0))||n});
   const max=Math.max(1,Math.ceil(a.length/limit));page=Math.min(max,Math.max(1,page));
   $('count').textContent='該当 '+a.length.toLocaleString()+' 件 / 全 '+data.length.toLocaleString()+' 件';
@@ -140,6 +145,7 @@ function render(){
   for(const r of a.slice((page-1)*limit,page*limit)){const tr=document.createElement('tr');
     for(const value of [r.title,r.authority,r.year,r.pages===null?'未集計':r.pages+'頁']){tr.insertCell().textContent=value}
     if(r.pages===4)tr.cells[3].className='short';
+    const zcell=tr.insertCell();if(r.zero){const mark=document.createElement('span');mark.className='zero-mark';mark.textContent=zeroLabels[r.zero];zcell.append(mark)}else zcell.textContent='—';
     for(const [url,label] of [[r.pdf_url,r.year==='2025'?'公式PDF ↗':'公式PDF（当時のURL） ↗'],[r.source_url,'掲載元 ↗']]){const td=tr.insertCell(),u=safeLink(url,r.authority);
       if(u){const link=document.createElement('a');link.href=u;link.textContent=label;link.target='_blank';link.rel='noopener noreferrer';td.append(link)}else td.textContent='—'}
     frag.append(tr);
@@ -150,7 +156,7 @@ function render(){
   $('source-note').hidden=!missing;
   $('source-note').textContent=missing+'の表示機能は対応済みです。報告書の一覧は、公開用データが反映されると表示されます。これは公式サイトで未公表という意味ではありません。';
   for(const b of sourceButtons)b.setAttribute('aria-pressed',String(b.dataset.authority===authority));
-  const params=new URLSearchParams();params.set('year',$('year').value);if(authority)params.set('authority',authority);if($('q').value)params.set('q',$('q').value);if(sort!=='desc')params.set('sort',sort);
+  const params=new URLSearchParams();params.set('year',$('year').value);if(z)params.set('zero',z);if(authority)params.set('authority',authority);if($('q').value)params.set('q',$('q').value);if(sort!=='desc')params.set('sort',sort);
   history.replaceState(null,'',location.pathname+(params.toString()?'?'+params:'')+location.hash);
 }
 async function fetchJson(path){const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('公開データを取得できません（'+r.status+'）。');return r.json()}
@@ -166,11 +172,14 @@ async function loadData(){
   if(loadedYear!==year){data=[];counts=new Map();$('rows').replaceChildren();$('count').textContent='';$('page').textContent='';$('year-stats').textContent='';$('csv-download').removeAttribute('href');$('available-sources').replaceChildren();$('sources').replaceChildren();$('empty').hidden=true;$('source-note').hidden=true;}
   $('historical-note').hidden=year==='2025';$('reload').disabled=true;$('status').classList.remove('error');$('status').textContent=year+'年分の公開データを読み込み中…';
   try{
-    const [sources,manifest]=await Promise.all([fetchJson('data/authorities.json?v=2'),fetchJson('data/multi_manifest.json')]);
+    const [sources,manifest,zeros]=await Promise.all([fetchJson('data/authorities.json?v=2'),fetchJson('data/multi_manifest.json'),fetchJson('data/zero_candidates.json').catch(()=>null)]);
     if(sources.schema_version!==1||!Array.isArray(sources.records)||sources.records.length!==48||manifest.schema_version!==2||!manifest.years)throw Error('公開データの登録情報を確認してください。');
     const nextRegistry=sources.records,nextMap=new Map(nextRegistry.map(r=>[r.name,r])),codes=new Set(nextRegistry.map(r=>r.code));
     if(nextMap.size!==48||codes.size!==48||!codes.has('MIC')||!Array.from({length:47},(_,i)=>String(i+1).padStart(2,'0')).every(c=>codes.has(c))||nextRegistry.some(r=>!Array.isArray(r.domains)||r.domains.length===0||r.domains.some(d=>typeof d!=='string'||!/^([a-z0-9-]+\.)+(lg|go)\.jp$|^pref\.[a-z]+\.jp$/.test(d))))throw Error('届出先の登録情報を確認してください。');
     for(const option of $('year').options){const y=option.value;option.textContent=y+'年分（令和'+(Number(y)-2018)+'年分）'+(manifest.years[y]?'':'・準備中')}
+    zeroMap=new Map();zeroAvailable=!!(zeros&&zeros.schema_version===1&&Array.isArray(zeros.records));
+    if(zeroAvailable){for(const z of zeros.records){if(z.year===2025&&['東京都','神奈川県'].includes(z.authority)&&Object.hasOwn(zeroLabels,z.kind)&&typeof z.url==='string'&&safeLink(z.url.replace(/^http:\/\//,'https://'),z.authority,nextMap))zeroMap.set(zeroKey(z.year,z.authority,z.url),z.kind)}}
+    $('zero-updated').textContent=zeroAvailable?' 判定データ更新：'+new Date(zeros.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST。':' 0円候補データを取得できませんでした。';
     const meta=manifest.years[year];
     if(!meta){
       if(seq!==loadSequence)return;
@@ -181,7 +190,7 @@ async function loadData(){
     if(!head||head.join(',')!=='title,authority,year,pages,pdf_url,source_url')throw Error('公開CSVの形式が一致しません。');
     const next=rows.map(r=>{
       if(r.length!==6||r[2]!==year||!nextMap.has(r[1])||!safeLink(r[4],r[1],nextMap)||(r[5]&&!safeLink(r[5],r[1],nextMap))||(r[3]&&(!/^[1-9]\d*$/.test(r[3])||!Number.isSafeInteger(Number(r[3])))))throw Error('公開CSVの対象年・届出先・リンクを確認してください。');
-      return {title:r[0],authority:r[1],year:r[2],pages:r[3]?Number(r[3]):null,pdf_url:r[4],source_url:r[5]};
+      return {title:r[0],authority:r[1],year:r[2],pages:r[3]?Number(r[3]):null,pdf_url:r[4],source_url:r[5],zero:zeroMap.get(zeroKey(r[2],r[1],r[4]))||null};
     });
     if(!crypto.subtle||!/^[0-9a-f]{64}$/.test(meta.reports_csv_sha256))throw Error('データの整合性を確認できません。');
     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(v=>v.toString(16).padStart(2,'0')).join('');
@@ -191,7 +200,7 @@ async function loadData(){
     if(csvObjectUrl)URL.revokeObjectURL(csvObjectUrl);csvObjectUrl=URL.createObjectURL(new Blob([bytes],{type:'text/csv;charset=utf-8'}));$('csv-download').href=csvObjectUrl;$('csv-download').download='political-finance-'+year+'.csv';
     registry=nextRegistry;sourceMap=nextMap;data=next;loadedYear=year;page=1;populateSources(selection);
     $('status').textContent=year+'年分｜公開データ '+data.length.toLocaleString()+' 件｜'+counts.size+' 届出先';
-    $('year-stats').textContent='ページ数確認済み '+(data.length-missing).toLocaleString()+' 件／未集計 '+missing.toLocaleString()+' 件｜全国の報告書の全件を網羅するものではありません。';
+    $('year-stats').textContent='ページ数確認済み '+(data.length-missing).toLocaleString()+' 件／未集計 '+missing.toLocaleString()+' 件｜0円候補 '+(zeroAvailable?data.filter(r=>r.zero).length.toLocaleString()+' 件':'取得不可')+'｜全国の報告書の全件を網羅するものではありません。';
     $('updated').textContent='データ更新：'+new Date(meta.source_snapshot_at||manifest.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST';
     render();
   }catch(error){
@@ -201,10 +210,10 @@ async function loadData(){
   }finally{if(seq===loadSequence)$('reload').disabled=false}
 }
 $('year').addEventListener('change',loadData);
-for(const id of ['q','region','min','max','sort','limit'])$(id).addEventListener('input',()=>{page=1;render()});
+for(const id of ['q','region','min','max','sort','limit','zero'])$(id).addEventListener('input',()=>{page=1;render()});
 $('four').onclick=()=>{$('min').value=$('max').value=4;page=1;render()};
 $('all').onclick=()=>{$('min').value=$('max').value='';page=1;render()};
-$('reset').onclick=()=>{for(const id of ['q','region','min','max'])$(id).value='';$('sort').value='desc';page=1;render()};
+$('reset').onclick=()=>{for(const id of ['q','region','min','max'])$(id).value='';$('sort').value='desc';$('zero').value='';page=1;render()};
 $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};$('reload').onclick=loadData;
 loadData();
 </script>
