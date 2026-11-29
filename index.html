@@ -38,7 +38,7 @@ footer{padding:16px;color:#52647a;line-height:1.7}.number{width:90px}
 details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 @media(max-width:640px){header{padding:20px 16px}.controls label:first-child{width:100%}.controls input[type="search"]{width:100%}.panel{padding:13px}.topline{align-items:start}main{padding:10px}}
 </style>
-</head>
+<link rel="stylesheet" href="shared-ui.css"></head>
 <body>
 <header>
   <div class="brand"><span>羽田ゆきまさ報道局</span></div>
@@ -46,12 +46,11 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
   <p>2022年分以降｜47都道府県・総務省の公式報告書リンクを年分別に検索</p>
 </header>
 <main>
-<section class="panel"><strong>新機能：</strong> <a href="analysis.html">全国・複数年度の横断検索／比較・集計</a></section>
+
 <section class="panel" aria-label="検索条件">
   <div class="topline"><p id="status" role="status">公開データを読み込み中…</p><div class="top-actions"><button id="reset" class="reset-primary" type="button">すべての設定をリセット</button><button id="reload" type="button">最新データを読み込む</button></div></div>
   <p class="muted reset-hint">リセットすると2025年分・全届出先・ページ数の多い順・100件表示に戻ります。</p>
   <small id="updated"></small>
-  <p class="pending zero-help"><strong>0円自動判定について（重要）</strong>：OCRによる暫定候補です。誤読・見落とし・訂正前の資料が含まれる可能性があります。法令違反や活動実態を示すものではありません。必ず公式PDFの総括表で確認してください。「全5項目0円候補」と「当年収入・支出0円候補（繰越あり）」は区別しています。表示のない資料が非0円という意味ではありません。現在の判定対象は2025年分の東京都・神奈川県のみです。<span id="zero-updated"></span></p><p id="year-stats" class="muted" aria-live="polite"></p><p id="historical-note" class="pending" hidden>過年度は保存時の公式リンク・団体名等の暫定索引です。掲載終了等で公式PDFを閲覧できない場合があります。団体名・対象年を本文と照合中の資料を含みます。保存PDF本体はこのサイトでは公開していません。</p>
   <p><a id="csv-download" href="data/reports.csv" download="reports.csv">公開データCSVをダウンロード</a></p>
   <h2 class="filter-heading">検索条件</h2>
   <div class="controls">
@@ -64,12 +63,16 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
     <label>並べ替え<select id="sort"><option value="desc" selected>ページ数の多い順</option><option value="asc">ページ数の少ない順</option><option value="name">団体名順</option><option value="nameDesc">団体名逆順</option></select></label>
     <label>表示件数<select id="limit"><option>50</option><option selected>100</option><option>200</option><option>500</option></select></label>
   </div>
+  <details class="pf-advanced"><summary>判定の注意事項・過年度資料について</summary>  <p class="pending zero-help"><strong>0円自動判定について（重要）</strong>：OCRによる暫定候補です。誤読・見落とし・訂正前の資料が含まれる可能性があります。法令違反や活動実態を示すものではありません。必ず公式PDFの総括表で確認してください。「全5項目0円候補」と「当年収入・支出0円候補（繰越あり）」は区別しています。表示のない資料が非0円という意味ではありません。現在の判定対象は2025年分の東京都・神奈川県のみです。<span id="zero-updated"></span></p><p id="year-stats" class="muted" aria-live="polite"></p><p id="historical-note" class="pending" hidden>過年度は保存時の公式リンク・団体名等の暫定索引です。掲載終了等で公式PDFを閲覧できない場合があります。団体名・対象年を本文と照合中の資料を含みます。保存PDF本体はこのサイトでは公開していません。</p>
+</details>
+  <details class="pf-advanced"><summary>届出先・政党のクイック選択</summary>
   <div id="available-sources" class="chips" aria-label="データ掲載のある届出先で絞り込む"></div>
   <details id="source-details"><summary>47都道府県・総務省のデータ掲載状況 <span id="coverage-summary" class="coverage-summary"></span></summary>
     <p class="muted">このサイトに掲載している報告書の件数です。件数はPDFファイル単位で、分冊はそれぞれ1件と数えます。「データ未反映」は、このサイトの一覧にまだ資料がない状態です。公式サイトの公表状況や収集完了を示すものではありません。</p>
     <div id="sources" class="source-groups" aria-label="47都道府県・総務省から選ぶ"></div>
   </details>
   <div id="parties" class="chips" aria-label="政党名クイック検索"></div>
+</details>
   <small>政党名・略称を団体名から検索します。所属政党を確認した一覧ではありません。</small>
   <div class="actions"><button id="four" type="button">4ページのみ</button><button id="all" type="button">ページ数条件解除</button><button id="clear-filters" type="button">この年分の検索条件を解除</button></div>
   <p id="filter-summary" class="filter-summary" aria-live="polite"></p>
@@ -154,7 +157,7 @@ function render(){
   $('page').textContent=page+' / '+max;$('prev').disabled=page===1;$('next').disabled=page===max;
   const frag=document.createDocumentFragment();
   for(const r of a.slice((page-1)*limit,page*limit)){const tr=document.createElement('tr');
-    for(const value of [r.title,r.authority,r.year,r.pages===null?'未集計':r.pages+'頁']){tr.insertCell().textContent=value}
+    for(const value of [r.title,r.authority,r.year+'年分（令和'+(Number(r.year)-2018)+'年分）',r.pages===null?'未集計':r.pages+'頁']){tr.insertCell().textContent=value}
     if(r.pages===4)tr.cells[3].className='short';
     const zcell=tr.insertCell();if(r.zero){const mark=document.createElement('span');mark.className='zero-mark';mark.textContent=zeroLabels[r.zero];zcell.append(mark)}else zcell.textContent='—';
     for(const [url,label] of [[r.pdf_url,r.year==='2025'?'公式PDF ↗':'公式PDF（当時のURL） ↗'],[r.source_url,'掲載元 ↗']]){const td=tr.insertCell(),u=safeLink(url,r.authority);
@@ -241,5 +244,5 @@ $('clear-filters').onclick=()=>clearFilters(false);
 $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};$('reload').onclick=loadData;
 loadData();
 </script>
-</body>
+<script src="shared-ui.js"></script></body>
 </html>
