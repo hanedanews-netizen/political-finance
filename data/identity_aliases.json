@@ -1,0 +1,939 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ya_10",
+      "member": "柳澤誉之",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-a_44",
+      "member": "天野こころ",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ta_03",
+      "member": "平良雄大",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-hi_23",
+      "member": "弘田敏康",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-o_40",
+      "member": "岡本悠司",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ma_23",
+      "member": "松尾祐樹",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ka_15",
+      "member": "加藤哲雄",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ya_27",
+      "member": "山下興一",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ku_25",
+      "member": "久禮義継",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-to_78",
+      "member": "鳥海彩",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-o_54",
+      "member": "奥本和樹",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-a_10",
+      "member": "青柳充哉",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ma_12",
+      "member": "増田義彦",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ko_26",
+      "member": "小澄健士郎",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-na_39",
+      "member": "中村幸信",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-mi_18",
+      "member": "南貴大",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-hu_20",
+      "member": "船本優月",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-u_04",
+      "member": "上間貴子",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-e_13",
+      "member": "恵良康寛",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-i_90",
+      "member": "岩見奈津代",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-hu_06",
+      "member": "福岡奈津美",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-su_27",
+      "member": "須浪薫",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-o_75",
+      "member": "尾花山和哉",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ma_22",
+      "member": "松尾将大",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ta_37",
+      "member": "瀧口昭彦",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-su_11",
+      "member": "助田雄也",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-wa_13",
+      "member": "渡辺純平",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-i_21",
+      "member": "石井正樹",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-tu_11",
+      "member": "土田浩史",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ko_04",
+      "member": "甲口信明",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-na_44",
+      "member": "仲れいこ",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-so_01",
+      "member": "阿部力也",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ko_33",
+      "member": "石原静佳",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ma_16",
+      "member": "出井良輔",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-si_18",
+      "member": "伊藤奨",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-tu_17",
+      "member": "犬伏秀一",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-se_24",
+      "member": "井上大輔",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-se_03",
+      "member": "宇田川聡史",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-si_49",
+      "member": "内田美弥子",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-a_19",
+      "member": "内山真吾",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-yo_23",
+      "member": "大場宣夫",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-to_07",
+      "member": "小磯明",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-mi_02",
+      "member": "柴崎幹男",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-te_01",
+      "member": "鈴木秀",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-si_50",
+      "member": "関戸雅敏",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ti_05",
+      "member": "菅原千稲",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-to_03",
+      "member": "田中英二",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ha_19",
+      "member": "戸枝大幸",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ki_26",
+      "member": "中野ひとみ",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ho_03",
+      "member": "中屋文孝",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ke_02",
+      "member": "西澤圭太",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-e_02",
+      "member": "野副秀樹",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-su_02",
+      "member": "萩原崇",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-to_04",
+      "member": "早坂義弘",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ne_06",
+      "member": "藤井智教",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-to_05",
+      "member": "藤崎剛嗣",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-to_20",
+      "member": "發地易隆",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-na_01",
+      "member": "宮田肇",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/shikin-chijitogi-07",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-o_53",
+      "member": "奥村祥大",
+      "names": [
+        "奥村よしひろ"
+      ],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-si_34",
+      "member": "尾辻秀久",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-o_64",
+      "member": "音喜多駿",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-o_66",
+      "member": "小野田紀美",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-mi_39",
+      "member": "川村雄大",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ta_46",
+      "member": "菊地とし子",
+      "names": [
+        "竹谷とし子"
+      ],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-sa_11",
+      "member": "斉藤里恵",
+      "names": [
+        "斉藤りえ"
+      ],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-a_18",
+      "member": "佐山晃子",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-si_01",
+      "member": "塩村文夏",
+      "names": [
+        "塩村あやか"
+      ],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ta_01",
+      "member": "鈴木大地",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-a_17",
+      "member": "高橋茉友",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-to_01",
+      "member": "土居賢真",
+      "names": [
+        "土居けんしん"
+      ],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ma_31",
+      "member": "松田学",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-yo_07",
+      "member": "吉田綾",
+      "names": [
+        "吉田あや"
+      ],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-a_25",
+      "member": "阿久津幸彦",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-a_35",
+      "member": "阿部司",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-a_39",
+      "member": "阿部祐美子",
+      "names": [
+        "あべ祐美子"
+      ],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-i_62",
+      "member": "井戸正枝",
+      "names": [
+        "井戸まさえ"
+      ],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-to_02",
+      "member": "伊藤俊輔",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ko_18",
+      "member": "小坂英二",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-sa_01",
+      "member": "齋藤佳代",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-sa_16",
+      "member": "酒井菜摘",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-sa_048",
+      "member": "佐藤由美",
+      "names": [
+        "さとう由美"
+      ],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-si_15",
+      "member": "柴田勝之",
+      "names": [
+        "柴田かつゆき"
+      ],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ha_05",
+      "member": "下村博文",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-ya_38",
+      "member": "山本譲司",
+      "names": [
+        "山本ジョージ"
+      ],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-yo_08",
+      "member": "吉田圭一郎",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-yo_11",
+      "member": "吉田晴美",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-yo_18",
+      "member": "吉原修",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-wa_08",
+      "member": "若宮健嗣",
+      "names": [],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-wa_20",
+      "member": "渡邉泰之",
+      "names": [
+        "渡辺やすゆき"
+      ],
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-to_210",
+      "member": "奥村光貴",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/101890_0013.pdf",
+      "member": "小林学",
+      "names": [],
+      "status": "approved",
+      "evidence": "existing_user_confirmed_registration",
+      "origin": "legacy_production"
+    }
+  ]
+}
