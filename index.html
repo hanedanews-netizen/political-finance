@@ -55,7 +55,7 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
   <h2 class="filter-heading">検索条件</h2>
   <div class="controls">
     <label>報告年<select id="year"><option value="2025">2025年分（令和7年分）</option><option value="2024">2024年分（令和6年分）・準備中</option><option value="2023">2023年分（令和5年分）・準備中</option><option value="2022">2022年分（令和4年分）</option></select></label>
-    <label>キーワード<input id="q" type="search" placeholder="政党名、政治家名、政治団体名など"></label>
+    <label>キーワード<input id="q" type="search" placeholder="政党名、政治家名（本名・通称・異体字）、政治団体名など"></label>
     <label>届出先<select id="region"><option value="">すべての届出先</option></select></label>
     <label>0円自動判定<select id="zero"><option value="">すべて</option><option value="zero">全5項目0円候補のみ</option><option value="carry">当年収支0円候補（繰越あり）</option><option value="any">すべての0円候補</option></select></label>
     <label>リンク状態<select id="link-state"><option value="">すべて</option><option value="ok">閲覧可能</option><option value="broken">リンク切れ</option><option value="suspect">リンク切れ候補</option><option value="restricted">アクセス制限</option><option value="error">接続障害</option><option value="unknown">未確認</option></select></label><label>最小頁<input id="min" class="number" type="number" min="1"></label>
@@ -110,7 +110,10 @@ $('limit').value=['50','100','200','500'].includes(initial.get('limit'))?initial
 $('min').value=validPage(initial.get('min'));$('max').value=validPage(initial.get('max'));
 function syncZeroFilter(){const enabled=$('year').value==='2025';$('zero').disabled=!enabled;if(!enabled)$('zero').value='';}
 syncZeroFilter();
-const norm=s=>s.normalize('NFKC').toLowerCase(), compact=s=>norm(s).replace(/\s+/g,'');
+const norm=s=>String(s??'').normalize('NFKC').toLowerCase(), compact=s=>norm(s).replace(/\s+/g,'');
+const nameVariants={"澤":"沢","髙":"高","﨑":"崎","邊":"辺","邉":"辺","齋":"斉","齊":"斉","斎":"斉","國":"国","廣":"広","濱":"浜","濵":"浜","德":"徳","冨":"富","發":"発","櫻":"桜","龍":"竜","嶋":"島","嶌":"島","瀨":"瀬","瀧":"滝","惠":"恵","眞":"真","實":"実","壽":"寿","榮":"栄","藏":"蔵","曻":"昇","禮":"礼","穗":"穂","豐":"豊","萬":"万","圓":"円","靑":"青","黑":"黒","條":"条","賴":"頼","與":"与","將":"将","彌":"弥","遙":"遥","槇":"槙","巖":"巌","劍":"剣","鐵":"鉄"};
+const searchFold=s=>Array.from(compact(s).replace(/[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]/gu,'')).map(c=>nameVariants[c]||c).join('');
+
 const groups=[['自民党','自由民主党','自民'],['公明党','公明'],['立憲民主党','立憲民主','立憲'],['日本維新の会','東京維新の会','神奈川維新の会','維新'],['国民民主党','国民民主'],['日本共産党','共産党','共産'],['れいわ新選組','れいわ'],['参政党'],['日本保守党'],['社会民主党','社民党','社民'],['都民ファーストの会','都ファ','都民ファースト'],['再生の道'],['チームみらい']];
 function parseCSV(s){
   s=s.replace(/^\uFEFF/,'');let result=[],row=[],value='',quoted=false;
@@ -157,7 +160,7 @@ function directElectionAlias(r){
  }
  function electionAlias(r){return directElectionAlias(r)||(String(r.year)!=='2025'?historicalAliasIndex.get(organizationKey(r))||null:null)}
  function searchableTitle(r){const a=electionAlias(r);return a?[r.title,a.party,a.member,a.alternate||'',a.district].join(' '):r.title}
-function matches(title,term){const t=compact(term),name=compact(title),g=groups.find(g=>g.some(a=>compact(a)===t));return g?g.some(a=>name.includes(compact(a))):name.includes(t)}
+function matches(title,term){const t=searchFold(term),name=searchFold(title),g=groups.find(g=>g.some(a=>searchFold(a)===t));return g?g.some(a=>name.includes(searchFold(a))):name.includes(t)}
 for(const name of ['すべて',...groups.map(g=>g[0])]){const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{$('q').value=name==='すべて'?'':name;page=1;render()};$('parties').append(b)}
 function populateSources(selection){
   counts=new Map();for(const r of data)counts.set(r.authority,(counts.get(r.authority)||0)+1);
