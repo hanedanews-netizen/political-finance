@@ -56,7 +56,7 @@ details summary{cursor:pointer;color:#52647a}.actions{display:flex;flex-wrap:wra
   <div class="controls">
     <label>報告年<select id="year"><option value="2025">2025年分（令和7年分）</option><option value="2024">2024年分（令和6年分）・準備中</option><option value="2023">2023年分（令和5年分）・準備中</option><option value="2022">2022年分（令和4年分）</option></select></label>
     <label>キーワード<input id="q" type="search" placeholder="政党名、政治家名（本名・通称・異体字）、政治団体名など"></label>
-    <details id="candidate-directory" style="grid-column:1/-1"><summary>選挙候補者名から検索（公式選挙資料）</summary><p><small>候補者名・別表記の検索補助です。政治団体との関係を確定するものではありません。衆院選は小選挙区のみ、都議選は収録済み分です。</small></p><label>候補者名<input id="candidate-q" type="search" placeholder="氏名・通称・異体字"></label><label>選挙<select id="candidate-election"><option value="">全収録選挙</option><option value="2026 Lower House">2026年衆院選・小選挙区</option><option value="2024 Lower House">2024年衆院選・小選挙区</option><option value="2025 Upper House">2025年参院選・選挙区</option><option value="2025 Upper House PR">2025年参院選・比例</option><option value="2025 Tokyo">2025年都議選</option></select></label><p id="candidate-status" aria-live="polite">開くと候補者一覧を取得します。</p><div id="candidate-results"></div></details>
+    <details id="candidate-directory" style="grid-column:1/-1"><summary>政治家・選挙候補者名から検索（公式資料）</summary><p><small>候補者名・別表記の検索補助です。政治団体との関係を確定するものではありません。衆院選は小選挙区のみ、都議選は収録済み分です。</small></p><label>候補者名<input id="candidate-q" type="search" placeholder="氏名・通称・異体字"></label><label>選挙<select id="candidate-election"><option value="">全収録選挙</option><option value="2026 Lower House">2026年衆院選・小選挙区</option><option value="2024 Lower House">2024年衆院選・小選挙区</option><option value="2025 Upper House">2025年参院選・選挙区</option><option value="2025 Upper House PR">2025年参院選・比例</option><option value="2025 Tokyo">2025年都議選</option><option value="2026 Ota Council">大田区議会・現職名簿</option></select></label><p id="candidate-status" aria-live="polite">開くと候補者一覧を取得します。</p><div id="candidate-results"></div></details>
     <label>届出先<select id="region"><option value="">すべての届出先</option></select></label>
     <label>0円自動判定<select id="zero"><option value="">すべて</option><option value="zero">全5項目0円候補のみ</option><option value="carry">当年収支0円候補（繰越あり）</option><option value="any">すべての0円候補</option></select></label>
     <label>リンク状態<select id="link-state"><option value="">すべて</option><option value="ok">閲覧可能</option><option value="broken">リンク切れ</option><option value="suspect">リンク切れ候補</option><option value="restricted">アクセス制限</option><option value="error">接続障害</option><option value="unknown">未確認</option></select></label><label>最小頁<input id="min" class="number" type="number" min="1"></label>
@@ -316,7 +316,7 @@ $('reset').onclick=()=>clearFilters(true);
 $('clear-filters').onclick=()=>clearFilters(false);
 $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};$('reload').onclick=loadData;
 let candidateDirectory=null,candidateBusy=false;
-const candidateLabels={'2026 Lower House':'2026年衆院選・小選挙区','2024 Lower House':'2024年衆院選・小選挙区','2025 Upper House':'2025年参院選・選挙区','2025 Upper House PR':'2025年参院選・比例','2025 Tokyo':'2025年都議選'};
+const candidateLabels={'2026 Lower House':'2026年衆院選・小選挙区','2024 Lower House':'2024年衆院選・小選挙区','2025 Upper House':'2025年参院選・選挙区','2025 Upper House PR':'2025年参院選・比例','2025 Tokyo':'2025年都議選','2026 Ota Council':'大田区議会・現職名簿'};
 function renderCandidateDirectory(){
  if(!candidateDirectory)return;
  const term=searchFold($('candidate-q').value),election=$('candidate-election').value,rs=candidateDirectory.records.filter(r=>(!election||r[1]===election)&&(!term||[r[0],...r[4]].some(n=>searchFold(n).includes(term))));
@@ -326,12 +326,12 @@ function renderCandidateDirectory(){
   const line=document.createElement('div');line.style.padding='6px 0';line.style.borderBottom='1px solid #8884';
   const strong=document.createElement('strong');strong.textContent=name;line.append(strong,document.createTextNode('｜'+candidateLabels[e]+'｜'+area+'｜'+party+(alts.length?'｜別表記：'+alts.join('・'):'')+' '));
   for(const n of [...new Set([name,...alts])]){const b=document.createElement('button');b.type='button';b.textContent=n+' で報告書検索';b.onclick=()=>{$('q').value=n;page=1;render()};line.append(b)}
-  const a=document.createElement('a');a.href=candidateDirectory.sources[e];a.target='_blank';a.rel='noopener noreferrer';a.textContent=' 公式選挙資料';line.append(a);frag.append(line);
+  const a=document.createElement('a');a.href=candidateDirectory.sources[e];a.target='_blank';a.rel='noopener noreferrer';a.textContent=' 公式資料';line.append(a);frag.append(line);
  }$('candidate-results').replaceChildren(frag);
 }
 $('candidate-directory').addEventListener('toggle',async()=>{if(!$('candidate-directory').open||candidateDirectory||candidateBusy)return;candidateBusy=true;try{
  const d=await fetchJson('data/election_candidates.json');
- if(d.schema_version!==1||!Array.isArray(d.records)||!d.sources||d.records.some(r=>!Array.isArray(r)||r.length!==5||!Object.hasOwn(candidateLabels,r[1])||!Array.isArray(r[4])||[r[0],r[2],r[3],...r[4]].some(v=>typeof v!=='string')||!/^https:\/\/www\.(soumu\.go\.jp|opendata\.metro\.tokyo\.lg\.jp)\//.test(d.sources[r[1]])))throw Error('候補者データ形式エラー');
+ if(d.schema_version!==1||!Array.isArray(d.records)||!d.sources||d.records.some(r=>!Array.isArray(r)||r.length!==5||!Object.hasOwn(candidateLabels,r[1])||!Array.isArray(r[4])||[r[0],r[2],r[3],...r[4]].some(v=>typeof v!=='string')||!/^https:\/\/www\.(soumu\.go\.jp|opendata\.metro\.tokyo\.lg\.jp|city\.ota\.tokyo\.jp)\//.test(d.sources[r[1]])))throw Error('候補者データ形式エラー');
  candidateDirectory=d;renderCandidateDirectory();
  }catch(e){$('candidate-status').textContent='候補者一覧を取得できません。閉じて再度開いてください。'}finally{candidateBusy=false}});
 $('candidate-q').addEventListener('input',renderCandidateDirectory);$('candidate-election').addEventListener('change',renderCandidateDirectory);
