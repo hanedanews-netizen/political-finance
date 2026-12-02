@@ -128,7 +128,12 @@ function safeLink(url,authority,map=sourceMap){
 // 2025 Tokyo election candidate associations supplied by the site editor. Not a claim of current party membership or legal role.
 const election2025Aliases=new Map([["ya_10","柳澤誉之","千代田区"],["a_44","天野こころ","中央区"],["ta_03","平良雄大","新宿区"],["hi_23","弘田敏康","新宿区"],["o_40","岡本悠司","品川区"],["ma_23","松尾祐樹","目黒区"],["ka_15","加藤哲雄","大田区"],["ya_27","山下興一","大田区"],["ku_25","久禮義継","世田谷区"],["to_78","鳥海彩","世田谷区"],["o_54","奥本和樹","中野区"],["a_10","青柳充哉","杉並区"],["ma_12","増田義彦","杉並区"],["ko_26","小澄健士郎","杉並区"],["na_39","中村幸信","豊島区"],["mi_18","南貴大","荒川区"],["hu_20","船本優月","板橋区"],["u_04","上間貴子","練馬区"],["e_13","恵良康寛","足立区"],["i_90","岩見奈津代","葛飾区"],["hu_06","福岡奈津美","江戸川区"],["su_27","須浪薫","八王子市"],["o_75","尾花山和哉","武蔵野市"],["ma_22","松尾将大","昭島市"],["ta_37","瀧口昭彦","町田市"],["su_11","助田雄也","小金井市"],["wa_13","渡辺純平","南多摩"],["i_21","石井正樹","北多摩第一"],["tu_11","土田浩史","北多摩第二"],["ko_04","甲口信明","北多摩第三"],["na_44","仲れいこ","北多摩第四"]].map(([id,member,district])=>[id,{member,district,party:'再生の道'}]));
 function electionAlias(r){
- if(String(r.year)!=='2025'||r.authority!=='東京都')return null;
+ if(String(r.year)!=='2025')return null;
+ if(r.authority==='総務省'){
+  try{const u=new URL(r.pdf_url);if(u.hostname==='www.soumu.go.jp'&&u.pathname==='/senkyo/seiji_s/seijishikin/contents/SS20261127/101890_0013.pdf')return {party:'再生の道',member:'小林学',district:'',context:'関連情報'};}catch{}
+  return null;
+ }
+ if(r.authority!=='東京都')return null;
  try{const u=new URL(r.pdf_url);if(!['senkyo.metro.tokyo.lg.jp','www.senkyo.metro.tokyo.lg.jp'].includes(u.hostname))return null;
  const m=u.pathname.match(/^\/documents\/d\/senkyo\/07teiki-shikin-([a-z]+_\d+)\/?$/);return m?election2025Aliases.get(m[1])||null:null;}catch{return null}
 }
@@ -169,7 +174,7 @@ function render(){
   const frag=document.createDocumentFragment();
   for(const r of a.slice((page-1)*limit,page*limit)){const tr=document.createElement('tr');
     for(const value of [r.title,r.authority,r.year+'年分（令和'+(Number(r.year)-2018)+'年分）',r.pages===null?'未集計':r.pages+'頁']){tr.insertCell().textContent=value}
-    const alias=electionAlias(r);if(alias){const info=document.createElement('small');info.style.display='block';info.textContent='2025年都議選関連：'+alias.party+' ／ '+alias.member+'（'+alias.district+'）・提供資料に基づく関連付け';tr.cells[0].append(info)}
+    const alias=electionAlias(r);if(alias){const info=document.createElement('small');info.style.display='block';info.textContent=(alias.context||'2025年都議選関連')+'：'+alias.party+' ／ '+alias.member+(alias.district?'（'+alias.district+'）':'')+'・提供資料に基づく関連付け';tr.cells[0].append(info)}
     if(r.pages===4)tr.cells[3].className='short';
     const zcell=tr.insertCell();if(r.zero){const mark=document.createElement('span');mark.className='zero-mark';mark.textContent=zeroLabels[r.zero];zcell.append(mark)}else zcell.textContent='—';
     const li=linkInfo(r),lc=tr.insertCell();lc.textContent=linkLabels[li.status];lc.style.color=li.status==='broken'?'#a12020':li.status==='ok'?'#17643c':'';if(li.checked_at){const sm=document.createElement('small');sm.style.display='block';sm.textContent=new Date(li.checked_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST';lc.append(sm)}
