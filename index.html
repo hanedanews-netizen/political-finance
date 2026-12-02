@@ -134,6 +134,8 @@ function electionAlias(r){
   return null;
  }
  if(r.authority!=='東京都')return null;
+ try{const u=new URL(r.pdf_url);if(['senkyo.metro.tokyo.lg.jp','www.senkyo.metro.tokyo.lg.jp'].includes(u.hostname)&&u.pathname.replace(/\/$/,'')==='/documents/d/senkyo/07teiki-to_210')return {party:'再生の道',member:'奥村光貴',district:'島部'};}catch{}
+
  try{const u=new URL(r.pdf_url);if(!['senkyo.metro.tokyo.lg.jp','www.senkyo.metro.tokyo.lg.jp'].includes(u.hostname))return null;
  const m=u.pathname.match(/^\/documents\/d\/senkyo\/07teiki-shikin-([a-z]+_\d+)\/?$/);return m?election2025Aliases.get(m[1])||null:null;}catch{return null}
 }
