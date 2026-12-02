@@ -137,7 +137,7 @@ let approvedIdentityIndex=new Map();
 const identityKey=r=>JSON.stringify([String(r.year),r.authority,String(r.pdf_url).replace(/^http:\/\//,'https://').replace(/\/$/,'')]);
 function approvedIdentityAlias(r){return approvedIdentityIndex.get(identityKey(r))||null}
 function directElectionAlias(r){
- const approved=approvedIdentityAlias(r);if(approved)return approved;
+ const approved=approvedIdentityAlias(r);if(approved&&!approved.legacy)return approved;
  if(String(r.year)!=='2025')return null;
  if(r.authority==='総務省'){
   try{const u=new URL(r.pdf_url);if(u.hostname==='www.soumu.go.jp'&&u.pathname==='/senkyo/seiji_s/seijishikin/contents/SS20261127/101890_0013.pdf')return {party:'再生の道',member:'小林学',district:'',context:'関連情報'};}catch{}
@@ -255,7 +255,7 @@ let aliasIndexCache=null,aliasIndexSnapshot='';
       for(const a of identity.records){
         if(!a||a.status!=='approved'||!YEARS.includes(String(a.year))||!nextMap.has(a.authority)||typeof a.url!=='string'||!safeLink(a.url.replace(/^http:\/\//,'https://'),a.authority,nextMap)||typeof a.member!=='string'||!a.member.trim()||typeof a.evidence!=='string')continue;
         const k=identityKey({year:a.year,authority:a.authority,pdf_url:a.url});
-        const v={member:a.member,alternate:Array.isArray(a.names)?a.names.filter(n=>typeof n==='string').join(' '):'',party:'',district:'',context:'確認済み政治家・政治団体関連情報',registry:true};
+        const v={member:a.member,alternate:Array.isArray(a.names)?a.names.filter(n=>typeof n==='string').join(' '):'',party:'',district:'',context:'確認済み政治家・政治団体関連情報',registry:true,legacy:a.origin==='legacy_production'};
         if(nextIdentity.has(k)&&compact(nextIdentity.get(k).member)!==compact(v.member)){conflicts.add(k);continue}
         nextIdentity.set(k,v);
       }
