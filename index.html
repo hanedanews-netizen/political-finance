@@ -133,7 +133,11 @@ const election2025Aliases=new Map([["ya_10","柳澤誉之","千代田区"],["a_4
 // User-reviewed registry associations; scoped to the 2025 Tokyo report URL, not current affiliation.
 const registry2025Aliases=new Map([["so_01","阿部力也"],["ko_33","石原静佳"],["ma_16","出井良輔"],["si_18","伊藤奨"],["tu_17","犬伏秀一"],["se_24","井上大輔"],["se_03","宇田川聡史"],["si_49","内田美弥子"],["a_19","内山真吾"],["yo_23","大場宣夫"],["to_07","小磯明"],["mi_02","柴崎幹男"],["te_01","鈴木秀"],["si_50","関戸雅敏"],["ti_05","菅原千稲"],["to_03","田中英二"],["ha_19","戸枝大幸"],["ki_26","中野ひとみ"],["ho_03","中屋文孝"],["ke_02","西澤圭太"],["e_02","野副秀樹"],["su_02","萩原崇","再生の道","渋谷区"],["to_04","早坂義弘"],["ne_06","藤井智教"],["to_05","藤崎剛嗣"],["to_20","發地易隆"],["na_01","宮田肇"]].map(([id,member,party='',district=''])=>[id,{member,party,district,context:'資金管理団体名簿による関連情報',registry:true}]));
 const nationalRegistry2025Aliases=new Map([["o_53","奥村祥大","奥村よしひろ"],["si_34","尾辻秀久"],["o_64","音喜多駿"],["o_66","小野田紀美"],["mi_39","川村雄大"],["ta_46","菊地とし子","竹谷とし子"],["sa_11","斉藤里恵","斉藤りえ"],["a_18","佐山晃子"],["si_01","塩村文夏","塩村あやか"],["ta_01","鈴木大地"],["a_17","高橋茉友"],["to_01","土居賢真","土居けんしん"],["ma_31","松田学"],["yo_07","吉田綾","吉田あや"],["a_25","阿久津幸彦"],["a_35","阿部司"],["a_39","阿部祐美子","あべ祐美子"],["i_62","井戸正枝","井戸まさえ"],["to_02","伊藤俊輔"],["ko_18","小坂英二"],["sa_01","齋藤佳代"],["sa_16","酒井菜摘"],["sa_048","佐藤由美","さとう由美"],["si_15","柴田勝之","柴田かつゆき"],["ha_05","下村博文"],["ya_38","山本譲司","山本ジョージ"],["yo_08","吉田圭一郎"],["yo_11","吉田晴美"],["yo_18","吉原修"],["wa_08","若宮健嗣"],["wa_20","渡邉泰之","渡辺やすゆき"]].map(([id,member,alternate=''])=>[(id==='sa_048'?'07teiki-':'07teiki-shikin-')+id,{member,alternate,party:'',district:'',context:'資金管理団体名簿による関連情報',registry:true}]));
+let approvedIdentityIndex=new Map();
+const identityKey=r=>JSON.stringify([String(r.year),r.authority,String(r.pdf_url).replace(/^http:\/\//,'https://').replace(/\/$/,'')]);
+function approvedIdentityAlias(r){return approvedIdentityIndex.get(identityKey(r))||null}
 function directElectionAlias(r){
+ const approved=approvedIdentityAlias(r);if(approved)return approved;
  if(String(r.year)!=='2025')return null;
  if(r.authority==='総務省'){
   try{const u=new URL(r.pdf_url);if(u.hostname==='www.soumu.go.jp'&&u.pathname==='/senkyo/seiji_s/seijishikin/contents/SS20261127/101890_0013.pdf')return {party:'再生の道',member:'小林学',district:'',context:'関連情報'};}catch{}
@@ -241,11 +245,23 @@ let aliasIndexCache=null,aliasIndexSnapshot='';
   if(loadedYear!==year){data=[];counts=new Map();$('rows').replaceChildren();$('count').textContent='';$('page').textContent='';$('year-stats').textContent='';$('csv-download').removeAttribute('href');$('available-sources').replaceChildren();$('sources').replaceChildren();$('empty').hidden=true;$('source-note').hidden=true;}
   $('historical-note').hidden=year==='2025';$('reload').disabled=true;$('status').classList.remove('error');$('status').textContent=year+'年分の公開データを読み込み中…';
   try{
-    const [sources,manifest,zeros,links]=await Promise.all([fetchJson('data/authorities.json?v=2'),fetchJson('data/multi_manifest.json'),fetchJson('data/zero_candidates.json').catch(()=>null),fetchJson('data/link_status/'+year+'.json').catch(()=>null)]);
+    const [sources,manifest,zeros,links,identity]=await Promise.all([fetchJson('data/authorities.json?v=2'),fetchJson('data/multi_manifest.json'),fetchJson('data/zero_candidates.json').catch(()=>null),fetchJson('data/link_status/'+year+'.json').catch(()=>null),fetchJson('data/identity_aliases.json').catch(()=>null)]);
     if(sources.schema_version!==1||!Array.isArray(sources.records)||sources.records.length!==48||manifest.schema_version!==2||!manifest.years)throw Error('公開データの登録情報を確認してください。');
     const nextRegistry=sources.records,nextMap=new Map(nextRegistry.map(r=>[r.name,r])),codes=new Set(nextRegistry.map(r=>r.code));
     if(nextMap.size!==48||codes.size!==48||!codes.has('MIC')||!Array.from({length:47},(_,i)=>String(i+1).padStart(2,'0')).every(c=>codes.has(c))||nextRegistry.some(r=>!Array.isArray(r.domains)||r.domains.length===0||r.domains.some(d=>typeof d!=='string'||!/^([a-z0-9-]+\.)+(lg|go)\.jp$|^pref\.[a-z]+\.jp$/.test(d))))throw Error('届出先の登録情報を確認してください。');
     if(seq!==loadSequence)return;
+    const nextIdentity=new Map(), conflicts=new Set();
+    if(identity&&identity.schema_version===1&&Array.isArray(identity.records)){
+      for(const a of identity.records){
+        if(!a||a.status!=='approved'||!YEARS.includes(String(a.year))||!nextMap.has(a.authority)||typeof a.url!=='string'||!safeLink(a.url.replace(/^http:\/\//,'https://'),a.authority,nextMap)||typeof a.member!=='string'||!a.member.trim()||typeof a.evidence!=='string')continue;
+        const k=identityKey({year:a.year,authority:a.authority,pdf_url:a.url});
+        const v={member:a.member,alternate:Array.isArray(a.names)?a.names.filter(n=>typeof n==='string').join(' '):'',party:'',district:'',context:'確認済み政治家・政治団体関連情報',registry:true};
+        if(nextIdentity.has(k)&&compact(nextIdentity.get(k).member)!==compact(v.member)){conflicts.add(k);continue}
+        nextIdentity.set(k,v);
+      }
+      for(const k of conflicts)nextIdentity.delete(k);
+    }
+    approvedIdentityIndex=nextIdentity;aliasIndexCache=null;
     for(const option of $('year').options){const y=option.value;option.textContent=y+'年分（令和'+(Number(y)-2018)+'年分）'+(manifest.years[y]?'':'・準備中')}
     linkMap=new Map();if(links&&links.schema_version===1&&String(links.year)===year&&Array.isArray(links.records)){for(const item of links.records){if(item&&typeof item.url==='string'&&nextMap.has(item.authority)&&Object.hasOwn(linkLabels,item.status)&&safeLink(item.url.replace(/^http:\/\//,'https://'),item.authority,nextMap)&&Number.isFinite(Date.parse(item.checked_at)))linkMap.set(linkKey(year,item.authority,item.url),item)}}
     zeroMap=new Map();zeroAvailable=!!(zeros&&zeros.schema_version===1&&Array.isArray(zeros.records));
