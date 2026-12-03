@@ -204,7 +204,7 @@ function render(){
     const alias=electionAlias(r);if(alias){const info=document.createElement('small');info.style.display='block';info.textContent=(alias.context||'2025年都議選関連')+'：'+[alias.party,alias.member,alias.alternate].filter(Boolean).join(' ／ ')+(alias.district?'（'+alias.district+'）':'')+(alias.inherited?'':alias.registry?'・名簿照合・確認済み':'・提供資料に基づく関連付け');tr.cells[0].append(info)}
     if(r.pages===4)tr.cells[3].className='short';
     const zcell=tr.insertCell();if(r.zero){const mark=document.createElement('span');mark.className='zero-mark';mark.textContent=zeroLabels[r.zero];zcell.append(mark)}else zcell.textContent='—';
-    const li=linkInfo(r),lc=tr.insertCell();lc.textContent=linkLabels[li.status];lc.style.color=li.status==='broken'?'#a12020':li.status==='ok'?'#17643c':'';if(li.checked_at){const sm=document.createElement('small');sm.style.display='block';sm.textContent=new Date(li.checked_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST';lc.append(sm)}
+    const li=linkInfo(r),lc=tr.insertCell();lc.textContent=linkLabels[li.status];lc.style.color=li.status==='broken'?'#a12020':li.status==='ok'?'#17643c':'';if(li.checked_at){const sm=document.createElement('small');sm.style.display='block';sm.textContent=new Date(li.checked_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' JST'+(addedReports.length?'｜確認済み追加報告書 '+addedReports.length+'件':'');lc.append(sm)}
     for(const [url,label] of [[r.pdf_url,r.year==='2025'?'公式PDF ↗':'公式PDF（当時のURL） ↗'],[r.source_url,'掲載元 ↗']]){const td=tr.insertCell(),u=safeLink(url,r.authority);
       if(u){const link=document.createElement('a');link.href=u;link.textContent=label;link.target='_blank';link.rel='noopener noreferrer';td.append(link)}else td.textContent='—'}
     frag.append(tr);
@@ -256,7 +256,7 @@ let aliasIndexCache=null,aliasIndexSnapshot='';
       for(const a of identity.records){
         if(!a||a.status!=='approved'||!YEARS.includes(String(a.year))||!nextMap.has(a.authority)||typeof a.url!=='string'||!safeLink(a.url.replace(/^http:\/\//,'https://'),a.authority,nextMap)||typeof a.member!=='string'||!a.member.trim()||typeof a.evidence!=='string')continue;
         const k=identityKey({year:a.year,authority:a.authority,pdf_url:a.url});
-        const v={member:a.member,alternate:Array.isArray(a.names)?a.names.filter(n=>typeof n==='string').join(' '):'',party:'',district:'',context:'確認済み政治家・政治団体関連情報',registry:true,legacy:a.origin==='legacy_production'};
+        const v={member:a.member,alternate:Array.isArray(a.names)?a.names.filter(n=>typeof n==='string').join(' '):'',party:String(a.year)==='2025'&&a.origin==='user_confirmed_2025_election'&&a.party==='再生の道'?a.party:'',district:String(a.year)==='2025'&&a.origin==='user_confirmed_2025_election'&&typeof a.district==='string'?a.district:'',context:a.origin==='user_confirmed_2025_election'?'2025年都議選関連（提供者確認済み）':'確認済み政治家・政治団体関連情報',registry:true,legacy:a.origin==='legacy_production'};
         if(nextIdentity.has(k)&&compact(nextIdentity.get(k).member)!==compact(v.member)){conflicts.add(k);continue}
         nextIdentity.set(k,v);
       }
@@ -285,10 +285,22 @@ let aliasIndexCache=null,aliasIndexSnapshot='';
     const missing=next.filter(r=>r.pages===null).length;
     if(hash!==meta.reports_csv_sha256||meta.total!==next.length||meta.missing_pages!==missing)throw Error('公開データの整合性確認に失敗しました。');
     if(seq!==loadSequence)return;
+    // Verified official reports added independently of the immutable base snapshot.
+    const addedReports=[];
+    if(year==='2025'&&identity&&Array.isArray(identity.records)){
+      const existing=new Set(next.map(r=>identityKey(r)));
+      for(const a of identity.records){
+        if(a.origin!=='user_confirmed_2025_election'||a.status!=='approved'||String(a.year)!==year||!a.report||!nextMap.has(a.authority))continue;
+        const z=a.report,k=identityKey({year,authority:a.authority,pdf_url:a.url});
+        if(existing.has(k)||!nextIdentity.has(k)||typeof z.title!=='string'||!Number.isSafeInteger(z.pages)||z.pages<1||!safeLink(a.url,a.authority,nextMap)||!safeLink(z.source_url,a.authority,nextMap))continue;
+        const row={title:z.title+(z.publication_type==='dissolution'?'（解散分）':''),authority:a.authority,year,pages:z.pages,pdf_url:a.url,source_url:z.source_url,zero:zeroMap.get(zeroKey(year,a.authority,a.url))||null};
+        next.push(row);addedReports.push(row);existing.add(k);
+      }
+    }
     let nextAliasIndex=new Map();let aliasWarning='';
     if(year==='2025'){nextAliasIndex=buildHistoricalAliasIndex(next);aliasIndexCache=nextAliasIndex;aliasIndexSnapshot=meta.reports_csv_sha256}else{try{nextAliasIndex=await prepareHistoricalAliases(manifest,nextMap)}catch{aliasWarning='｜過年度の政治家名継承データ取得不可'}}
     if(seq!==loadSequence)return;historicalAliasIndex=nextAliasIndex;
-    if(csvObjectUrl)URL.revokeObjectURL(csvObjectUrl);csvObjectUrl=URL.createObjectURL(new Blob([bytes],{type:'text/csv;charset=utf-8'}));$('csv-download').href=csvObjectUrl;$('csv-download').download='political-finance-'+year+'.csv';
+    if(csvObjectUrl)URL.revokeObjectURL(csvObjectUrl);csvObjectUrl=URL.createObjectURL(new Blob([bytes,...addedReports.map(r=>[r.title,r.authority,r.year,r.pages,r.pdf_url,r.source_url].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')+'\n')],{type:'text/csv;charset=utf-8'}));$('csv-download').href=csvObjectUrl;$('csv-download').download='political-finance-'+year+'.csv';
     registry=nextRegistry;sourceMap=nextMap;data=next;loadedYear=year;page=1;populateSources(selection);
     $('status').textContent=year+'年分｜公開データ '+data.length.toLocaleString()+' 件｜'+counts.size+' 届出先';
     $('year-stats').textContent='ページ数確認済み '+(data.length-missing).toLocaleString()+' 件／未集計 '+missing.toLocaleString()+' 件｜0円候補 '+(year!=='2025'?'判定対象外':zeroAvailable?data.filter(r=>r.zero).length.toLocaleString()+' 件':'取得不可')+'｜全国の報告書の全件を網羅するものではありません。'+aliasWarning;

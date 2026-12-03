@@ -934,6 +934,174 @@
       "status": "approved",
       "evidence": "existing_user_confirmed_registration",
       "origin": "legacy_production"
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-mu_028",
+      "member": "村越じゅんた",
+      "names": [
+        "村越淳太",
+        "村越じゅんた"
+      ],
+      "party": "再生の道",
+      "district": "府中市",
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-mu_028",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "村越淳太後援会",
+        "pages": 7,
+        "source_url": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/sonota-mu-20261118",
+        "publication_type": "regular"
+      }
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-i_029",
+      "member": "石田ゆたか",
+      "names": [
+        "石田豊",
+        "石田ゆたか"
+      ],
+      "party": "再生の道",
+      "district": "日野市",
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-i_029",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "石田豊後援会",
+        "pages": 7,
+        "source_url": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/sonota-i-20261118",
+        "publication_type": "regular"
+      }
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07kaisan-ka_01",
+      "member": "片岡ひろし",
+      "names": [
+        "片岡宏誌",
+        "片岡ひろし"
+      ],
+      "party": "再生の道",
+      "district": "足立区",
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07kaisan-ka_01",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "片岡ひろし後援会",
+        "pages": 7,
+        "source_url": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/seijishikin-kaisan20261022/sonota-ka-20261022",
+        "publication_type": "dissolution"
+      }
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07kaisan-a_04",
+      "member": "浅井なおゆき",
+      "names": [
+        "浅井直之",
+        "浅井なおゆき"
+      ],
+      "party": "再生の道",
+      "district": "町田市",
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07kaisan-a_04",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "浅井なおゆき後援会",
+        "pages": 9,
+        "source_url": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/seijishikin-kaisan20261022/sonota-a-20261022",
+        "publication_type": "dissolution"
+      }
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07kaisan-o_03",
+      "member": "大塚きいち",
+      "names": [
+        "大塚貴一",
+        "大塚きいち"
+      ],
+      "party": "再生の道",
+      "district": "小平市",
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07kaisan-o_03",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "大塚貴一後援会",
+        "pages": 12,
+        "source_url": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/seijishikin-kaisan20261022/sonota-o-20261022",
+        "publication_type": "dissolution"
+      }
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07kaisan-ka_03",
+      "member": "河添ひろし",
+      "names": [
+        "河添寛",
+        "河添ひろし"
+      ],
+      "party": "再生の道",
+      "district": "西東京市",
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07kaisan-ka_03",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "河添ひろし事務所",
+        "pages": 4,
+        "source_url": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/seijishikin-kaisan20261022/sonota-ka-20261022",
+        "publication_type": "dissolution"
+      }
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-o_069",
+      "member": "奥泉あきひろ",
+      "names": [
+        "奥泉淳広",
+        "奥泉あきひろ"
+      ],
+      "party": "再生の道",
+      "district": "西多摩",
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-o_069",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "奥泉あきひろ後援会",
+        "pages": 7,
+        "source_url": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/sonota-o-20261118",
+        "publication_type": "regular"
+      }
+    },
+    {
+      "year": 2025,
+      "authority": "福岡県",
+      "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/3-r81127shikin051.pdf",
+      "member": "岩崎あきら",
+      "names": [
+        "岩崎朗",
+        "岩崎あきら"
+      ],
+      "party": "再生の道",
+      "district": "台東区",
+      "status": "approved",
+      "evidence": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/3-r81127shikin051.pdf",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "岩﨑朗を励ます会",
+        "pages": 11,
+        "source_url": "https://www.pref.fukuoka.lg.jp/contents/seizishikinkouhyou-r81127-shikinkanri.html",
+        "publication_type": "regular"
+      }
     }
   ]
 }
