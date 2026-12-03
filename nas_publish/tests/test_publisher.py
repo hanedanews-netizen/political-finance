@@ -209,7 +209,7 @@ class ValidationTests(unittest.TestCase):
     def test_metadata_counts_and_extra_fields_rejected(self):
         reports, meta = make_data()
         for edit in ({"total": 3}, {"total": True}, {"regions": {"東京都": 2, "神奈川県": 0}},
-                     {"private_path": "/archive/database/archive_catalog.sqlite3"}, {"missing_pages": 0}):
+                     {"private_path": "/example-only/private/test.sqlite3"}, {"missing_pages": 0}):
             with self.subTest(edit=edit), self.assertRaises(p.PublishError):
                 p.validate_bytes(reports, encode_meta({**meta, **edit}))
 
