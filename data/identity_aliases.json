@@ -725,13 +725,22 @@
       "year": 2025,
       "authority": "東京都",
       "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-yo_07",
-      "member": "吉田綾",
+      "member": "吉田あや",
       "names": [
+        "吉田綾",
         "吉田あや"
       ],
       "status": "approved",
-      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/organization/seijidantai-meibo",
-      "origin": "legacy_production"
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-shikin-yo_07",
+      "origin": "user_confirmed_2025_election",
+      "party": "再生の道",
+      "district": "東京都",
+      "report": {
+        "title": "吉田あや後援会",
+        "pages": 25,
+        "source_url": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/shikin-yo-20261118",
+        "publication_type": "regular"
+      }
     },
     {
       "year": 2025,
@@ -1100,6 +1109,108 @@
         "title": "岩﨑朗を励ます会",
         "pages": 11,
         "source_url": "https://www.pref.fukuoka.lg.jp/contents/seizishikinkouhyou-r81127-shikinkanri.html",
+        "publication_type": "regular"
+      }
+    },
+    {
+      "year": 2025,
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/200460_0010.pdf",
+      "member": "坪田こうすけ",
+      "names": [
+        "坪田幸典",
+        "坪田こうすけ"
+      ],
+      "party": "再生の道",
+      "district": "墨田区",
+      "status": "approved",
+      "evidence": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/200460_0010.pdf",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "坪田幸典後援会",
+        "pages": 10,
+        "source_url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SS/18.html",
+        "publication_type": "regular"
+      }
+    },
+    {
+      "year": 2025,
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/105700_0013.pdf",
+      "member": "横山春紀",
+      "names": [
+        "横山春紀"
+      ],
+      "party": "再生の道",
+      "district": "比例代表",
+      "status": "approved",
+      "evidence": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/105700_0013.pdf",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "横山春紀後援会",
+        "pages": 13,
+        "source_url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SC/38.html",
+        "publication_type": "regular"
+      }
+    },
+    {
+      "year": 2025,
+      "authority": "福岡県",
+      "url": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/4-r81127sonota219.pdf",
+      "member": "浦野仁",
+      "names": [
+        "浦野仁"
+      ],
+      "party": "再生の道",
+      "district": "比例代表",
+      "status": "approved",
+      "evidence": "https://www.pref.fukuoka.lg.jp/senkyo/r7-1kai/4-r81127sonota219.pdf",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "教育再生の会",
+        "pages": 14,
+        "source_url": "https://www.pref.fukuoka.lg.jp/contents/seizishikinkouhyou-r81127-sonota.html",
+        "publication_type": "regular"
+      }
+    },
+    {
+      "year": 2025,
+      "authority": "東京都",
+      "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-ka_056",
+      "member": "金井きょうた",
+      "names": [
+        "金井亨太",
+        "金井きょうた"
+      ],
+      "party": "再生の道",
+      "district": "比例代表",
+      "status": "approved",
+      "evidence": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/07teiki-ka_056",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "金井きょうた後援会",
+        "pages": 10,
+        "source_url": "https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/shikin20261118/sonota-ka-20261118",
+        "publication_type": "regular"
+      }
+    },
+    {
+      "year": 2025,
+      "authority": "沖縄県",
+      "url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/042/146/365-r7sumiyoitomigusukuotsukurukai.pdf",
+      "member": "宜保晴毅",
+      "names": [
+        "宜保晴毅"
+      ],
+      "party": "再生の道",
+      "district": "比例代表",
+      "status": "approved",
+      "evidence": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/042/146/365-r7sumiyoitomigusukuotsukurukai.pdf",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "住みよい豊見城をつくる会",
+        "pages": 4,
+        "source_url": "https://www.pref.okinawa.jp/kensei/senkyo/1004929/1042146.html",
         "publication_type": "regular"
       }
     }
