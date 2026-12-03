@@ -1213,6 +1213,27 @@
         "source_url": "https://www.pref.okinawa.jp/kensei/senkyo/1004929/1042146.html",
         "publication_type": "regular"
       }
+    },
+    {
+      "year": 2025,
+      "authority": "総務省",
+      "url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/302700_0008.pdf",
+      "member": "木島やすお",
+      "names": [
+        "木島康雄",
+        "木島やすお"
+      ],
+      "party": "再生の道",
+      "district": "比例代表",
+      "status": "approved",
+      "evidence": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/contents/SS20261127/302700_0008.pdf",
+      "origin": "user_confirmed_2025_election",
+      "report": {
+        "title": "木島会",
+        "pages": 8,
+        "source_url": "https://www.soumu.go.jp/senkyo/seiji_s/seijishikin/reports/SS20261127/SO/07.html",
+        "publication_type": "regular"
+      }
     }
   ]
 }
