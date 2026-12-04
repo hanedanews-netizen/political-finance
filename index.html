@@ -161,7 +161,7 @@ function directElectionAlias(r){
   const result=new Map();
   for(const [k,rs] of grouped){const aliases=rs.map(directElectionAlias);if(aliases.some(a=>!a))continue;
    const ids=new Set(aliases.map(a=>compact(a.member)));if(ids.size!==1)continue;
-   const a=aliases[0];result.set(k,{member:a.member,alternate:a.alternate||'',party:'',district:'',context:'2025年の関連情報を継承（当年の原本未再確認）',inherited:true});
+   const a=aliases[0];if(a.inherited)continue;result.set(k,{member:a.member,alternate:a.alternate||'',party:'',district:'',context:'2025年の関連情報を継承（当年の原本未再確認）',inherited:true});
   }return result;
  }
  function electionAlias(r){return directElectionAlias(r)||(String(r.year)!=='2025'?historicalAliasIndex.get(organizationKey(r))||null:null)}
@@ -257,7 +257,7 @@ let aliasIndexCache=null,aliasIndexSnapshot='';
       for(const a of identity.records){
         if(!a||a.status!=='approved'||!YEARS.includes(String(a.year))||!nextMap.has(a.authority)||typeof a.url!=='string'||!safeLink(a.url.replace(/^http:\/\//,'https://'),a.authority,nextMap)||typeof a.member!=='string'||!a.member.trim()||typeof a.evidence!=='string')continue;
         const k=identityKey({year:a.year,authority:a.authority,pdf_url:a.url});
-        const v={member:a.member,alternate:Array.isArray(a.names)?a.names.filter(n=>typeof n==='string').join(' '):'',party:String(a.year)==='2025'&&a.origin==='user_confirmed_2025_election'&&a.party==='再生の道'?a.party:'',district:String(a.year)==='2025'&&a.origin==='user_confirmed_2025_election'&&typeof a.district==='string'?a.district:'',context:a.origin==='user_confirmed_2025_election'?'2025年都議選関連（提供者確認済み）':'確認済み政治家・政治団体関連情報',registry:true,legacy:a.origin==='legacy_production'};
+        const v={member:a.member,alternate:Array.isArray(a.names)?a.names.filter(n=>typeof n==='string').join(' '):'',party:String(a.year)==='2025'&&a.origin==='user_confirmed_2025_election'&&a.party==='再生の道'?a.party:'',district:String(a.year)==='2025'&&a.origin==='user_confirmed_2025_election'&&typeof a.district==='string'?a.district:'',context:a.origin==='ota_registry_reference'?'令和7年名簿上の'+({designator:'指定者',representative:'支部代表者',accountant:'会計責任者'}[a.role]||'関連者')+'（報告年度の役職未確認）':a.origin==='user_confirmed_2025_election'?'2025年都議選関連（提供者確認済み）':'確認済み政治家・政治団体関連情報',registry:true,inherited:a.origin==='ota_registry_reference',legacy:a.origin==='legacy_production'};
         if(nextIdentity.has(k)&&compact(nextIdentity.get(k).member)!==compact(v.member)){conflicts.add(k);continue}
         nextIdentity.set(k,v);
       }
